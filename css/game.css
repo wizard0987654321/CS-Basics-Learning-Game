@@ -1,0 +1,26 @@
+body {
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    #container {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+      background-color: #120316;
+      background-image: url(../assets/backgroundtest1.png);
+      background-position: top left;
+      background-repeat: no-repeat;
+      background-size: auto 100%; /* Responsive */
+    }
+    #sprite {
+      position: absolute;
+      top: 48vh; /* Responsive */
+      width: 12vh; /* Responsive */
+      z-index: 10;
+      overflow:hidden;
+    }
+    #sprite img {
+      position: relative;
+      height: 15vh; /* Responsive */
+    }
