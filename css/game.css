@@ -15,7 +15,7 @@ body {
     }
     #sprite {
       position: absolute;
-      top: 48vh; /* Responsive */
+      top: 77vh; /* Responsive */
       width: 12vh; /* Responsive */
       z-index: 10;
       overflow:hidden;
