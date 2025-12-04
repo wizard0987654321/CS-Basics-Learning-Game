@@ -18,18 +18,39 @@ body {
     }
 
     #sprite {
-      position: absolute;
-      top: 77vh; /* Responsive */
-      width: 12vh; /* Responsive */
-      z-index: 10;
-      overflow:hidden;
-      transform-origin: center center; 
-    }
-    .walkImage, .staticImage {
-      position: relative;
-      height: 15vh; /* Responsive */
-    }
+  position: absolute;
+  top: 77vh; 
+  left: 0;
+  
+  /* Visible size */
+  width: 80px;  /* Slightly bigger than 73px to be safe */
+  height: 15vh; 
+  
+  z-index: 10;
+  overflow: hidden; /* Cuts off the empty space */
+  transform-origin: center center; 
+  
+  /* Debug border - remove this later */
+  /* border: 1px solid red; */
+}
 
-    .staticImage {
-      display: none;
-    }
+/* 2. THE FILM STRIP */
+.staticImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  
+  /* CHANGE: Set height to match container, let width calculate automatically */
+  height: 100%; 
+  width: auto; 
+  
+  display: none; 
+}
+
+.walkImage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%; 
+  width: auto;
+}

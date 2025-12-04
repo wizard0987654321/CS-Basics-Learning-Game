@@ -9,21 +9,12 @@ let walk = gsap.to("#sprite .walkImage", {
   paused: true 
 });
 
-let staticAnimation = gsap.to("#sprite .staticImage", {
-  // THE MATH: -100% * (TotalFrames - 1) / TotalFrames
-  // -100 * 14 / 15 = -93.33333...
-  xPercent: -100 * 14 / 15,
-  
-  // Steps must be exactly (TotalFrames - 1)
-  ease: "steps(14)", 
-  
-  // DURATION:
-  // 15 frames in 1 second = 15 FPS (can look choppy).
-  // 15 frames in 0.6 second = 25 FPS (looks like a cartoon/movie).
-  duration: 1, 
-  
-  repeat: -1,
-  paused: true
+let staticAnimation = gsap.to(".staticImage", {
+  xPercent: -101.75 * (14 / 15), // Moves the image to the very last frame
+  ease: "steps(14)",          // Snaps between the 15 frames
+  duration: 2.3,                // Total time for one loop (eyes blink, etc)
+  repeat: -1,                 // Loop forever
+  paused: true                // Start paused (until goIdle is called)
 });
 
 // For a movement later
