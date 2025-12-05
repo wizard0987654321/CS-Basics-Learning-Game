@@ -12,7 +12,7 @@ let walk = gsap.to("#sprite .walkImage", {
 let staticAnimation = gsap.to(".staticImage", {
   xPercent: -101.75 * (14 / 15), // Moves the image to the very last frame
   ease: "steps(14)",          // Snaps between the 15 frames
-  duration: 2.3,                // Total time for one loop (eyes blink, etc)
+  duration: 1.5,                // Total time for one loop (eyes blink, etc)
   repeat: -1,                 // Loop forever
   paused: true                // Start paused (until goIdle is called)
 });
