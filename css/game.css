@@ -23,6 +23,35 @@ body {
   overflow: hidden;
 }
 
+.sun-wrapper {
+  position: absolute;
+  top: 7%;
+  left: 45%;
+  width: 200px;  /* Define the total size here */
+  height: 200px;
+  z-index: 5; /* Above background, below clouds */
+  
+  /* Flexbox makes centering the images inside super easy */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 2. Style the images */
+.sun-rays {
+  position: absolute; /* Allows them to stack on top of each other */
+  width: 100%;        /* Fills the 200px wrapper */
+  height: auto;
+  /* No z-index needed, it's first in HTML so it's at the bottom */
+}
+
+.sun-core {
+  position: absolute;
+  width: 80%;         /* Make the core smaller than the rays (adjust as needed) */
+  height: auto;
+  z-index: 2;         /* Ensures core sits on top of rays */
+}
+
 /* Common styles for layers to ensure perfect fit */
 .bg-layer, .cloud-layer {
   position: absolute;

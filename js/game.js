@@ -24,12 +24,7 @@ let staticAnimation = gsap.to(".staticImage", {
   ease: "steps(14)",          
   duration: 1.5,                
   repeat: -1,                 
-  paused: true,
-  onStart: () => {
-    // so that only the static image is visible
-    gsap.set(".walkImage", { display: "none" });
-    gsap.set(".staticImage", { display: "block" });
-  }
+  paused: true
 });
 
 // timer for static animation
@@ -58,13 +53,15 @@ function startWalking(direction) {
   if (isWalking) return; 
   isWalking = true;
 
-  // stop static animation
+  // STOP IDLE
   idleTimer.pause();
   staticAnimation.pause();
+  
+  // SWITCH VISIBILITY
   gsap.set(".staticImage", { display: "none" });
   gsap.set(".walkImage", { display: "block" });
   
-  // Start walk animation, just on the spot
+  // start walk animation
   walk.play();
 
   // Determine Destination
@@ -108,6 +105,12 @@ function stopWalking() {
 function goIdle() {
   // Only play idle if we are NOT walking
   if(!isWalking){
+    
+    // 1. Force the image to be visible
+    gsap.set(".walkImage", { display: "none" });
+    gsap.set(".staticImage", { display: "block" });
+
+    // 2. Play the animation
     staticAnimation.play();
   }
 }
@@ -118,7 +121,7 @@ function goIdle() {
 function checkRoomSwitch() {
   let spriteX = gsap.getProperty(sprite, "x");
   let viewportWidth = window.innerWidth;
-  let edgeBuffer = 20; // Distance from edge to trigger switch
+  let edgeBuffer = 50; // Distance from edge to trigger switch
 
   // right edge
   if (spriteX >= viewportWidth - edgeBuffer) {
@@ -147,7 +150,7 @@ function nextRoom() {
   
   // Teleport Sprite to LEFT side (entering new room)
   // We place him at 30px so he doesn't immediately trigger "prevRoom"
-  gsap.set(sprite, { x: 30 }); 
+  gsap.set(sprite, { x: 55 }); 
   
   // Resume walking automatically into the new room
   resetMovement("right");
@@ -188,3 +191,25 @@ gsap.to(".cloud-layer", {
   yoyo: true, 
   repeat: -1 
 });
+
+// 1. ROTATE THE RAYS
+// This makes the sun feel dynamic
+gsap.to(".sun-rays", {
+  rotation: 360,
+  duration: 60,       // Very slow spin
+  repeat: -1,
+  ease: "none"
+});
+
+// 2. PULSE THE RAYS (In and Out)
+// Because we used an SVG file, this will stay sharp when it grows!
+gsap.to(".sun-rays", {
+  scale: 1.2,         // Grow 20%
+  duration: 2,
+  yoyo: true,         // Go back down
+  repeat: -1,
+  ease: "sine.inOut"  // Smooth breathing motion
+});
+
+
+
