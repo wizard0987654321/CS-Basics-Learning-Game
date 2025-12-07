@@ -9,12 +9,36 @@
 <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
 <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
 <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
+<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
 
   <script defer src="js/game.js"></script>
 </head>
 <body>
 
-  <div id="container">
+  <div class="game-viewport">
+  <div class="world-container">
+    
+    <div class="level-section">
+      <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape">
+      <img src="assets/clouds1.svg" class="cloud-layer" alt="Clouds">
+    </div>
+
+    <div class="level-section">
+      <img src="assets/landscapePic1_river.png" class="bg-layer" alt="Landscape">
+      <img src="assets/clouds2.svg" class="cloud-layer" alt="Clouds">
+    </div>
+
+    <div class="level-section">
+      <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape">
+      <img src="assets/clouds3.svg" class="cloud-layer" alt="Clouds">
+    </div>
+
+    <div class="level-section">
+      <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape">
+      <img src="assets/clouds4.svg" class="cloud-layer" alt="Clouds">
+    </div>
+
+  </div>
   
   <div id="sprite" class="r">
     <img class="walkImage" src="assets/chameleon7.svg">

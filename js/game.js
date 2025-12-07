@@ -1,6 +1,15 @@
-gsap.registerPlugin(GSDevTools);
+// variables, setup
+gsap.registerPlugin(GSDevTools, ScrollTrigger);
 
-// walk animation, paused so that chameleon does not start walking immediately after page is loaded
+const totalLevels = 4;
+let currentLevel = 0; 
+let isWalking = false;
+let moveTween; 
+const sprite = "#sprite";
+const world = ".world-container";
+const walkSpeed = 150; 
+
+//walking animation 
 let walk = gsap.to("#sprite .walkImage", {
   xPercent: -101 + (100/23), 
   ease: "steps(22)",           
@@ -9,27 +18,27 @@ let walk = gsap.to("#sprite .walkImage", {
   paused: true 
 });
 
+//static animation 
 let staticAnimation = gsap.to(".staticImage", {
-  xPercent: -101.75 * (14 / 15), // Moves the image to the very last frame
-  ease: "steps(14)",          // Snaps between the 15 frames
-  duration: 1.5,                // Total time for one loop (eyes blink, etc)
-  repeat: -1,                 // Loop forever
-  paused: true                // Start paused (until goIdle is called)
+  xPercent: -101.75 * (14 / 15), 
+  ease: "steps(14)",          
+  duration: 1.5,                
+  repeat: -1,                 
+  paused: true,
+  onStart: () => {
+    // so that only the static image is visible
+    gsap.set(".walkImage", { display: "none" });
+    gsap.set(".staticImage", { display: "block" });
+  }
 });
 
-// For a movement later
-let moveTween;
-let isWalking = false;
-
-//for static animation, after 5 seconds of not doing anthing, will be called
+// timer for static animation
 let idleTimer = gsap.delayedCall(5, goIdle);
 
-//starting to walk, left or right as a parameter
-window.addEventListener("keydown", (e) => {
-  
-  //if already walking, immediately return, so that walk animation does not run again
-  if (isWalking) return;
 
+// handlers for keyboard input
+
+window.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") {
     startWalking("right");
   } else if (e.key === "ArrowLeft") {
@@ -37,56 +46,145 @@ window.addEventListener("keydown", (e) => {
   }
 });
 
-// 4. ending to walk, if key released, walking stopped
 window.addEventListener("keyup", (e) => {
   if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
     stopWalking();
   }
 });
 
-//walk function for left and right, same walk, different direction with scaleX
+
 function startWalking(direction) {
+  // If already walking in that direction, do nothing
+  if (isWalking) return; 
   isWalking = true;
 
-  idleTimer.pause(); // Stop counting down!
+  // stop static animation
+  idleTimer.pause();
   staticAnimation.pause();
+  gsap.set(".staticImage", { display: "none" });
+  gsap.set(".walkImage", { display: "block" });
   
-  gsap.set(".staticImage", { display: "none" }); // Hide Idle
-  gsap.set(".walkImage", { display: "block" }); // Show Walk
+  // Start walk animation, just on the spot
+  walk.play();
 
-  walk.play(); // Start walk animation
-
+  // Determine Destination
+  const viewportWidth = window.innerWidth;
+  let targetX;
+  
   if (direction === "right") {
-    gsap.set("#sprite", { scaleX: 1 }); 
-    
-    moveTween = gsap.to("#sprite", {
-      x: "90vw", 
-      duration: 5, 
-      ease: "none"
-    });
-
-  } else if (direction === "left") {
-    gsap.set("#sprite", { scaleX: -1 }); 
-    
-    moveTween = gsap.to("#sprite", {
-      x: "0vw", 
-      duration: 5, 
-      ease: "none"
-    });
+    gsap.set(sprite, { scaleX: 1 }); // Face Right
+    targetX = viewportWidth; // Target is right edge of screen
+  } else {
+    gsap.set(sprite, { scaleX: -1 }); // Face Left
+    targetX = 0; // Target is left edge of screen
   }
+
+  // Calculate Duration based on Speed (Time = Distance / Speed)
+  // This ensures he walks at a constant speed regardless of where he starts
+  // When we have constant duration, sometimes character walks very fast or slow
+  let currentX = gsap.getProperty(sprite, "x");
+  let distance = Math.abs(targetX - currentX);
+  let duration = distance / walkSpeed;
+
+  // Move the Character across the screen
+  moveTween = gsap.to(sprite, {
+    x: targetX,
+    duration: duration,
+    ease: "none",
+    // Checks every single frame if we hit the edge
+    onUpdate: checkRoomSwitch 
+  });
 }
 
 function stopWalking() {
   isWalking = false;
-  walk.pause(); 
-  if (moveTween) moveTween.kill(); 
-
+  walk.pause(); // Stop legs
+  if (moveTween) moveTween.kill(); // Stop moving across screen
+  
+  // Start countdown to idle animation
   idleTimer.restart(true);
 }
 
 function goIdle() {
-  gsap.set(".walkImage", { display: "none" }); // Hide Walk
-  gsap.set(".staticImage", { display: "block" }); // Show Idle
-  
-  staticAnimation.play();
+  // Only play idle if we are NOT walking
+  if(!isWalking){
+    staticAnimation.play();
+  }
 }
+
+
+// background switching logic
+
+function checkRoomSwitch() {
+  let spriteX = gsap.getProperty(sprite, "x");
+  let viewportWidth = window.innerWidth;
+  let edgeBuffer = 20; // Distance from edge to trigger switch
+
+  // right edge
+  if (spriteX >= viewportWidth - edgeBuffer) {
+    if (currentLevel < totalLevels - 1) {
+      nextRoom();
+    } else {
+      // End of game world reached
+      stopWalking();
+    }
+  } 
+  
+  // left edge
+  else if (spriteX <= edgeBuffer) {
+    if (currentLevel > 0) {
+      prevRoom();
+    } else {
+      // Start of game world reached
+      stopWalking();
+    }
+  }
+}
+
+function nextRoom() {
+  currentLevel++;
+  switchBackground();
+  
+  // Teleport Sprite to LEFT side (entering new room)
+  // We place him at 30px so he doesn't immediately trigger "prevRoom"
+  gsap.set(sprite, { x: 30 }); 
+  
+  // Resume walking automatically into the new room
+  resetMovement("right");
+}
+
+function prevRoom() {
+  currentLevel--;
+  switchBackground();
+  
+  // Teleport Sprite to RIGHT side (entering previous room)
+  // We place him at Width - 80px so he fits
+  gsap.set(sprite, { x: window.innerWidth - 100 });
+  
+  // Resume walking automatically into the new room
+  resetMovement("left");
+}
+
+function switchBackground() {
+  // Instantly shift the huge world container
+  // Room 0 = 0vw, Room 1 = -100vw, Room 2 = -200vw, etc.
+  gsap.set(world, { x: -(currentLevel * 100) + "vw" });
+}
+
+function resetMovement(direction) {
+  // Because we teleported the sprite, the old tween is invalid.
+  // We kill it and start a fresh walk command from the new position.
+  if(moveTween) moveTween.kill();
+  isWalking = false; // Reset flag momentarily to allow startWalking to fire
+  startWalking(direction);
+}
+
+
+// cloud subtle animation
+gsap.to(".cloud-layer", {
+  x: "50px", 
+  duration: 8,
+  ease: "sine.inOut",
+  yoyo: true, 
+  repeat: -1 
+});
