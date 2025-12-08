@@ -27,44 +27,41 @@ body {
   position: absolute;
   top: 7%;
   left: 45%;
-  width: 200px;  /* Define the total size here */
+  width: 200px;  
   height: 200px;
-  z-index: 5; /* Above background, below clouds */
+  z-index: 5; /* Above background, above clouds */
   
-  /* Flexbox makes centering the images inside super easy */
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* 2. Style the images */
 .sun-rays {
-  position: absolute; /* Allows them to stack on top of each other */
-  width: 100%;        /* Fills the 200px wrapper */
+  position: absolute; 
+  width: 100%;        
   height: auto;
-  /* No z-index needed, it's first in HTML so it's at the bottom */
 }
 
 .sun-core {
   position: absolute;
-  width: 80%;         /* Make the core smaller than the rays (adjust as needed) */
+  width: 80%;         /* Make the core smaller than the rays */
   height: auto;
-  z-index: 2;         /* Ensures core sits on top of rays */
+  z-index: 5;         
 }
 
-/* Common styles for layers to ensure perfect fit */
+/* Common styles for layers for perfect fit */
 .bg-layer, .cloud-layer {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* Ensures it fills the screen */
+  object-fit: cover; /* filling the screen */
   display: block;
 }
 
 .bg-layer { z-index: 1; }
-.cloud-layer { z-index: 2; pointer-events: none; } /* Clouds should not block clicks */
+.cloud-layer { z-index: 2; pointer-events: none; } /* so clouds do not block clicks */
 
     #sprite {
   position: absolute;
@@ -72,24 +69,19 @@ body {
   left: 0;
   
   /* Visible size */
-  width: 80px;  /* Slightly bigger than 73px to be safe */
+  width: 80px;  
   height: 15vh; 
   
   z-index: 10;
   overflow: hidden; /* Cuts off the empty space */
   transform-origin: center center; 
   
-  /* Debug border - remove this later */
-  /* border: 1px solid red; */
 }
 
-/* 2. THE FILM STRIP */
 .staticImage {
   position: absolute;
   top: 0;
   left: 0;
-  
-  /* CHANGE: Set height to match container, let width calculate automatically */
   height: 100%; 
   width: auto; 
   
