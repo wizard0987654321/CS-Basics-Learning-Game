@@ -5,24 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
   <link rel="stylesheet" href="css/game.css" />
-  
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
+
+
 
   <script defer src="js/game.js"></script>
 </head>
 <body>
 
-  <div id="container">
-  
+  <div  id="container">
+
   <div id="sprite" class="r">
     <img class="walkImage" src="assets/chameleon7.svg">
     <img class="staticImage" src="assets/chameleon static - green(1).svg">
   </div>
-</div>
+  <div id="holzTafeldiv" class="">
+    <img id="holztafel" src="assets/holztafel.png">
+    <button id="btnA" class="game-button">A</button>
 
-  <svg width="0" height="0">   <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" /> </svg> 
+  </div>
+  </div>
+  <div class="gamepad">
+    <div class="dpad">
+      <button class="dpad-btn up">▲</button>
+      <div class="middle-row">
+        <button class="dpad-btn left">◀</button>
+        <button class="dpad-btn right">▶</button>
+      </div>
+      <button class="dpad-btn down">▼</button>
+    </div>
 
+    <div class="ab-buttons">
+      <button class="btn-a">A</button>
+      <button class="btn-b">B</button>
+    </div>
+  </div>
+
+
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
+  <script src="js/game1/ChameleonundCodeTafel.js"></script>
+  <script src="js/game.js"></script>
+
+  <!-- 2. PC-Steuerung (Keyboard) -->
+  <script src="js/pc.js"></script>
+
+  <!-- 3. Tablet-Steuerung (Touch / D-Pad) -->
+  <script src="js/tablet.js"></script>
 </body>
 </html>

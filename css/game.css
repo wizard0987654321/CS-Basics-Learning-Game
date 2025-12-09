@@ -4,32 +4,31 @@ body {
       padding: 0;
     }
 #container {
-      position: relative; /* Essential: makes the child position relative to this box */
-  height: 100%;
+  position: relative;
+  height: 100vh;
   overflow: hidden;
+
   background-color: #120316;
   background-image: url(../assets/backgroundtest1.png);
-  background-position: top left;
   background-repeat: no-repeat;
-  background-size: auto 100%; /* Responsive */
-  background-position: center; /* Centers the image */
-  background-size: cover;      /* Forces image to cover every pixel */
-  background-repeat: no-repeat;
-    }
+  background-position: center;
+  background-size: cover;  /* <-- HIER: cover statt contain */
+}
+
 
     #sprite {
   position: absolute;
-  top: 77vh; 
+  top: 71vh;
   left: 0;
-  
+
   /* Visible size */
   width: 80px;  /* Slightly bigger than 73px to be safe */
-  height: 15vh; 
-  
+  height: 15vh;
+
   z-index: 10;
   overflow: hidden; /* Cuts off the empty space */
-  transform-origin: center center; 
-  
+  transform-origin: center center;
+
   /* Debug border - remove this later */
   /* border: 1px solid red; */
 }
@@ -39,18 +38,155 @@ body {
   position: absolute;
   top: 0;
   left: 0;
-  
+
   /* CHANGE: Set height to match container, let width calculate automatically */
-  height: 100%; 
-  width: auto; 
-  
-  display: none; 
+  height: 100%;
+  width: auto;
+
+  display: none;
 }
 
 .walkImage {
   position: absolute;
   top: 0;
   left: 0;
-  height: 93.3%; 
+  height: 93.3%;
   width: auto;
+}
+#holztafel {
+  position: absolute;
+  top: 67vh;
+  left: 50vw;
+height: 20vh;
+
+}
+.game-button {
+  position: absolute;
+  top: 60vh;
+  left: 54vw;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;      /* macht ihn rund */
+
+  border: 3px solid #222;
+  background: #ffb347;
+  color: #222;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+
+  display: none;   /* erstmal versteckt, nur anzeigen bei Nähe */
+}
+
+/* kleine „Press“-Animation optional */
+.game-button:active {
+  transform: scale(0.95);
+}
+/* --- Touch-Controls unten einblenden --- */
+
+/* D-Pad */
+.gamepad {
+  position: absolute;
+  bottom: 30vh;
+  display: flex;
+  justify-content: space-between;
+  z-index: 50; /* über dem Spiel */
+  width: 90%;
+  left: 4vw;
+}
+
+.dpad-btn,
+.btn-a,
+.btn-b {
+  border: none;
+  background: #222;
+  color: white;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+
+.btn-a,
+.btn-b {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;       /* rund */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A/B-Bereich rechts */
+.ab-buttons {
+  pointer-events: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+/* runde Buttons mit A/B */
+.round-btn {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid #222;
+  background: #c0392b;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 0 #222;
+}
+
+.btn-b {
+  background: #2980b9;
+}
+
+/* Option: auf Desktop ausblenden, nur auf Tablet/Mobile zeigen */
+@media (min-width: 1700px) {
+  .gamepad {
+    display: none;
+  }
+}
+
+.dpad{
+  width: 180px;
+  height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.up{
+  top: 0;
+  width: 60px;
+  height: 60px;
+}
+.down{
+  width: 60px;
+  height: 60px;
+}
+.middle-row{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.left{
+  width: 60px;
+  height: 60px;
+}
+.right{
+  width: 60px;
+  height: 60px;
+}
+.ab-buttons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
