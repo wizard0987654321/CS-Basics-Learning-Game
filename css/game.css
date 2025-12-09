@@ -3,24 +3,71 @@ body {
       margin: 0;
       padding: 0;
     }
-#container {
-  position: relative;
+.game-viewport {
+  width: 100vw;
   height: 100vh;
-  overflow: hidden;
-
-  background-color: #120316;
-  background-image: url(../assets/backgroundtest1.png);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;  /* <-- HIER: cover statt contain */
+  overflow: hidden; /* Hides the other levels until we walk to them */
+  position: relative;
 }
 
+.world-container {
+  display: flex; /* Puts levels side-by-side */
+  width: 400vw; /* 4 levels * 100vw width */
+  height: 100%;
+}
+
+.level-section {
+  width: 100vw;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.sun-wrapper {
+  position: absolute;
+  top: 7%;
+  left: 45%;
+  width: 200px;
+  height: 200px;
+  z-index: 5; /* Above background, above clouds */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sun-rays {
+  position: absolute;
+  width: 100%;
+  height: auto;
+}
+
+.sun-core {
+  position: absolute;
+  width: 80%;         /* Make the core smaller than the rays */
+  height: auto;
+  z-index: 5;
+}
+
+/* Common styles for layers for perfect fit */
+.bg-layer, .cloud-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* filling the screen */
+  display: block;
+}
+
+.bg-layer { z-index: 1; }
+.cloud-layer { z-index: 2; pointer-events: none; } /* so clouds do not block clicks */
 
     #sprite {
   position: absolute;
   top: 71vh;
   left: 0;
-
+  
   /* Visible size */
   width: 80px;  /* Slightly bigger than 73px to be safe */
   height: 15vh;
@@ -33,24 +80,21 @@ body {
   /* border: 1px solid red; */
 }
 
-/* 2. THE FILM STRIP */
 .staticImage {
   position: absolute;
   top: 0;
   left: 0;
-
-  /* CHANGE: Set height to match container, let width calculate automatically */
   height: 100%;
-  width: auto;
-
-  display: none;
+  width: auto; 
+  
+  display: none; 
 }
 
 .walkImage {
   position: absolute;
   top: 0;
   left: 0;
-  height: 93.3%;
+  height: 93.3%; 
   width: auto;
 }
 #holztafel {
