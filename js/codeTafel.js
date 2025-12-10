@@ -111,6 +111,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const buttonA = document.getElementById("btnA");
     if (buttonA) {
         buttonA.addEventListener("click", (e) => {
+            buttonA.style.zIndex="100"
             e.preventDefault();
             openTutorial();
         });
