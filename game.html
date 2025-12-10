@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
   <link rel="stylesheet" href="css/game.css" />
-  
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
-<script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
+
+
 <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
 
   <script type="module" defer src="js/game.js"></script>
@@ -19,6 +17,11 @@
   <div class="world-container">
 
     <div class="level-section">
+      <div id="holzTafeldiv" class="">
+        <img id="holztafel" src="assets/holztafel.png">
+        <button id="btnA" class="game-button">A</button>
+
+      </div>
       <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape">
       <div class="sun-wrapper">
         <img src="assets/sunRays.svg" class="sun-rays" alt="Sun Rays">
@@ -55,12 +58,16 @@
     </div>
 
   </div>
-  
-  <div id="sprite" class="r">
-    <img class="walkImage" src="assets/chameleon7.svg">
-    <img class="staticImage" src="assets/chameleon static - green(1).svg">
-  </div>
-  </div>
+
+
+
+      <div id="sprite" class="r">
+        <img class="walkImage" src="assets/chameleon7.svg">
+        <img class="staticImage" src="assets/chameleonStaticGreen.svg">
+      </div>
+
+
+
   <div class="gamepad">
     <div class="dpad">
       <button class="dpad-btn up">▲</button>
@@ -76,19 +83,51 @@
       <button class="btn-b">B</button>
     </div>
   </div>
+  </div>
+  <svg width="0" height="0">   <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" /> </svg>
 
-  <svg width="0" height="0">   <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" /> </svg> 
+
+  <!-- CODE-Tafel Overlay -->
+  <div id="tutorialOverlay" class="tutorial-overlay">
+    <div class="tutorial-card">
+      <h2>SCHLEIFEN – Einführung</h2>
+
+      <!-- Herzen -->
+      <div class="heart-row">
+        <div class="heart" data-index="0"></div>
+        <div class="heart" data-index="1"></div>
+        <div class="heart" data-index="2"></div>
+      </div>
+
+      <!-- Code-Zeile -->
+      <pre class="code-line">
+for (
+  <span class="code-part init">let i = 0;</span>
+  <span class="code-part cond">i &lt; 3;</span>
+  <span class="code-part step">i++</span>
+) {
+  <span class="code-part body">count(i);</span>
+}
+    </pre>
+
+      <!-- Erklärung -->
+      <ul class="explanation-list">
+        <li class="exp exp-init">let i = 0 → Startwert</li>
+        <li class="exp exp-cond">i &lt; 3 → Bedingung</li>
+        <li class="exp exp-body">count(i) → wird bei jedem Durchlauf ausgeführt</li>
+        <li class="exp exp-step">i++ → Zählweise (i wird erhöht)</li>
+      </ul>
+
+      <button id="tutorialNext" class="tutorial-next-btn">Weiter ➜</button>
+      <button id="tutorialClose" class="tutorial-close-btn">X</button>
+    </div>
+  </div>
 
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
   <script src="js/game1/ChameleonundCodeTafel.js"></script>
-  <script src="js/game.js"></script>
-
-  <!-- 2. PC-Steuerung (Keyboard) -->
-  <script src="js/pc.js"></script>
-
-  <!-- 3. Tablet-Steuerung (Touch / D-Pad) -->
-  <script src="js/tablet.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
+  <script src="js/codeTafel.js"></script>
 </body>
 </html>

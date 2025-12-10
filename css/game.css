@@ -1,8 +1,8 @@
 body {
-      height: 100vh;
-      margin: 0;
-      padding: 0;
-    }
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
 .game-viewport {
   width: 100vw;
   height: 100vh;
@@ -63,21 +63,19 @@ body {
 .bg-layer { z-index: 1; }
 .cloud-layer { z-index: 2; pointer-events: none; } /* so clouds do not block clicks */
 
-    #sprite {
+#sprite {
   position: absolute;
-  top: 71vh;
-  left: 0;
-  
+  top: 72vh;
+  left: 5vw;
+
   /* Visible size */
-  width: 80px;  /* Slightly bigger than 73px to be safe */
+  width: 80px;
   height: 15vh;
 
   z-index: 10;
   overflow: hidden; /* Cuts off the empty space */
   transform-origin: center center;
 
-  /* Debug border - remove this later */
-  /* border: 1px solid red; */
 }
 
 .staticImage {
@@ -85,26 +83,29 @@ body {
   top: 0;
   left: 0;
   height: 100%;
-  width: auto; 
-  
-  display: none; 
+  width: auto;
+
+  display: none;
 }
 
 .walkImage {
   position: absolute;
   top: 0;
   left: 0;
-  height: 93.3%; 
+  height: 93.3%;
   width: auto;
 }
+
+
 #holztafel {
   position: absolute;
   top: 67vh;
   left: 50vw;
-height: 20vh;
+  height: 20vh;
+  z-index: 10;
 
 }
-.game-button {
+.gamegi-button {
   position: absolute;
   top: 60vh;
   left: 54vw;
@@ -233,4 +234,270 @@ height: 20vh;
   display: flex;
   align-items: center;
   justify-content: center;
+}
+#sprite {
+  position: absolute;
+  z-index: 10;   /* damit immer vor den Hintergründen */
+}
+
+#holztafel {
+  position: absolute;
+  top: 67vh;
+  left: 50vw;
+  height: 20vh;
+
+}
+
+.game-button {
+  position: absolute;
+  top: 60vh;
+  left: 54vw;
+
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;      /* macht ihn rund */
+
+  border: 3px solid #222;
+  background: #ffb347;
+  color: #222;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  display: none;   /* erstmal versteckt, nur anzeigen bei Nähe */
+}
+
+/* kleine „Press“-Animation optional */
+.game-button:active {
+  transform: scale(0.95);
+}
+/* --- Touch-Controls unten einblenden --- */
+
+/* D-Pad */
+.gamepad {
+  position: absolute;
+  bottom: 30vh;
+  display: flex;
+  justify-content: space-between;
+  z-index: 50; /* über dem Spiel */
+  width: 90%;
+  left: 4vw;
+}
+
+.dpad-btn,
+.btn-a,
+.btn-b {
+  border: none;
+  background: #222;
+  color: white;
+  font-size: 1.2rem;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+
+.btn-a,
+.btn-b {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;       /* rund */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* A/B-Bereich rechts */
+.ab-buttons {
+  pointer-events: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+/* runde Buttons mit A/B */
+.round-btn {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 2px solid #222;
+  background: #c0392b;
+  color: #fff;
+  font-size: 1.6rem;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 0 #222;
+}
+
+.btn-b {
+  background: #2980b9;
+}
+
+/* Option: auf Desktop ausblenden, nur auf Tablet/Mobile zeigen */
+@media (min-width: 1700px) {
+  .gamepad {
+    display: none;
+  }
+}
+
+.dpad{
+  width: 180px;
+  height: 200px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.up{
+  top: 0;
+  width: 60px;
+  height: 60px;
+}
+.down{
+  width: 60px;
+  height: 60px;
+}
+.middle-row{
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.left{
+  width: 60px;
+  height: 60px;
+}
+.right{
+  width: 60px;
+  height: 60px;
+}
+.ab-buttons{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- Overlay Grundlayout --- */
+.tutorial-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;                /* wird per JS auf flex gesetzt */
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  top: 0/* über allem */
+}
+
+.tutorial-card {
+  width: 90vw;
+  max-width: 600px;
+  background: #1a1a24;
+  border-radius: 16px;
+  padding: 1.5rem;
+  color: #f6eacb;
+  font-family: system-ui, sans-serif;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.tutorial-card h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+/* Herzen */
+.heart-row {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.heart {
+  width: 40px;
+  height: 40px;
+  background: url("../assets/testheartempty.png") center/contain no-repeat;
+  filter: grayscale(1) brightness(0.6);
+  opacity: 0.4;
+}
+
+.heart.active {
+  background-image: url("../assets/testheart.webp"); /* oder gleiche Grafik, nur ohne Filter */
+  filter: none;
+  opacity: 1;
+}
+
+/* Code-Zeile */
+.code-line {
+  background: #11141f;
+  padding: 0.75rem;
+  border-radius: 8px;
+  font-family: "Fira Code", monospace;
+  font-size: 0.9rem;
+  color: #f6eacb;
+  margin: 0 0 1rem 0;
+  white-space: pre;
+}
+
+.code-part {
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.code-part.highlight {
+  color: #00ffd5;
+  text-shadow: 0 0 8px #00ffd5;
+}
+
+/* Erklärungsliste */
+.explanation-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.5rem 0;
+  font-size: 0.9rem;
+}
+
+.explanation-list li {
+  margin-bottom: 0.25rem;
+  opacity: 0.4;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.explanation-list li.highlight {
+  opacity: 1;
+  transform: translateX(4px);
+}
+
+/* Buttons */
+.tutorial-next-btn {
+  display: inline-block;
+  padding: 0.5rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  background: #0074d9;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tutorial-next-btn:active {
+  transform: scale(0.96);
+}
+
+.tutorial-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #333;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
 }
