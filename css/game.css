@@ -1,18 +1,20 @@
+/* ================= GLOBAL & LAYOUT ================= */
 body {
   height: 100vh;
   margin: 0;
   padding: 0;
 }
+
 .game-viewport {
   width: 100vw;
   height: 100vh;
-  overflow: hidden; /* Hides the other levels until we walk to them */
+  overflow: hidden;
   position: relative;
 }
 
 .world-container {
-  display: flex; /* Puts levels side-by-side */
-  width: 400vw; /* 4 levels * 100vw width */
+  display: flex;
+  width: 400vw; /* 4 levels */
   height: 100%;
 }
 
@@ -23,14 +25,14 @@ body {
   overflow: hidden;
 }
 
+/* ================= ENVIRONMENT (Sun, Clouds, BG) ================= */
 .sun-wrapper {
   position: absolute;
   top: 7%;
   left: 45%;
   width: 200px;
   height: 200px;
-  z-index: 5; /* Above background, above clouds */
-
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,38 +46,35 @@ body {
 
 .sun-core {
   position: absolute;
-  width: 80%;         /* Make the core smaller than the rays */
+  width: 80%;
   height: auto;
   z-index: 5;
 }
 
-/* Common styles for layers for perfect fit */
-.bg-layer, .cloud-layer {
+.bg-layer, 
+.cloud-layer {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover; /* filling the screen */
+  object-fit: cover;
   display: block;
 }
 
 .bg-layer { z-index: 1; }
-.cloud-layer { z-index: 2; pointer-events: none; } /* so clouds do not block clicks */
+.cloud-layer { z-index: 2; pointer-events: none; }
 
+/* ================= ENTITIES (Sprite, Items) ================= */
 #sprite {
   position: absolute;
   top: 72vh;
   left: 5vw;
-
-  /* Visible size */
   width: 80px;
   height: 15vh;
-
   z-index: 10;
-  overflow: hidden; /* Cuts off the empty space */
+  overflow: hidden;
   transform-origin: center center;
-
 }
 
 .staticImage {
@@ -84,7 +83,6 @@ body {
   left: 0;
   height: 100%;
   width: auto;
-
   display: none;
 }
 
@@ -96,167 +94,22 @@ body {
   width: auto;
 }
 
-
 #holztafel {
   position: absolute;
   top: 67vh;
   left: 50vw;
   height: 20vh;
   z-index: 10;
-
-}
-.gamegi-button {
-  position: absolute;
-  top: 60vh;
-  left: 54vw;
-
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;      /* macht ihn rund */
-
-  border: 3px solid #222;
-  background: #ffb347;
-  color: #222;
-  font-size: 1.5rem;
-  font-weight: bold;
-  cursor: pointer;
-
-  display: none;   /* erstmal versteckt, nur anzeigen bei Nähe */
 }
 
-/* kleine „Press“-Animation optional */
-.game-button:active {
-  transform: scale(0.95);
-}
-/* --- Touch-Controls unten einblenden --- */
-
-/* D-Pad */
-.gamepad {
-  position: absolute;
-  bottom: 30vh;
-  display: flex;
-  justify-content: space-between;
-  z-index: 50; /* über dem Spiel */
-  width: 90%;
-  left: 4vw;
-}
-
-.dpad-btn,
-.btn-a,
-.btn-b {
-  border: none;
-  background: #222;
-  color: white;
-  font-size: 1.2rem;
-  border-radius: 8px;
-  padding: 10px;
-}
-
-
-.btn-a,
-.btn-b {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;       /* rund */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* A/B-Bereich rechts */
-.ab-buttons {
-  pointer-events: auto;
-  display: flex;
-  gap: 1rem;
-}
-
-/* runde Buttons mit A/B */
-.round-btn {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  border: 2px solid #222;
-  background: #c0392b;
-  color: #fff;
-  font-size: 1.6rem;
-  font-weight: bold;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 0 #222;
-}
-
-.btn-b {
-  background: #2980b9;
-}
-
-/* Option: auf Desktop ausblenden, nur auf Tablet/Mobile zeigen */
-@media (min-width: 1700px) {
-  .gamepad {
-    display: none;
-  }
-}
-
-.dpad{
-  width: 180px;
-  height: 200px;
-  position: relative;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.up{
-  top: 0;
-  width: 60px;
-  height: 60px;
-}
-.down{
-  width: 60px;
-  height: 60px;
-}
-.middle-row{
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-}
-
-.left{
-  width: 60px;
-  height: 60px;
-}
-.right{
-  width: 60px;
-  height: 60px;
-}
-.ab-buttons{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-#sprite {
-  position: absolute;
-  z-index: 10;   /* damit immer vor den Hintergründen */
-}
-
-#holztafel {
-  position: absolute;
-  top: 67vh;
-  left: 50vw;
-  height: 20vh;
-
-}
-
+/* Interaction Button (The 'A' button on the board) */
 .game-button {
   position: absolute;
   top: 60vh;
   left: 54vw;
-
   width: 60px;
   height: 60px;
-  border-radius: 50%;      /* macht ihn rund */
-
+  border-radius: 50%;
   border: 3px solid #222;
   background: #ffb347;
   color: #222;
@@ -264,83 +117,43 @@ body {
   font-weight: bold;
   cursor: pointer;
   z-index: 10;
-  display: none;   /* erstmal versteckt, nur anzeigen bei Nähe */
+  /* display: none; <-- removed this so we can see it, or JS can toggle it */
 }
 
-/* kleine „Press“-Animation optional */
 .game-button:active {
   transform: scale(0.95);
 }
-/* --- Touch-Controls unten einblenden --- */
 
-/* D-Pad */
+#btnA {
+  z-index: 10000;
+}
+
+/* ================= UI CONTROLS (Gamepad) ================= */
 .gamepad {
   position: absolute;
   bottom: 30vh;
   display: flex;
   justify-content: space-between;
-  z-index: 50; /* über dem Spiel */
-  width: 90%;
+  z-index: 50;
+  width: 30%;
   left: 4vw;
 }
 
-.dpad-btn,
-.btn-a,
-.btn-b {
+.dpad-btn {
   border: none;
   background: #222;
   color: white;
   font-size: 1.2rem;
   border-radius: 8px;
   padding: 10px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  
 }
 
-
-.btn-a,
-.btn-b {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;       /* rund */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* A/B-Bereich rechts */
-.ab-buttons {
-  pointer-events: auto;
-  display: flex;
-  gap: 1rem;
-}
-
-/* runde Buttons mit A/B */
-.round-btn {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-radius: 50%;
-  border: 2px solid #222;
-  background: #c0392b;
-  color: #fff;
-  font-size: 1.6rem;
-  font-weight: bold;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 4px 0 #222;
-}
-
-.btn-b {
-  background: #2980b9;
-}
-
-/* Option: auf Desktop ausblenden, nur auf Tablet/Mobile zeigen */
-@media (min-width: 1700px) {
-  .gamepad {
-    display: none;
-  }
-}
-
-.dpad{
+.dpad {
   width: 180px;
   height: 200px;
   position: relative;
@@ -350,45 +163,30 @@ body {
   align-items: center;
   gap: 10px;
 }
-.up{
-  top: 0;
-  width: 60px;
-  height: 60px;
-}
-.down{
-  width: 60px;
-  height: 60px;
-}
-.middle-row{
+
+.middle-row {
   width: 100%;
   display: flex;
   justify-content: space-between;
 }
 
-.left{
+.up, .down, .left, .right {
   width: 60px;
   height: 60px;
-}
-.right{
-  width: 60px;
-  height: 60px;
-}
-.ab-buttons{
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* --- Overlay Grundlayout --- */
+.up { top: 0; }
+
+/* ================= TUTORIAL OVERLAY ================= */
 .tutorial-overlay {
   position: fixed;
   inset: 0;
   background: rgba(0, 0, 0, 0.7);
-  display: none;                /* wird per JS auf flex gesetzt */
+  display: none;
   align-items: center;
   justify-content: center;
   z-index: 1000;
-  top: 0/* über allem */
+  top: 0;
 }
 
 .tutorial-card {
@@ -409,7 +207,6 @@ body {
   text-align: center;
 }
 
-/* Herzen */
 .heart-row {
   display: flex;
   justify-content: center;
@@ -426,12 +223,11 @@ body {
 }
 
 .heart.active {
-  background-image: url("../assets/testheart.webp"); /* oder gleiche Grafik, nur ohne Filter */
+  background-image: url("../assets/testheart.webp");
   filter: none;
   opacity: 1;
 }
 
-/* Code-Zeile */
 .code-line {
   background: #11141f;
   padding: 0.75rem;
@@ -452,7 +248,6 @@ body {
   text-shadow: 0 0 8px #00ffd5;
 }
 
-/* Erklärungsliste */
 .explanation-list {
   list-style: none;
   padding-left: 0;
@@ -471,7 +266,6 @@ body {
   transform: translateX(4px);
 }
 
-/* Buttons */
 .tutorial-next-btn {
   display: inline-block;
   padding: 0.5rem 1.5rem;
@@ -500,8 +294,4 @@ body {
   color: #fff;
   cursor: pointer;
   font-size: 0.8rem;
-}
-
-#btnA{
-  z-index: 10000;
 }

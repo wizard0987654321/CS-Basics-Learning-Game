@@ -3,7 +3,7 @@ import { totalBackgrounds, sprite, world, walkSpeed } from './constants.js';
 
 // State Variables
 let currentBackground = 0;
-let isWalking = false;
+export let isWalking = false;
 let moveTween;
 
 //walking animation 
@@ -104,7 +104,7 @@ function goIdle() {
 function checkRoomSwitch() {
   let spriteX = gsap.getProperty(sprite, "x");
   let viewportWidth = window.innerWidth;
-  let edgeBuffer = 50; // Distance from edge to trigger switch
+  let edgeBuffer = 20; // Distance from edge to trigger switch
 
   // right edge
   if (spriteX >= viewportWidth - edgeBuffer) {
@@ -133,7 +133,7 @@ function nextRoom() {
 
   // Teleport Sprite to LEFT side (entering new room)
   // We place him at 55px so he does not immediately trigger "prevRoom"
-  gsap.set(sprite, { x: 55 });
+  gsap.set(sprite, { x: 25 });
 
   // Resume walking automatically into the new room
   resetMovement("right");
