@@ -4,79 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
-  
   <link rel="stylesheet" href="css/game.css" />
-
+  
   <script type="module" defer src="js/game.js"></script>
 </head>
 <body>
 
   <main class="game-viewport">
+    
+    <div class="world-container"></div> 
 
-    <div class="world-container">
-
-      <section id="level-1" class="level-section">
-        <div id="holzTafeldiv">
-          <img id="holztafel" src="assets/holztafel.png" alt="Board">
-          <button id="btnA" class="game-button">A</button>
-        </div>
-        <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape Normal">
-        <div class="sun-wrapper">
-          <img src="assets/sunRays.svg" class="sun-rays" alt="">
-          <img src="assets/sunCircle.svg" class="sun-core" alt="">
-        </div>
-        <img src="assets/clouds1.svg" class="cloud-layer" alt="Clouds">
-      </section>
-
-      <section id="level-2" class="level-section">
-        <img src="assets/landscapePic1_river.png" class="bg-layer" alt="Landscape River">
-        <div class="sun-wrapper">
-          <img src="assets/sunRays.svg" class="sun-rays" alt="">
-          <img src="assets/sunCircle.svg" class="sun-core" alt="">
-        </div>
-        <img src="assets/clouds2.svg" class="cloud-layer" alt="Clouds">
-      </section>
-
-      <section id="level-3" class="level-section">
-        <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape Normal">
-        <div class="sun-wrapper">
-          <img src="assets/sunRays.svg" class="sun-rays" alt="">
-          <img src="assets/sunCircle.svg" class="sun-core" alt="">
-        </div>
-        <img src="assets/clouds3.svg" class="cloud-layer" alt="Clouds">
-      </section>
-
-      <section id="level-4" class="level-section">
-        <img src="assets/landscapePic2_normal.png" class="bg-layer" alt="Landscape Normal">
-        <div class="sun-wrapper">
-          <img src="assets/sunRays.svg" class="sun-rays" alt="">
-          <img src="assets/sunCircle.svg" class="sun-core" alt="">
-        </div>
-        <img src="assets/clouds4.svg" class="cloud-layer" alt="Clouds">
-      </section>
-
-    </div> 
     <div id="actor-layer">
       <div id="sprite" class="r">
-        <img class="walkImage" src="assets/chameleonWalkGreen.svg" alt="Chameleon Walking">
-        <img class="staticImage" src="assets/chameleonStaticGreen.svg" alt="Chameleon Standing">
+        <img class="walkImage" src="assets/chameleonWalkGreen.svg" alt="Walking">
+        <img class="staticImage" src="assets/chameleonStaticGreen.svg" alt="Standing">
       </div>
     </div>
 
-
     <aside id="ui-layer">
-      
       <div id="tutorialOverlay" class="tutorial-overlay">
-        <div class="tutorial-card">
-          <h2>SCHLEIFEN – Einführung</h2>
-          
-          <div class="heart-row">
-            <div class="heart" data-index="0"></div>
-            <div class="heart" data-index="1"></div>
-            <div class="heart" data-index="2"></div>
-          </div>
+      <div class="tutorial-card">
+        <h2>SCHLEIFEN – Einführung</h2>
+        
+        <div class="heart-row">
+          <div class="heart" data-index="0"></div>
+          <div class="heart" data-index="1"></div>
+          <div class="heart" data-index="2"></div>
+        </div>
 
-          <pre class="code-line">
+        <pre class="code-line">
 for (
   <span class="code-part init">let i = 0;</span>
   <span class="code-part cond">i &lt; 3;</span>
@@ -85,32 +41,31 @@ for (
   <span class="code-part body">count(i);</span>
 }</pre>
 
-          <ul class="explanation-list">
-            <li class="exp exp-init">let i = 0 → Startwert</li>
-            <li class="exp exp-cond">i &lt; 3 → Bedingung</li>
-            <li class="exp exp-body">count(i) → Ausführung</li>
-            <li class="exp exp-step">i++ → Zählweise</li>
-          </ul>
+        <ul class="explanation-list">
+          <li class="exp exp-init">let i = 0 → Startwert</li>
+          <li class="exp exp-cond">i &lt; 3 → Bedingung</li>
+          <li class="exp exp-body">count(i) → Ausführung</li>
+          <li class="exp exp-step">i++ → Zählweise</li>
+        </ul>
 
-          <div class="tutorial-controls">
-            <button id="tutorialNext" class="tutorial-next-btn">Weiter ➜</button>
-            <button id="tutorialClose" class="tutorial-close-btn">X</button>
-          </div>
+        <div class="tutorial-controls">
+          <button id="tutorialNext" class="tutorial-next-btn">Weiter ➜</button>
+          <button id="tutorialClose" class="tutorial-close-btn">X</button>
         </div>
       </div>
+    </div>
 
-      <nav class="gamepad">
-        <div class="dpad">
-          <button class="dpad-btn up" aria-label="Up">▲</button>
-          <div class="middle-row">
-            <button class="dpad-btn left" aria-label="Left">◀</button>
-            <button class="dpad-btn right" aria-label="Right">▶</button>
-          </div>
-          <button class="dpad-btn down" aria-label="Down">▼</button>
+    <nav class="gamepad">
+      <div class="dpad">
+        <button class="dpad-btn up" aria-label="Up">▲</button>
+        <div class="middle-row">
+          <button class="dpad-btn left" aria-label="Left">◀</button>
+          <button class="dpad-btn right" aria-label="Right">▶</button>
         </div>
-      </nav>
-
-    </aside>
+        <button class="dpad-btn down" aria-label="Down">▼</button>
+      </div>
+    </nav>
+       </aside>
 
   </main>
   
@@ -122,9 +77,8 @@ for (
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
-  
   <script src="js/game1/ChameleonundCodeTafel.js"></script>
   <script src="js/codeTafel.js"></script>
 
-</body>
+  </body>
 </html>

@@ -1,10 +1,14 @@
 // gameEngine.js
-import { totalBackgrounds, sprite, world, walkSpeed } from './constants.js';
+import { walkSpeed } from './constants.js';
+import { initLevels } from './levelLoader.js';
 
 // State Variables
-let currentBackground = 0;
 export let isWalking = false;
 let moveTween;
+const totalBackgrounds = initLevels(); 
+let currentBackground = 0;
+const world = document.querySelector(".world-container");
+const sprite = document.querySelector("#sprite");
 
 //walking animation 
 let walk = gsap.to("#sprite .walkImage", {
@@ -104,24 +108,23 @@ function goIdle() {
 function checkRoomSwitch() {
   let spriteX = gsap.getProperty(sprite, "x");
   let viewportWidth = window.innerWidth;
-  let edgeBuffer = 20; // Distance from edge to trigger switch
+  let edgeBuffer = 20;
 
-  // right edge
+  // Right edge
   if (spriteX >= viewportWidth - edgeBuffer) {
+    // We use the dynamic variable totalBackgrounds here
     if (currentBackground < totalBackgrounds - 1) {
       nextRoom();
     } else {
-      // End of game world reached
       stopWalking();
     }
   }
 
-  // left edge
+  // Left edge
   else if (spriteX <= edgeBuffer) {
     if (currentBackground > 0) {
       prevRoom();
     } else {
-      // Start of game world reached
       stopWalking();
     }
   }

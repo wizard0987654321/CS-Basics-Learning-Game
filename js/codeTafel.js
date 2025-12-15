@@ -1,119 +1,110 @@
-// Tutorial-Steuerung
+// js/tutorialLogic.js
+
 window.addEventListener("DOMContentLoaded", () => {
-    const overlay   = document.getElementById("tutorialOverlay");
-    const nextBtn   = document.getElementById("tutorialNext");
-    const closeBtn  = document.getElementById("tutorialClose");
+  const overlay = document.getElementById("tutorialOverlay");
+  const nextBtn = document.getElementById("tutorialNext");
+  const closeBtn = document.getElementById("tutorialClose");
 
-    const hearts    = document.querySelectorAll(".heart");
-    const partInit  = document.querySelector(".code-part.init");
-    const partCond  = document.querySelector(".code-part.cond");
-    const partStep  = document.querySelector(".code-part.step");
-    const partBody  = document.querySelector(".code-part.body");
+  const hearts = document.querySelectorAll(".heart");
+  // Select code parts safely
+  const parts = {
+    init: document.querySelector(".code-part.init"),
+    cond: document.querySelector(".code-part.cond"),
+    step: document.querySelector(".code-part.step"),
+    body: document.querySelector(".code-part.body")
+  };
+  const exps = {
+    init: document.querySelector(".exp-init"),
+    cond: document.querySelector(".exp-cond"),
+    step: document.querySelector(".exp-step"),
+    body: document.querySelector(".exp-body")
+  };
 
-    const expInit   = document.querySelector(".exp-init");
-    const expCond   = document.querySelector(".exp-cond");
-    const expStep   = document.querySelector(".exp-step");
-    const expBody   = document.querySelector(".exp-body");
+  let currentStep = 0;
+  let loopIndex = 0;
 
-    let currentStep = 0;
-    let loopIndex   = 0; // i für die Schleifen-Demo (0,1,2)
+  function resetHighlights() {
+    document.querySelectorAll(".code-part, .explanation-list li")
+      .forEach(el => el.classList.remove("highlight"));
+  }
 
-    function resetHighlights() {
-        document
-            .querySelectorAll(".code-part, .explanation-list li")
-            .forEach(el => el.classList.remove("highlight"));
-    }
-
-    function showStep(step) {
-        resetHighlights();
-
-        switch (step) {
-            case 0:
-                // Intro: alles sichtbar machen, aber noch ohne Highlights
-                gsap.fromTo(".tutorial-card", { scale: 0.8, opacity: 0 }, {
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.4,
-                    ease: "back.out(1.7)"
-                });
-                break;
-            case 1:
-                partInit.classList.add("highlight");
-                expInit.classList.add("highlight");
-                break;
-            case 2:
-                partCond.classList.add("highlight");
-                expCond.classList.add("highlight");
-                break;
-            case 3:
-                partStep.classList.add("highlight");
-                expStep.classList.add("highlight");
-                break;
-            case 4:
-                partBody.classList.add("highlight");
-                expBody.classList.add("highlight");
-                break;
-            case 5:
-                // Schleifendurchlauf animieren: i=0..2 -> Herzen leuchten
-                runLoopDemo();
-                break;
-            default:
-                closeTutorial();
-        }
-    }
-
-    function runLoopDemo() {
-        loopIndex = 0;
-        hearts.forEach(h => h.classList.remove("active"));
-
-        function stepLoop() {
-            if (loopIndex >= 3) return; // i < 3
-
-            const h = hearts[loopIndex];
-
-            gsap.fromTo(h,
-                { scale: 0.5, opacity: 0.3 },
-                {
-                    scale: 1,
-                    opacity: 1,
-                    duration: 0.4,
-                    onStart() { h.classList.add("active"); }
-                }
-            );
-
-            loopIndex++;
-            if (loopIndex < 3) {
-                setTimeout(stepLoop, 500);
-            }
-        }
-
-        stepLoop();
-    }
-
-    function openTutorial() {
-        overlay.style.display = "flex";
-        currentStep = 0;
-        showStep(0);
-    }
-
-    function closeTutorial() {
-        overlay.style.display = "none";
-    }
-
-    nextBtn.addEventListener("click", () => {
-        currentStep++;
-        showStep(currentStep);
-    });
-
-    closeBtn.addEventListener("click", closeTutorial);
-
-    // ----------------- Anbindung an deine A-Taste -----------------
-    const buttonA = document.getElementById("btnA");
-    if (buttonA) {
-        buttonA.addEventListener("click", (e) => {
-            buttonA.style.zIndex="100"
-            e.preventDefault();
-            openTutorial();
+  function showStep(step) {
+    resetHighlights();
+    switch (step) {
+      case 0:
+        gsap.fromTo(".tutorial-card", { scale: 0.8, opacity: 0 }, {
+          scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)"
         });
+        break;
+      case 1:
+        parts.init?.classList.add("highlight");
+        exps.init?.classList.add("highlight");
+        break;
+      case 2:
+        parts.cond?.classList.add("highlight");
+        exps.cond?.classList.add("highlight");
+        break;
+      case 3:
+        parts.step?.classList.add("highlight");
+        exps.step?.classList.add("highlight");
+        break;
+      case 4:
+        parts.body?.classList.add("highlight");
+        exps.body?.classList.add("highlight");
+        break;
+      case 5:
+        runLoopDemo();
+        break;
+      default:
+        closeTutorial();
     }
+  }
+
+  function runLoopDemo() {
+    loopIndex = 0;
+    hearts.forEach(h => h.classList.remove("active"));
+
+    function stepLoop() {
+      if (loopIndex >= 3) return;
+      const h = hearts[loopIndex];
+      if (h) {
+        gsap.fromTo(h, 
+          { scale: 0.5, opacity: 0.3 }, 
+          { scale: 1, opacity: 1, duration: 0.4, onStart: () => h.classList.add("active") }
+        );
+      }
+      loopIndex++;
+      if (loopIndex < 3) setTimeout(stepLoop, 500);
+    }
+    stepLoop();
+  }
+
+  function openTutorial() {
+    overlay.style.display = "flex";
+    currentStep = 0;
+    showStep(0);
+  }
+
+  function closeTutorial() {
+    overlay.style.display = "none";
+  }
+
+  // --- STANDARD EVENT LISTENERS ---
+  if (nextBtn) nextBtn.addEventListener("click", () => {
+    currentStep++;
+    showStep(currentStep);
+  });
+
+  if (closeBtn) closeBtn.addEventListener("click", closeTutorial);
+
+  // --- DYNAMIC EVENT LISTENER (The Fix) ---
+  // We listen to the whole document. If the target clicked is #btnA, we trigger the code.
+  document.addEventListener("click", (e) => {
+    if (e.target && e.target.id === "btnA") {
+      e.preventDefault();
+      // Optional: Force z-index if needed, though CSS should handle this
+      e.target.style.zIndex = "100"; 
+      openTutorial();
+    }
+  });
 });
