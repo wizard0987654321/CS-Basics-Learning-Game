@@ -52,7 +52,8 @@ body {
 }
 
 .bg-layer, 
-.cloud-layer {
+.cloud-layer,
+.trees-layer {
   position: absolute;
   top: 0;
   left: 0;
@@ -62,8 +63,11 @@ body {
   display: block;
 }
 
+
+
 .bg-layer { z-index: 1; }
 .cloud-layer { z-index: 2; pointer-events: none; }
+.trees-layer { z-index: 3; pointer-events: none; }
 
 /* ================= ENTITIES (Sprite, Items) ================= */
 #sprite {

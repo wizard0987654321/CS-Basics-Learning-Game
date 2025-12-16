@@ -6,6 +6,7 @@ const levelsConfig = [
     id: "level-1",
     bgImage: "assets/landscapePic2_normal.png",
     cloudImage: "assets/clouds1.svg",
+    treesImage: "assets/trees1.svg",
     // This custom property determines if we render the board
     hasBoard: true 
   },
@@ -13,18 +14,21 @@ const levelsConfig = [
     id: "level-2",
     bgImage: "assets/landscapePic1_river.png",
     cloudImage: "assets/clouds2.svg",
+    treesImage: "assets/trees2.svg",
     hasBoard: false
   },
   {
     id: "level-3",
     bgImage: "assets/landscapePic2_normal.png",
     cloudImage: "assets/clouds3.svg",
+    treesImage: "assets/trees3.svg",
     hasBoard: false
   },
   {
     id: "level-4",
     bgImage: "assets/landscapePic2_normal.png",
     cloudImage: "assets/clouds4.svg",
+    treesImage: "assets/trees4.svg",
     hasBoard: false
   }
 ];
@@ -64,6 +68,7 @@ export function initLevels() {
       </div>
       
       <img src="${level.cloudImage}" class="cloud-layer" alt="Clouds">
+      <img src="${level.treesImage}" class="trees-layer" alt="Trees">
     `;
 
     // Append to the world
