@@ -63,7 +63,9 @@ body {
   display: block;
 }
 
-
+.trees-layer {
+  filter: grayscale(100%);
+}
 
 .bg-layer { z-index: 1; }
 .cloud-layer { z-index: 2; pointer-events: none; }
@@ -298,4 +300,23 @@ body {
   color: #fff;
   cursor: pointer;
   font-size: 0.8rem;
+}
+
+/* color restore button */
+.color-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  padding: 10px 20px;
+  background: #2ecc71;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.color-btn:hover {
+  background: #27ae60;
 }

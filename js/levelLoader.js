@@ -36,6 +36,9 @@ const levelsConfig = [
 // 2. The Generator Function
 export function initLevels() {
   const worldContainer = document.querySelector('.world-container');
+  // variables created for click tracking and grayscale value
+  let clickCounter = 0;
+  let grayscaleVal = 100;
 
   // Clear container just in case
   worldContainer.innerHTML = ''; 
@@ -60,6 +63,9 @@ export function initLevels() {
     // 2. Construct the full HTML for this section
     section.innerHTML = `
       ${boardHTML}
+
+      <button class="color-btn">Restore Color</button>
+
       <img src="${level.bgImage}" class="bg-layer" alt="Background">
       
       <div class="sun-wrapper">
@@ -70,6 +76,36 @@ export function initLevels() {
       <img src="${level.cloudImage}" class="cloud-layer" alt="Clouds">
       <img src="${level.treesImage}" class="trees-layer" alt="Trees">
     `;
+
+    // functionality for the color button, color restore
+    const btn = section.querySelector('.color-btn');
+    const trees = section.querySelector('.trees-layer');
+
+    // Initial state for this specific section
+    trees.style.filter = `grayscale(100%)`;
+
+    // 3. click event
+    btn.addEventListener('click', () => {
+      // Hide the current button
+      btn.style.display = 'none';
+
+      // Increment global counter
+      clickCounter++;
+
+      // Update the global grayscale variable
+      if (clickCounter >= 4) {
+        grayscaleVal = 0;
+      } else {
+        grayscaleVal -= 15;
+      }
+
+      const allTrees = document.querySelectorAll('.trees-layer');
+      allTrees.forEach((img) => {
+        img.style.filter = `grayscale(${grayscaleVal}%)`;
+      });
+
+      console.log(`Click ${clickCounter}: New Grayscale is ${grayscaleVal}%`);
+    });
 
     // Append to the world
     worldContainer.appendChild(section);
