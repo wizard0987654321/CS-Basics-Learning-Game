@@ -223,13 +223,13 @@ body {
 .heart {
   width: 40px;
   height: 40px;
-  background: url("../assets/testheartempty.png") center/contain no-repeat;
+  background: url("../assets/game/testheartempty.png") center/contain no-repeat;
   filter: grayscale(1) brightness(0.6);
   opacity: 0.4;
 }
 
 .heart.active {
-  background-image: url("../assets/testheart.webp");
+  background-image: url("../assets/game/testheart.webp");
   filter: none;
   opacity: 1;
 }

@@ -4,31 +4,31 @@
 const levelsConfig = [
   {
     id: "level-1",
-    bgImage: "assets/landscapePic2_normal.png",
-    cloudImage: "assets/clouds1.svg",
-    treesImage: "assets/trees1.svg",
+    bgImage: "assets/game/landscapePic2_normal.png",
+    cloudImage: "assets/game/clouds1.svg",
+    treesImage: "assets/game/trees1.svg",
     // This custom property determines if we render the board
     hasBoard: true 
   },
   {
     id: "level-2",
-    bgImage: "assets/landscapePic1_river.png",
-    cloudImage: "assets/clouds2.svg",
-    treesImage: "assets/trees2.svg",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees2.svg",
     hasBoard: false
   },
   {
     id: "level-3",
-    bgImage: "assets/landscapePic2_normal.png",
-    cloudImage: "assets/clouds3.svg",
-    treesImage: "assets/trees3.svg",
+    bgImage: "assets/game/landscapePic2_normal.png",
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/trees3.svg",
     hasBoard: false
   },
   {
     id: "level-4",
-    bgImage: "assets/landscapePic2_normal.png",
-    cloudImage: "assets/clouds4.svg",
-    treesImage: "assets/trees4.svg",
+    bgImage: "assets/game/landscapePic2_normal.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.svg",
     hasBoard: false
   }
 ];
@@ -54,7 +54,7 @@ export function initLevels() {
     if (level.hasBoard) {
       boardHTML = `
         <div id="holzTafeldiv">
-          <img id="holztafel" src="assets/holztafel.png" alt="Board">
+          <img id="holztafel" src="assets/game/holztafel.png" alt="Board">
           <button id="btnA" class="game-button">A</button>
         </div>
       `;
@@ -69,8 +69,8 @@ export function initLevels() {
       <img src="${level.bgImage}" class="bg-layer" alt="Background">
       
       <div class="sun-wrapper">
-        <img src="assets/sunRays.svg" class="sun-rays" alt="Sun Rays">
-        <img src="assets/sunCircle.svg" class="sun-core" alt="Sun Core">
+        <img src="assets/game/sunRays.svg" class="sun-rays" alt="Sun Rays">
+        <img src="assets/game/sunCircle.svg" class="sun-core" alt="Sun Core">
       </div>
       
       <img src="${level.cloudImage}" class="cloud-layer" alt="Clouds">

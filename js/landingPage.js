@@ -1,113 +1,39 @@
-// Register ScrollTrigger plugin (if available) and refresh trigger positions
-if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-  try { gsap.registerPlugin(ScrollTrigger); } catch(e) { /* already registered */ }
-  ScrollTrigger.refresh();
-  window.addEventListener('resize', () => ScrollTrigger.refresh());
-}
-
-// Animation prototype using GSAP
-gsap.from(".title", {
-  y: -100,         // animate down from above
-  duration: 1.2,
-  ease: "bounce.out"   // bounce!
-});
+// Register the ScrollTrigger plugin
+gsap.registerPlugin(ScrollTrigger);
 
 
-const btn = document.querySelector(".cta");
-    btn.addEventListener("click", () => {
-      window.open("game.html", "_blank");
-});
+gsap.fromTo("#main-logo", 
+  { 
+    y: -600,    // Start 600px above its natural position
+    opacity: 0, 
+    scale: 0.8  // Slightly smaller while falling
+  }, 
+  { 
+    duration: 1.8, 
+    y: 0,       // End at its natural center
+    opacity: 1, 
+    scale: 1, 
+    ease: "bounce.out", // The magic "falling bounce" effect
+    delay: 0.5 
+  }
+);
 
-    btn.addEventListener("mousemove", (e) => {
-      const rect = btn.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-
-      gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3 });
-    });
-
-    btn.addEventListener("mouseleave", () => {
-      gsap.to(btn, { x: 0, y: 0, duration: 0.4 });
-    });
-
-
-    gsap.to(".float", {
-      y: -5,
-      x: 5,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-      duration: 2.5,
-      stagger: 0.6
-    });
-
-
-  const cards = document.querySelectorAll('.card');
-
-  cards.forEach(card => {
-    const inner = card.querySelector('.card-inner');
-    let flipped = false; // track if already flipped
-
-    card.addEventListener('mouseenter', () => {
-      if (!flipped) {
-        gsap.to(inner, { duration: 0.6, rotationY: 180, ease: "power2.inOut" });
-        flipped = true; // stay flipped
-      }
-    });
-  });
-
-  const btn2 = document.querySelector(".animated-btn");
-const lineH = btn2.querySelector(".horizontal");
-const lineV = btn2.querySelector(".vertical");
-
-btn2.addEventListener("mouseenter", () => {
-  gsap.to(lineH, { width: "100%", duration: 0.5, ease: "power2.out" });
-  gsap.to(lineV, { height: "100%", duration: 0.5, ease: "power2.out" });
-});
-
-btn2.addEventListener("mouseleave", () => {
-  gsap.to(lineH, { width: 0, duration: 0.5, ease: "power2.in" });
-  gsap.to(lineV, { height: 0, duration: 0.5, ease: "power2.in" });
-});
-
-
-
-
-
-const element = document.querySelector(".typewriter");
-const text = element.textContent;
-element.textContent = ""; 
-
-gsap.to({ length: 0 }, {
-  length: text.length,
-  duration: 3,
-  ease: "none",
-  onUpdate: function() {
-    element.textContent = text.substr(0, Math.floor(this.targets()[0].length));
-  },
+const tl = gsap.timeline({
   scrollTrigger: {
-    trigger: ".typewriter",
-    start: "top bottom",     // start when the top of the element reaches the bottom of the viewport
-    toggleActions: 'play none none none',
-    once: true
+    trigger: ".parallax-container",
+    start: "top top",    // Start when the top of the container hits the top of the viewport
+    end: "bottom top",   // End when the bottom of the container hits the top of the viewport
+    scrub: true,         // Smoothly links scroll position to animation
+    pin: true            // Keeps the section stuck while layers move
   }
 });
 
-// From-left fade-in
-// (ScrollTrigger-driven `.fromLeft` animation added below; kept for reference.)
-    // fromLeft animations (fade and slide in from the left) — triggered when they enter the viewport
-    if (document.querySelector('.fromLeft')) {
-      gsap.from('.fromLeft', {
-        x: -50,
-        opacity: 0,
-        duration: 0.9,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '.fromLeft',
-          start: 'top bottom',
-          toggleActions: 'play none none none',
-          once: true
-        }
-      });
-    }
-// Animation prototype using GSAP
+// Layer 1: Moves slightly down (slower)
+tl.to(".layer-bg", { yPercent: 10, ease: "none" }, 0);
+
+// Layer 2: Moves a bit more (medium)
+tl.to(".layer-mid", { yPercent: -5, ease: "none" }, 0);
+
+// Layer 3: Moves the most (fastest foreground)
+tl.to(".layer-fg", { yPercent: -15, ease: "none" }, 0);
+
