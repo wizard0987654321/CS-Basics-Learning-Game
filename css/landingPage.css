@@ -53,6 +53,203 @@
 .cta {
   font-family: 'Press Start 2P';
   padding: 0.5rem;
+  border: 6px solid #116BBF;
+  border-radius: 8px;
+  color: #116BBF;
+  background-color: white;
+}
+
+.cta:hover {
+  background-color: #116BBF;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.video-section {
+  width: 100%;
+  padding: 80px 0; /* Vertical spacing between sections */
+}
+
+.video-wrapper {
+  /* This creates the 10% "margin" on the sides */
+  padding: 0 10%; 
+  width: 100%;
+  max-width: 1920px; /* Prevents the video from becoming too huge on ultra-wide monitors */
+  margin: 0 auto;
+}
+
+.game-video {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.video-text {
+  text-align: center;
+  margin-bottom: 40px; 
+  color: white;
+}
+
+.video-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #116BBF; 
+  padding: 50px;
+}
+
+.video-description {
+  font-family: 'Press Start 2P', cursive; 
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 800px;
+  margin: 0 auto;
+  color: black
+}
+
+.video-description span {
+  color: #116BBF;
+}
+
+a {
+  text-decoration: none;
+}
+
+.charactersTitle {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 24px;
+  color: #116BBF;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.character-section {
+  padding: 100px 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slider-container {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px; /* Essential for 3D */
+}
+
+.slider-wrapper {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  transform-style: preserve-3d;
+}
+
+.card {
+  position: absolute;
+  width: 100%;
+  height: 100%; 
+  border: 6px solid #116BBF;
+  display: flex;
+  justify-content: center;
+  transition: transform 0.5s ease;
+  user-select: none;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Arrow Styling */
+.nav-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #116BBF;
+  z-index: 100;
+  transition: transform 0.2s;
+}
+
+.nav-btn:hover { transform: scale(1.2); }
+
+.nav-btn img { width: 50px; }
+
+.world-preview-section {
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 150px; /* Space between the two world sections */
+}
+
+.world-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* Image Container Styles */
+.image-container {
+  width: 70%; /* Image takes most of the width */
+  aspect-ratio: 16 / 9;
+  border: 4px solid #fff;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* The "Broken" Text Box */
+.text-box {
+  position: absolute;
+  width: 70%;
+  z-index: 2;
+  box-shadow: 15px 15px 0px #000; /* Retro shadow */
+  border: 4px solid black;
+  padding: 0.5rem;
+  top: 80px;
+}
+
+/* Layout 1: Text on Right */
+.world-right {
+  justify-content: flex-start;
+}
+.world-right .text-box {
+  right: 0; /* Breaks out to the right */
+}
+
+/* Layout 2: Text on Left */
+.world-left {
+  justify-content: flex-end;
+}
+.world-left .text-box {
+  left: 0; /* Breaks out to the left */
+}
+
+.world-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.7rem;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.world-description {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  padding: 0 2rem;
 }
 
 @media (min-width: 768px) {
@@ -61,8 +258,42 @@
   }
 
   .cta {
-    font-size: 12px;
-    padding: 12px 20px;
+    font-size: 18px;
+    padding: 0.75rem 1.5rem;
+    width: 20%;
   }
+
+  .video-wrapper {
+    padding: 0 20%;
+  }
+  .video-section {
+    padding: 40px 0;
+  }
+
+  .video-title {
+    font-size: 36px;
+  }
+  .video-description {
+    font-size: 22px;
+    line-height: 2;
+  }
+
+  .nav-btn {
+    padding: 20px;
+  }
+
+  .world-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  padding-left: 0.5rem;
+}
+
+.world-description {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1.8rem;
+  line-height: 1.5;
+  padding: 0 4rem;
+}
 }
 
