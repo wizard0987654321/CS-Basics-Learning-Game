@@ -1,9 +1,80 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.9);
+  border-bottom: 2px solid #116BBF;
+  padding: 15px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+}
+
+.nav-logo {
+  font-family: 'Press Start 2P', cursive;
+  color: white;
+  font-size: 14px;
+}
+
+.hamburger {
+  display: block;
+  cursor: pointer;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  background-color: white;
+  transition: all 0.3s ease-in-out;
+}
+
+.nav-menu {
+  position: fixed;
+  left: -100%;
+  top: 70px;
+  flex-direction: column;
+  background-color: rgba(0, 0, 0, 0.95);
+  width: 100%;
+  text-align: center;
+  transition: 0.3s;
+  list-style: none;
+  padding: 20px 0;
+}
+
+.nav-menu.active {
+  left: 0;
+}
+
+.nav-link {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: white;
+  text-decoration: none;
+  display: block;
+  padding: 15px;
+}
 
 .parallax-container {
   position: relative;
   width: 100%;
-  height: 100vh; /* Full height of the phone/monitor */
+  height: 100vh;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -16,20 +87,26 @@
   left: 0;
   width: 100%;
   height: 100%;
-  /* This ensures your 375x721 aspect ratio covers the screen without stretching */
-  object-fit: cover; 
+  object-fit: cover;
   will-change: transform;
 }
 
-/* Optional: Ensure the foreground is always on top */
-.layer-fg { z-index: 3; }
-.layer-mid { z-index: 2; }
-.layer-bg { z-index: 1; }
+.layer-fg {
+  z-index: 3;
+}
+
+.layer-mid {
+  z-index: 2;
+}
+
+.layer-bg {
+  z-index: 1;
+}
 
 #main-logo {
   width: 75%;
   height: auto;
-  opacity: 0; /* Hidden until GSAP starts */
+  opacity: 0;
   filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.3));
   will-change: transform;
 }
@@ -37,7 +114,6 @@
 .logo-wrapper {
   width: 100vw;
   height: 50vh;
-  overflow: visible; 
   z-index: 4;
   display: flex;
   justify-content: center;
@@ -57,25 +133,24 @@
   border-radius: 8px;
   color: #116BBF;
   background-color: white;
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .cta:hover {
   background-color: #116BBF;
   color: white;
   cursor: pointer;
-  transition: background-color 0.3s, color 0.3s;
 }
 
 .video-section {
   width: 100%;
-  padding: 80px 0; /* Vertical spacing between sections */
+  padding: 80px 0;
 }
 
 .video-wrapper {
-  /* This creates the 10% "margin" on the sides */
-  padding: 0 10%; 
+  padding: 0 10%;
   width: 100%;
-  max-width: 1920px; /* Prevents the video from becoming too huge on ultra-wide monitors */
+  max-width: 1920px;
   margin: 0 auto;
 }
 
@@ -87,7 +162,7 @@
 
 .video-text {
   text-align: center;
-  margin-bottom: 40px; 
+  margin-bottom: 40px;
   color: white;
 }
 
@@ -95,25 +170,21 @@
   font-family: 'Press Start 2P', cursive;
   font-size: 24px;
   line-height: 1.5;
-  color: #116BBF; 
+  color: #116BBF;
   padding: 50px;
 }
 
 .video-description {
-  font-family: 'Press Start 2P', cursive; 
+  font-family: 'Press Start 2P', cursive;
   font-size: 14px;
   line-height: 1.8;
   max-width: 800px;
   margin: 0 auto;
-  color: black
+  color: black;
 }
 
 .video-description span {
   color: #116BBF;
-}
-
-a {
-  text-decoration: none;
 }
 
 .charactersTitle {
@@ -140,7 +211,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1000px; /* Essential for 3D */
+  perspective: 1000px;
 }
 
 .slider-wrapper {
@@ -153,7 +224,7 @@ a {
 .card {
   position: absolute;
   width: 100%;
-  height: 100%; 
+  height: 100%;
   border: 6px solid #116BBF;
   display: flex;
   justify-content: center;
@@ -167,7 +238,6 @@ a {
   object-fit: cover;
 }
 
-/* Arrow Styling */
 .nav-btn {
   background: none;
   border: none;
@@ -177,15 +247,19 @@ a {
   transition: transform 0.2s;
 }
 
-.nav-btn:hover { transform: scale(1.2); }
+.nav-btn:hover {
+  transform: scale(1.2);
+}
 
-.nav-btn img { width: 50px; }
+.nav-btn img {
+  width: 50px;
+}
 
 .world-preview-section {
   padding: 100px 10%;
   display: flex;
   flex-direction: column;
-  gap: 150px; /* Space between the two world sections */
+  gap: 150px;
 }
 
 .world-card {
@@ -195,9 +269,8 @@ a {
   align-items: center;
 }
 
-/* Image Container Styles */
 .image-container {
-  width: 70%; /* Image takes most of the width */
+  width: 70%;
   aspect-ratio: 16 / 9;
   border: 4px solid #fff;
   overflow: hidden;
@@ -211,31 +284,31 @@ a {
   transition: transform 0.5s ease;
 }
 
-/* The "Broken" Text Box */
 .text-box {
   position: absolute;
   width: 70%;
   z-index: 2;
-  box-shadow: 15px 15px 0px #000; /* Retro shadow */
+  box-shadow: 15px 15px 0px #000;
   border: 4px solid black;
   padding: 0.5rem;
   top: 80px;
+  background: white;
 }
 
-/* Layout 1: Text on Right */
 .world-right {
   justify-content: flex-start;
 }
+
 .world-right .text-box {
-  right: 0; /* Breaks out to the right */
+  right: 0;
 }
 
-/* Layout 2: Text on Left */
 .world-left {
   justify-content: flex-end;
 }
+
 .world-left .text-box {
-  left: 0; /* Breaks out to the left */
+  left: 0;
 }
 
 .world-title {
@@ -252,7 +325,7 @@ a {
   padding: 0 2rem;
 }
 
-.testimonial-pim-wrapper {
+.testimonial-pin-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -276,7 +349,6 @@ a {
 .testimonial-header {
   display: flex;
   margin-bottom: 1rem;
-
 }
 
 .user-name {
@@ -303,72 +375,143 @@ a {
   color: black;
 }
 
+.game-footer {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+.footer-copy {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: black;
+  letter-spacing: 1px;
+}
+
+.social-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  width: 80vw;
+}
+
+.social-link {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  color: #116BBF;
+  padding: 10px;
+  transition: all 0.3s ease;
+  width: 20%;
+  text-decoration: none;
+}
+
+.social-link:hover {
+  color: #ffffff;
+  background-color: #116BBF;
+  transform: translateY(-5px);
+}
+
+.social-link img {
+  width: 85%;
+}
+
 @media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+  
+  .nav-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    background: transparent;
+    padding: 0;
+  }
+  
+  .nav-link {
+    font-size: 12px;
+    margin-left: 20px;
+    padding: 0;
+  }
+  
+  .nav-link:hover {
+    color: #116BBF;
+  }
+  
   #main-logo {
     width: 100%;
   }
-
+  
   .cta {
     font-size: 18px;
     padding: 0.75rem 1.5rem;
     width: 20%;
   }
-
+  
   .video-wrapper {
     padding: 0 20%;
   }
+  
   .video-section {
     padding: 40px 0;
   }
-
+  
   .video-title {
     font-size: 36px;
   }
+  
   .video-description {
     font-size: 22px;
     line-height: 2;
   }
-
+  
   .nav-btn {
     padding: 20px;
   }
-
+  
   .world-title {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 2rem;
-  margin-bottom: 1rem;
-  padding-left: 0.5rem;
+    font-size: 2rem;
   }
-
+  
   .world-description {
-    font-family: 'Press Start 2P', cursive;
     font-size: 1.8rem;
-    line-height: 1.5;
     padding: 0 4rem;
   }
-
+  
   #testimonial-root {
     display: flex;
-    flex-direction: row;
     gap: 2.5rem;
     flex-wrap: wrap;
     justify-content: center;
   }
-
+  
   .testimonial-card {
     width: 45%;
   }
-
+  
   .user-name {
     font-size: 15px;
   }
-
+  
   .user-occupation {
     font-size: 12px;
   }
-
+  
   .testimonial-text {
     font-size: 14px;
   }
+  
+  .social-links {
+    width: 50vw;
+  }
 }
-

@@ -13,6 +13,26 @@
 </head>
 <body>
 
+  <nav class="navbar">
+  <div class="nav-container">
+    <div class="nav-logo">codeChameleon</div>
+    
+    <div class="hamburger" id="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#video-section" class="nav-link">Über Spiel</a></li>
+      <li><a href="#character-section" class="nav-link">Charaktere</a></li>
+      <li><a href="#world-section" class="nav-link">Welten</a></li>
+      <li><a href="#testimonial-section" class="nav-link">Testimonials</a></li>
+      <li><a href="#footer-section" class="nav-link">Kontakt</a></li>
+    </ul>
+  </div>
+</nav>
+
   <section class="parallax-container">
   <img src="assets/landingpage/sky.svg" class="layer layer-bg" alt="Background">
 
@@ -30,7 +50,7 @@
 </div>
 
 
-<section class="video-section">
+<section id="video-section" class="video-section">
   <div class="video-wrapper">
     <video controls poster="assets/landingpage/video-thumbnail.jpg" class="game-video">
       <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
@@ -48,7 +68,7 @@
     </div>
 </section>
 
-<section class="character-section">
+<section id="character-section" class="character-section">
   <h2 class="charactersTitle">Entdecke interessante Charaktere – die Freunde und Feinde.</h2>
   
   <div class="slider-container">
@@ -72,7 +92,7 @@
 
 
 
-<section class="world-preview-section">
+<section id="world-section" class="world-preview-section">
   
   <div class="world-card world-right">
     <div class="image-container">
@@ -100,12 +120,34 @@
 </section>
 
 
-<section class="testimonial-section" id="testimonial-trigger">
+<section class="testimonial-section" id="testimonial-section">
   <div class="testimonial-pin-wrapper">
     <h2 class="testimonials-title">Was die Coder sagen</h2>
     <div class="testimonial-stack-container" id="testimonial-root"></div>
   </div>
 </section>
 
+
+<footer id="footer-section" class="game-footer">
+  <div class="footer-content">
+    
+    <div class="social-links">
+      <a href="https://www.instagram.com/thmittelhessen/?hl=en" target="_blank" class="social-link float">
+        <img src="assets/landingpage/instagramLogo.svg" alt="Instagram">
+      </a>
+      <a href="https://www.facebook.com/thm.de/" target="_blank" class="social-link float">
+        <img src="assets/landingpage/facebookLogo.svg" alt="Facebook">
+      </a>
+      <a href="https://de.linkedin.com/school/technische-hochschule-mittelhessen/" target="_blank" class="social-link float">
+        <img src="assets/landingpage/linkedinLogo.svg" alt="LinkedIn">
+      </a>
+      <a href="https://git.thm.de/gsbs28/frontend-development" target="_blank" class="social-link float">
+        <img src="assets/landingpage/gitlabLogo.svg" alt="GitLab">
+      </a>
+    </div>
+
+    <p class="footer-copy">&copy; 2025 codeChameleon - THM Project</p>
+  </div>
+</footer>
 </body>
 </html>
