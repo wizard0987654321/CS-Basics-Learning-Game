@@ -1,6 +1,18 @@
 export function responsiveNavbar() {
     const hamburger = document.querySelector("#hamburger");
     const navMenu = document.querySelector("#nav-menu");
+    const navLogo = document.querySelector(".nav-logo"); // 1. Select the logo
+
+    // 2. Scroll to top logic
+    if (navLogo) {
+        navLogo.style.cursor = "pointer"; // Make it look clickable
+        navLogo.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    }
 
     // if hamburger clicked, show navbar for mobile
     hamburger.addEventListener("click", () => {
