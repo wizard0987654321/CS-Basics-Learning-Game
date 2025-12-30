@@ -3,9 +3,9 @@ export function responsiveNavbar() {
     const navMenu = document.querySelector("#nav-menu");
     const navLogo = document.querySelector(".nav-logo"); // 1. Select the logo
 
-    // 2. Scroll to top logic
+    // scroll to the top if game name on navbar clicked
     if (navLogo) {
-        navLogo.style.cursor = "pointer"; // Make it look clickable
+        navLogo.style.cursor = "pointer"; 
         navLogo.addEventListener("click", () => {
             window.scrollTo({
                 top: 0,
