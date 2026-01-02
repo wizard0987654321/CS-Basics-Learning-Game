@@ -24,34 +24,6 @@
     <aside id="ui-layer">
       <div id="tutorialOverlay" class="tutorial-overlay">
       <div class="tutorial-card">
-        <h2>SCHLEIFEN – Einführung</h2>
-        
-        <div class="heart-row">
-          <div class="heart" data-index="0"></div>
-          <div class="heart" data-index="1"></div>
-          <div class="heart" data-index="2"></div>
-        </div>
-
-        <pre class="code-line">
-for (
-  <span class="code-part init">let i = 0;</span>
-  <span class="code-part cond">i &lt; 3;</span>
-  <span class="code-part step">i++</span>
-) {
-  <span class="code-part body">count(i);</span>
-}</pre>
-
-        <ul class="explanation-list">
-          <li class="exp exp-init">let i = 0 → Startwert</li>
-          <li class="exp exp-cond">i &lt; 3 → Bedingung</li>
-          <li class="exp exp-body">count(i) → Ausführung</li>
-          <li class="exp exp-step">i++ → Zählweise</li>
-        </ul>
-
-        <div class="tutorial-controls">
-          <button id="tutorialNext" class="tutorial-next-btn">Weiter ➜</button>
-          <button id="tutorialClose" class="tutorial-close-btn">X</button>
-        </div>
       </div>
     </div>
 
@@ -78,7 +50,7 @@ for (
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
   <script src="js/game1/ChameleonundCodeTafel.js"></script>
-  <script src="js/codeTafel.js"></script>
+  <script type="module" src="js/boardButtonClick.js"></script>
 
   </body>
 </html>

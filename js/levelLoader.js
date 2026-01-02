@@ -7,6 +7,8 @@ const levelsConfig = [
     cloudImage: "assets/game/clouds1.svg",
     treesImage: "assets/game/trees1.svg",
     hasBoard: true,
+    boardButtonText: "A",
+    overlaySource: "loops_intro",
     sunMessage: "1.1 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
   },
   {
@@ -14,9 +16,10 @@ const levelsConfig = [
     bgImage: "assets/game/landscapePic1_river.png",
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees2.svg",
-    hasBoard: false,
+    hasBoard: true,
+    boardButtonText: "B",
+    overlaySource: "loops_quiz",
     sunMessage: "1.2 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
-    
   },
   {
     id: "level-1.3",
@@ -49,10 +52,12 @@ export function initLevels() {
     section.className = 'level-section';
 
     let boardHTML = level.hasBoard ? `
-        <div id="holzTafeldiv">
-          <img id="holztafel" src="assets/game/holztafel.png" alt="Board">
-          <button id="btnA" class="game-button">A</button>
-        </div>` : '';
+    <div class="holzTafeldiv">
+      <img id="holztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
+      <button class="game-button tutorial-trigger" data-tutorial="${level.overlaySource}">
+        ${level.boardButtonText}
+      </button> 
+    </div>` : '';
 
     section.innerHTML = `
   ${boardHTML}
