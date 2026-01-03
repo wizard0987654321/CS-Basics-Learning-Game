@@ -27,7 +27,7 @@ window.addEventListener("DOMContentLoaded", () => {
         
         if (data.type === "quiz") {
           startQuiz(card); 
-        } else {
+        } else if (data.type === "tutorial") {
           initTutorialLogic(card);
         }
       }
