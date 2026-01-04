@@ -6,24 +6,35 @@ export const tutorialLibrary = {
     title: "SCHLEIFEN – Einführung",
     html: `
       <div class="heart-row">
-        <div class="heart" data-index="0"></div>
-        <div class="heart" data-index="1"></div>
-        <div class="heart" data-index="2"></div>
-      </div>
-      <pre class="code-line">
+            <div class="heart" data-index="0"></div>
+            <div class="heart" data-index="1"></div>
+            <div class="heart" data-index="2"></div>
+          </div>
+
+          <pre class="code-line">
 for (
   <span class="code-part init">let i = 0;</span>
-  <span class="code-part cond">i < 3;</span>
+  <span class="code-part cond">i &lt; 3;</span>
   <span class="code-part step">i++</span>
 ) {
-  <span class="code-part body">count(i);</span>
+  <span class="code-part body">herzenAuffüllen();</span>
 }</pre>
-      <ul class="explanation-list">
-        <li class="exp exp-init">let i = 0 → Startwert</li>
-        <li class="exp exp-cond">i < 3 → Bedingung</li>
-        <li class="exp exp-body">count(i) → Ausführung</li>
-        <li class="exp exp-step">i++ → Zählweise</li>
-      </ul>
+
+          <!-- ERKLÄRUNGEN (DYNAMISCH) -->
+          <ul class="explanation-list">
+            <li class="exp exp-init">
+              let i = <span id="eI">0</span> → Startwert
+            </li>
+            <li class="exp exp-cond">
+              <span id="eCond">0</span> &lt; 3 → Bedingung
+            </li>
+            <li class="exp exp-body">
+              Heart aufgefüllt (<span id="eHearts">0</span>/3)
+            </li>
+            <li class="exp exp-step">
+              i++ → Zählweise
+            </li>
+          </ul>
     `
   },
     loops_quiz: {
