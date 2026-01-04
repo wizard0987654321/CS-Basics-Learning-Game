@@ -1,18 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
   <link rel="stylesheet" href="css/game.css" />
-  
+
   <script type="module" defer src="js/game.js"></script>
 </head>
+
 <body>
 
   <main class="game-viewport">
-    
-    <div class="world-container"></div> 
+
+    <div class="world-container"></div>
 
     <div id="actor-layer">
       <div id="sprite" class="r">
@@ -23,35 +25,35 @@
 
     <aside id="ui-layer">
       <div id="tutorialOverlay" class="tutorial-overlay">
-      <div class="tutorial-card">
-      </div>
-    </div>
-
-    <!-- test wooden code board START -->
-    <div class="testHolzTafeldiv">
-      <img id="testholztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
-      <button class="game-button tutorial-trigger" id="testButton">
-        A
-      </button> 
-    </div>
-    <!-- test wooden code board END -->
-
-    <nav class="gamepad">
-      <div class="dpad">
-        <button class="dpad-btn up" aria-label="Up">▲</button>
-        <div class="middle-row">
-          <button class="dpad-btn left" aria-label="Left">◀</button>
-          <button class="dpad-btn right" aria-label="Right">▶</button>
+        <div class="tutorial-card">
         </div>
-        <button class="dpad-btn down" aria-label="Down">▼</button>
       </div>
-    </nav>
-       </aside>
+
+      <!-- test wooden code board START -->
+      <div class="testHolzTafeldiv">
+        <img id="testholztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
+        <button class="game-button tutorial-trigger" id="testButton">
+          A
+        </button>
+      </div>
+      <!-- test wooden code board END -->
+
+      <nav class="gamepad">
+        <div class="dpad">
+          <button class="dpad-btn up" aria-label="Up">▲</button>
+          <div class="middle-row">
+            <button class="dpad-btn left" aria-label="Left">◀</button>
+            <button class="dpad-btn right" aria-label="Right">▶</button>
+          </div>
+          <button class="dpad-btn down" aria-label="Down">▼</button>
+        </div>
+      </nav>
+    </aside>
 
   </main>
-  
-  <svg width="0" height="0" style="position:absolute; visibility:hidden;"> 
-    <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" /> 
+
+  <svg width="0" height="0" style="position:absolute; visibility:hidden;">
+    <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" />
   </svg>
 
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
@@ -60,7 +62,8 @@
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
   <script src="js/game1/ChameleonundCodeTafel.js"></script>
   <script type="module" src="js/boardButtonClick.js"></script>
-  <script type="module" src="js/game1/testLogic.js"></script>
+  <script type="module" src="js/testLogic.js"></script>
 
-  </body>
+</body>
+
 </html>
