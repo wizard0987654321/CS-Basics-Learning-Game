@@ -1,6 +1,6 @@
 // js/levelLoader.js
 
-const levelsConfig = [
+export const levelsConfig = [
   {
     id: "level-1.1",
     bgImage: "assets/game/landscapePic2_normal.png",
@@ -9,7 +9,8 @@ const levelsConfig = [
     hasBoard: true,
     boardButtonText: "A",
     overlaySource: "loops_intro",
-    sunMessage: "1.1 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
+    sunMessage: "1.1 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks..
+    completed: false
   },
   {
     id: "level-1.2",
@@ -19,7 +20,8 @@ const levelsConfig = [
     hasBoard: true,
     boardButtonText: "B",
     overlaySource: "loops_quiz",
-    sunMessage: "1.2 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
+    sunMessage: "1.2 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    completed: false
   },
   {
     id: "level-1.3",
@@ -27,7 +29,8 @@ const levelsConfig = [
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/trees3.svg",
     hasBoard: false,
-    sunMessage: "1.3 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
+    sunMessage: "1.3 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    completed: false
   },
   {
     id: "level-1.4",
@@ -35,7 +38,48 @@ const levelsConfig = [
     cloudImage: "assets/game/clouds4.svg",
     treesImage: "assets/game/trees4.svg",
     hasBoard: false,
-    sunMessage: "1.4 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen" // The world speaks...
+    sunMessage: "1.4 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    completed: false
+  },
+  {
+    id: "level-2.1",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.svg",
+    hasBoard: true,
+    boardButtonText: "C",
+    overlaySource: "loops_intro",
+    sunMessage: "2.1 Level, Willkommen im neuen Abschnitt!",
+    completed: false
+  },
+  {
+    id: "level-2.2",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.svg",
+    hasBoard: true,
+    boardButtonText: "D",
+    overlaySource: "loops_quiz",
+    sunMessage: "2.2 Level, bleib dran!",
+    completed: false
+  },
+  {
+    id: "level-2.3",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.svg",
+    hasBoard: false,
+    sunMessage: "2.3 Level, die Welt verändert sich...",
+    completed: false
+  },
+  {
+    id: "level-2.4",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.svg",
+    hasBoard: false,
+    sunMessage: "2.4 Level, du hast das Ende erreicht!",
+    completed: false
   }
 ];
 
@@ -83,17 +127,29 @@ export function initLevels() {
     trees.style.filter = `grayscale(100%)`;
 
     btn.addEventListener('click', () => {
+      // MARK LEVEL AS COMPLETED
+      level.completed = true; 
+      
       btn.style.display = 'none';
       clickCounter++;
       grayscaleVal = (clickCounter >= 4) ? 0 : grayscaleVal - 15;
-      document.querySelectorAll('.trees-layer').forEach(img => {
-        img.style.filter = `grayscale(${grayscaleVal}%)`;
-        messageElement.style.display = "block";
-      });
+      
+
+      syncTreesColor(grayscaleVal);
+      // Update local tree layer and show message
+      trees.style.filter = `grayscale(${grayscaleVal}%)`;
+      messageElement.style.display = "block";
     });
 
     worldContainer.appendChild(section);
   });
 
   return levelsConfig.length;
+}
+
+function syncTreesColor(value) {
+  const allTrees = document.querySelectorAll('.trees-layer');
+  allTrees.forEach(img => {
+    img.style.filter = `grayscale(${value}%)`;
+  });
 }

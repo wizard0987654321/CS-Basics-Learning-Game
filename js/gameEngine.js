@@ -1,6 +1,6 @@
 // gameEngine.js
 import { walkSpeed } from './constants.js';
-import { initLevels } from './levelLoader.js';
+import { initLevels, levelsConfig } from './levelLoader.js';
 
 // State Variables
 export let isWalking = false;
@@ -131,15 +131,40 @@ function checkRoomSwitch() {
 }
 
 function nextRoom() {
-  currentBackground++;
-  switchBackground();
+  // 1. Check if we are at the end of a block of 4 (Room index 3, 7, etc.)
+  // We use (currentBackground + 1) because room 1.4 is index 3.
+  const isFourthRoom = (currentBackground + 1) % 4 === 0;
 
-  // Teleport Sprite to LEFT side (entering new room)
-  // We place him at 55px so he does not immediately trigger "prevRoom"
-  gsap.set(sprite, { x: 25 });
+  if (isFourthRoom) {
+    // 2. Determine which 4 levels to check
+    // For room 1.4 (index 3), check indexes 0, 1, 2, 3
+    const startIdx = currentBackground - 3;
+    const currentBlock = levelsConfig.slice(startIdx, currentBackground + 1);
+    
+    // 3. Verify all levels in this block are completed
+    const allRestored = currentBlock.every(level => level.completed === true);
 
-  // Resume walking automatically into the new room
-  resetMovement("right");
+    if (!allRestored) {
+      console.log("Gate Locked: Restore all colors in this world first!");
+      
+      // Stop the player and bounce them back slightly so they don't get stuck on the edge
+      stopWalking();
+      gsap.to(sprite, { x: "-=50", duration: 0.5 }); 
+      
+      alert("Du musst erst alle Farben in dieser Welt wiederherstellen, bevor du weitergehen kannst!");
+      return; // EXIT FUNCTION: Character cannot move to next room
+    }
+  }
+
+  // 4. Normal movement logic if check passes
+  if (currentBackground < levelsConfig.length - 1) {
+    currentBackground++;
+    switchBackground();
+    gsap.set(sprite, { x: 45 });
+    resetMovement("right");
+  } else {
+    stopWalking(); // End of the whole game
+  }
 }
 
 function prevRoom() {
