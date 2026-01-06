@@ -1,21 +1,29 @@
-export function initAppleInteractions(section) {
+// js/appleInteractions.js
+
+export function initAppleInteractions(section, levelConfig) {
   // Find all apples within the provided section
   const apples = section.querySelectorAll('.interactable-apple');
   
   apples.forEach(apple => {
     apple.addEventListener('click', () => {
-      // The 'id' is already on the element from your loader's HTML string
-      console.log(`Apple ID clicked: ${apple.id}`);
-
-      // Handle the visual disappearance
+      // 1. Handle visual disappearance
       apple.style.display = 'none';
       
-      // Optional: Logic to count how many are left in this section
-      const remaining = section.querySelectorAll('.interactable-apple[style*="display: none"]').length;
+      // 2. Count how many are hidden (using the style attribute)
+      const collectedCount = section.querySelectorAll('.interactable-apple[style*="display: none"]').length;
       const total = apples.length;
       
-      if (remaining === total) {
-        console.log("All apples in this section are gone.");
+      console.log(`Apple collected! ${collectedCount}/${total} in Level ${levelConfig.id}`);
+
+      // 3. When all apples are gone, trigger color restoration
+      if (collectedCount === total) {
+        console.log(`All apples in Level ${levelConfig.id} collected. Triggering restoration...`);
+        
+        // Dispatch the same event the ColorManager is listening for
+        const event = new CustomEvent("tutorialCompleted", { 
+          detail: { id: levelConfig.id } 
+        });
+        document.dispatchEvent(event);
       }
     });
   });

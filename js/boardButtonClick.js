@@ -16,11 +16,7 @@ window.addEventListener("DOMContentLoaded", () => {
     const levelId = section ? section.id : null; 
 
     const key = btn.getAttribute("data-tutorial");
-    if (key === "for_tasks") {
-      startForTasks();
-      return;
-    }
-
+    
     const data = tutorialLibrary[key];
     if (!data) return;
 
@@ -38,8 +34,9 @@ window.addEventListener("DOMContentLoaded", () => {
     if (data.type === "quiz") {
       startQuiz(card, levelId);
     } else if (data.type === "tutorial") {
-      // --- NEW: Pass the levelId here ---
       initTutorialLogic(card, levelId); 
+    } else if (data.type === "tasks") {
+      startForTasks(card, levelId);
     }
   });
 });

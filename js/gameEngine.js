@@ -67,12 +67,12 @@ export function startWalking(direction) {
   // When we have constant duration, sometimes character walks very fast or slow
   let currentX = gsap.getProperty(sprite, "x");
   let distance = Math.abs(targetX - currentX);
-  let duration = distance / walkSpeed;
+  let duration = distance / walkSpeed ;
 
   // Move the Character across the screen
   moveTween = gsap.to(sprite, {
     x: targetX,
-    duration: duration,
+    duration: 2, // only for now hardocded, must be var later
     ease: "none",
     // Checks every single frame if we hit the edge
     onUpdate: checkRoomSwitch

@@ -53,4 +53,21 @@ for (
       <div id="quizResult" class="quiz-result" style="display:none; margin-top: 10px"></div>
     `
   },
+  for_tasks: {
+    type: "tasks",
+    title: "SCHLEIFEN – Training",
+    html: `<div id="task-content">
+        <p><strong>Ziel:</strong> <span id="task-goal"></span></p>
+
+        <pre class="code-block-container">
+          <code id="task-code"></code>
+        </pre>
+
+        <p id="task-feedback" class="feedback-text"></p>
+
+        <div class="tutorial-controls">
+          <button id="checkBtn" class="tutorial-next-btn">Prüfen</button>
+        </div>
+      </div>`
+  }
 };

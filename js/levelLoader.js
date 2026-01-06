@@ -56,7 +56,9 @@ export const levelsConfig = [
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds4.svg",
     treesImage: "assets/game/trees4.svg",
-    hasBoard: false,
+    hasBoard: true,
+    boardButtonText: "D",
+    overlaySource: "for_tasks",
     sunMessage: "1.4 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
     completed: false
   },
@@ -155,7 +157,7 @@ export function initLevels() {
 `;
 
     if (level.interactableObjects) {
-      initAppleInteractions(section);
+      initAppleInteractions(section, level);
     }
 
     initColorRestoration(section, level);

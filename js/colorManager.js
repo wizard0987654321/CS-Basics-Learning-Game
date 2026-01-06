@@ -23,7 +23,14 @@ export function initColorRestoration(section, levelConfig) {
 
     // Reduce grayscale by 15%
     globalClickCounter++;
-    grayscaleVal = Math.max(0, grayscaleVal - 15);
+
+    if (grayscaleVal <= 55) {
+      // If we are at 55% or less, go straight to full color
+      grayscaleVal = 0;
+    } else {
+      // Otherwise, just decrease by the standard 15%
+      grayscaleVal = Math.max(0, grayscaleVal - 15);
+    }
 
     syncTreesColor(grayscaleVal);
     if (messageElement) messageElement.style.display = "block";
