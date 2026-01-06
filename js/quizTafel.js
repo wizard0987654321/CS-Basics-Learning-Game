@@ -4,10 +4,10 @@ import { pickUniqueQuestions } from './pickUniqueQuestions.js';
 
 // js/quizTafel.js
 
-export function startQuiz(card) {
+export function startQuiz(card, levelId) {
     let lives = 3;
     let currentIndex = 0;
-    const questions = pickUniqueQuestions(quizPool, 6);
+    const questions = pickUniqueQuestions(quizPool, 3);
 
     const weiterBtn = document.getElementById("tutorialNext");
     const closeBtn = document.getElementById("tutorialClose");
@@ -46,7 +46,7 @@ export function startQuiz(card) {
 
     function renderQuestion() {
         const q = questions[currentIndex];
-        frageEl.textContent = `Frage ${currentIndex + 1}/6: ${q.question}`;
+        frageEl.textContent = `Frage ${currentIndex + 1}/${questions.length}: ${q.question}`;
         
         antwortenEl.innerHTML = "";
         q.answers.forEach((ans, idx) => {
@@ -99,6 +99,13 @@ export function startQuiz(card) {
         resultEl.style.display = "block";
         resultEl.className = win ? "quiz-result win" : "quiz-result lose";
         resultEl.textContent = win ? "🎉 Quiz bestanden!" : "❌ Keine Herzen mehr übrig!";
+    
+        if (win) {
+            const event = new CustomEvent("tutorialCompleted", { 
+                detail: { id: levelId } 
+            });
+            document.dispatchEvent(event);
+        }
     }
 
     // Initial state: ensure hearts are active at start

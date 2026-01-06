@@ -1,4 +1,6 @@
 // js/levelLoader.js
+import { initAppleInteractions } from './appleManagerTest.js';
+import { initColorRestoration } from './colorManager.js';
 
 export const levelsConfig = [
   {
@@ -30,7 +32,24 @@ export const levelsConfig = [
     treesImage: "assets/game/trees3.svg",
     hasBoard: false,
     sunMessage: "1.3 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
-    completed: false
+    completed: false,
+    interactableObjects: [
+      {
+        id: "apple-1",
+        image: "assets/game/apple7.png",
+        position: { x: 30, y: 40 }
+      },
+      {
+        id: "apple-2",
+        image: "assets/game/apple7.png",
+        position: { x: 50, y: 30 }
+      },
+      {
+        id: "apple-3",
+        image: "assets/game/apple7.png",
+        position: { x: 70, y: 35 }
+      }
+    ]
   },
   {
     id: "level-1.4",
@@ -95,6 +114,17 @@ export function initLevels() {
     section.id = level.id;
     section.className = 'level-section';
 
+    const interactablesHTML = level.interactableObjects
+      ? level.interactableObjects.map(obj => `
+      <img 
+        src="${obj.image}" 
+        id="${obj.id}" 
+        class="interactable-apple" 
+        style="position: absolute; left: ${obj.position.x}%; top: ${obj.position.y}%;"
+      >
+    `).join('')
+      : '';
+
     let boardHTML = level.hasBoard ? `
     <div class="holzTafeldiv">
       <img id="holztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
@@ -118,28 +148,17 @@ export function initLevels() {
   
   <img src="${level.cloudImage}" class="cloud-layer" alt="Clouds">
   <img src="${level.treesImage}" class="trees-layer" alt="Trees">
+
+  <div class="interactables-container">
+        ${interactablesHTML}
+      </div>
 `;
 
-    // ... (Keep your existing color restoration logic here)
-    const btn = section.querySelector('.color-btn');
-    const trees = section.querySelector('.trees-layer');
-    const messageElement = section.querySelector('.level-message');
-    trees.style.filter = `grayscale(100%)`;
+    if (level.interactableObjects) {
+      initAppleInteractions(section);
+    }
 
-    btn.addEventListener('click', () => {
-      // MARK LEVEL AS COMPLETED
-      level.completed = true; 
-      
-      btn.style.display = 'none';
-      clickCounter++;
-      grayscaleVal = (clickCounter >= 4) ? 0 : grayscaleVal - 15;
-      
-
-      syncTreesColor(grayscaleVal);
-      // Update local tree layer and show message
-      trees.style.filter = `grayscale(${grayscaleVal}%)`;
-      messageElement.style.display = "block";
-    });
+    initColorRestoration(section, level);
 
     worldContainer.appendChild(section);
   });
@@ -147,9 +166,3 @@ export function initLevels() {
   return levelsConfig.length;
 }
 
-function syncTreesColor(value) {
-  const allTrees = document.querySelectorAll('.trees-layer');
-  allTrees.forEach(img => {
-    img.style.filter = `grayscale(${value}%)`;
-  });
-}
