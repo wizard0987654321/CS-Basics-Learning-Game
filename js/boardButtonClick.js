@@ -3,6 +3,8 @@ import { tutorialLibrary } from './tutorialLibrary.js';
 import { initTutorialLogic } from './forLoopTutorialLogic.js';
 import { startQuiz } from './quizTafel.js';
 import { startForTasks } from "./forTaskUI.js"; // ✅ NEU
+console.log("[boardButtonClick] loaded");
+
 
 window.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("tutorialOverlay");

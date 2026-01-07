@@ -1,6 +1,5 @@
 // js/tutorialLogic.js
 
-export function initTutorialLogic(card) {
 // js/tutorialLogic.js
 
     export function initTutorialLogic(card) {
@@ -121,4 +120,4 @@ export function initTutorialLogic(card) {
             openTutorial();
         });
 
-    }}
+    }

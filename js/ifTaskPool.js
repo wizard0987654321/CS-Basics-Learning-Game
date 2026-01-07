@@ -1,27 +1,123 @@
 // js/ifTaskPool.js
 export const ifTaskPool = [
 
-    // ============================================================
-    // 1) Negation: Variable einsetzen (kein Rätsel, ! ist vorgegeben)
-    // ============================================================
     {
-        id: "negation_variable",
-        title: "Negation (!): Variable einsetzen",
-        goal: `Setze die VARIABLE ein, sodass gilt:
-- isBanned = true  → "BLOCK"
-- isBanned = false → "OK"
-Hinweis: Das ! ist schon da.`,
+        id: "op_eq_eq_eq",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den richtigen Operator so ein, dass console.log("OK") ausgeführt wird.`,
         codeParts: [
-            "const isBanned = false;\n\n",
-            "if (!", { blank: "var", target: true, inputType: "text" }, ") {\n",
+            "const role = \"admin\";\n\n",
+            "if (role ", { blank: "op", target: true, inputType: "text" }, " \"admin\") {\n",
             '  console.log("OK");\n',
-            "} else {\n",
-            '  console.log("BLOCK");\n',
             "}"
         ],
-        expectedBlank: () => "isBanned"
+        expectedBlank: () => "==="
     },
 
+    {
+        id: "op_not_eq_eq_eq",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const role = \"user\";\n\n",
+            "if (role ", { blank: "op", target: true, inputType: "text" }, " \"admin\") {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "!="
+    },
+
+    {
+        id: "op_gt",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const points = 80;\nconst limit = 60;\n\n",
+            "if (points ", { blank: "op", target: true, inputType: "text" }, " limit) {\n",
+            '  console.log("OK");\n',
+            "} "
+        ],
+        expectedBlank: () => ">"
+    },
+
+    {
+        id: "op_gte",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const points = 60;\nconst limit = 60;\n\n",
+            "if (points ", { blank: "op", target: true, inputType: "text" }, " limit) {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => ">="
+    },
+
+    {
+        id: "op_lt",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const age = 15;\nconst minAge = 18;\n\n",
+            "if (age ", { blank: "op", target: true, inputType: "text" }, " minAge) {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "<"
+    },
+
+    {
+        id: "op_lte",
+        title: "Vergleichsoperator einsetzen ",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const speed =40;\nconst maxSpeed = 50;\n\n",
+            "if (speed ", { blank: "op", target: true, inputType: "text" }, " maxSpeed) {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "<="
+    },
+
+    // Optional: == und != (nur wenn du sie lehren willst)
+    {
+        id: "op_eq_eq",
+        title: "Vergleichsoperator einsetzen (==) (optional)",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const n = 5;\n\n",
+            "if (n ", { blank: "op", target: true, inputType: "text" }, " \"5\") {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "=="
+    },
+
+    {
+        id: "op_not_eq",
+        title: "Vergleichsoperator einsetzen (!=) (optional)",
+        goal: `Setze den Operator so ein, dass console.log("OK") ausgeführt wird.`,
+        codeParts: [
+            "const n = 6;\n\n",
+            "if (n ", { blank: "op", target: true, inputType: "text" }, " \"5\") {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "!="
+    },
+    {
+        id: "negation_variable",
+        title: "Vergleichsoperator einsetzen \n (!, ==, ===, <, >, <=, >=, &&, || )   ",
+        goal: `Es soll : console.log("OK") ausgeführt werden`,
+        codeParts: [
+            "const isBanned = false;\n\n",
+            "if (", { blank: "var", target: true, inputType: "text" }, "isBanned ) {\n",
+            '  console.log("OK");\n',
+            "}"
+        ],
+        expectedBlank: () => "!"
+    },
+    /*
     // ============================================================
     // 2) Operator einsetzen (Bugfix/Operator-Training)
     // ============================================================
@@ -171,5 +267,5 @@ Hinweis: Der Vergleich steht schon fest.`,
             "}"
         ],
         expectedBlank: () => "admin"
-    }
+    }*/
 ];
