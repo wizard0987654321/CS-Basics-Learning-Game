@@ -404,3 +404,11 @@ body {
 
 /* test wooden code board CSS */
 
+.interactable-apple {
+  width: 5%;
+  height: 7%;
+  object-fit: cover;
+  display: block;
+  z-index: 4;
+  cursor: pointer;
+}

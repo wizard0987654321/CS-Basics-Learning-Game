@@ -1,10 +1,7 @@
-// js/boardButtonClick.js
 import { tutorialLibrary } from './tutorialLibrary.js';
-import { initTutorialLogic } from './forLoopTutorialLogic.js';
+import { initTutorialLogic } from './forLoopTutorialLogic.js'; // Ensure path is correct
 import { startQuiz } from './quizTafel.js';
-import { startForTasks } from "./forTaskUI.js"; // ✅ NEU
-console.log("[boardButtonClick] loaded");
-
+import { startForTasks } from "./forTaskUI.js";
 
 window.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("tutorialOverlay");
@@ -14,15 +11,12 @@ window.addEventListener("DOMContentLoaded", () => {
     const btn = e.target.closest(".tutorial-trigger");
     if (!btn) return;
 
+    // --- NEW: Find the level ID ---
+    const section = btn.closest('.level-section');
+    const levelId = section ? section.id : null; 
+
     const key = btn.getAttribute("data-tutorial");
-
-    // ✅ NEU: Aufgaben-Overlay (For Tasks) starten
-    if (key === "for_tasks") {
-      startForTasks();
-      return;
-    }
-
-    // ✅ Bisheriges Tutorial/Quiz System bleibt
+    
     const data = tutorialLibrary[key];
     if (!data) return;
 
@@ -38,9 +32,11 @@ window.addEventListener("DOMContentLoaded", () => {
     overlay.style.display = "flex";
 
     if (data.type === "quiz") {
-      startQuiz(card);
+      startQuiz(card, levelId);
     } else if (data.type === "tutorial") {
-      initTutorialLogic(card);
+      initTutorialLogic(card, levelId); 
+    } else if (data.type === "tasks") {
+      startForTasks(card, levelId);
     }
   });
 });
