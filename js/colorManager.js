@@ -33,15 +33,52 @@ export function initColorRestoration(section, levelConfig) {
     }
 
     syncTreesColor(grayscaleVal);
-    if (messageElement) messageElement.style.display = "block";
-    
+
+    if (messageElement && levelConfig.sunMessage) {
+      // 1. Get the values, but default to empty string if null/undefined
+      const initial = levelConfig.sunMessage.initial || "";
+      const completed = levelConfig.sunMessage.completed || "";
+
+      // 2. Control logic: Only build HTML if at least one part exists
+      let finalHTML = "";
+
+      if (initial.trim()) {
+        finalHTML += `<div>${initial}</div>`;
+      }
+
+      if (completed.trim()) {
+        // If there was initial text, add a gap, otherwise just show completed
+        const gap = finalHTML !== "" ? "<br/>" : "";
+        finalHTML += `${gap}<span class="success-extra">${completed}</span>`;
+      }
+
+      // 3. Render and Display control
+      if (finalHTML !== "") {
+        messageElement.innerHTML = finalHTML;
+        messageElement.style.display = "block";
+
+        // Only animate if the 'success-extra' part was actually created
+        const extraPart = messageElement.querySelector('.success-extra');
+        if (extraPart) {
+          gsap.from(extraPart, {
+            opacity: 0,
+            y: 10,
+            duration: 1.8
+          });
+        }
+      } else {
+        // If both are empty or null, ensure the box stays hidden
+        messageElement.style.display = "none";
+      }
+    }
+
+
     console.log(`Success! Level ${levelConfig.id} restored. World Grayscale: ${grayscaleVal}%`);
   };
 
   // Button still works as a manual override
   if (btn) btn.addEventListener('click', handleRestoration);
 
-  // --- NEW: Listen for the ID-specific event ---
   document.addEventListener("tutorialCompleted", (e) => {
     // Check if the ID from the tutorial matches this level section
     if (e.detail && e.detail.id === levelConfig.id) {

@@ -11,7 +11,10 @@ export const levelsConfig = [
     hasBoard: true,
     boardButtonText: "A",
     overlaySource: "loops_intro",
-    sunMessage: "1.1 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks..
+    sunMessage: {
+    initial: "Willkommen! Schau dir die Tafel an.", // Shows on enter
+    completed: "Gut gemacht! Die Welt wird bunter." // Shows after tutorial
+  },
     completed: false
   },
   {
@@ -22,7 +25,10 @@ export const levelsConfig = [
     hasBoard: true,
     boardButtonText: "B",
     overlaySource: "loops_quiz",
-    sunMessage: "1.2 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    sunMessage: {
+    initial: "", // Nothing shows at first
+    completed: "Das Quiz war spitze!" // Shows only after completion
+  },
     completed: false
   },
   {
@@ -31,7 +37,10 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/trees3.svg",
     hasBoard: false,
-    sunMessage: "1.3 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    sunMessage: {
+    initial: "Sammle alle Äpfel!", // Shows at first
+    completed: "" // Message disappears after completion
+  },
     completed: false,
     interactableObjects: [
       {
@@ -52,11 +61,12 @@ export const levelsConfig = [
     ]
   },
   {
-    id: "level-1.4",
+    id: "level-1-4",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds4.svg",
     treesImage: "assets/game/trees4.svg",
     hasBoard: true,
+    boardImage: "assets/game/character2.svg",
     boardButtonText: "D",
     overlaySource: "for_tasks",
     sunMessage: "1.4 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
@@ -115,6 +125,8 @@ export function initLevels() {
     const section = document.createElement('section');
     section.id = level.id;
     section.className = 'level-section';
+    const initialText = level.sunMessage?.initial || "";
+    const displayStyle = initialText ? "block" : "none";
 
     const interactablesHTML = level.interactableObjects
       ? level.interactableObjects.map(obj => `
@@ -127,9 +139,11 @@ export function initLevels() {
     `).join('')
       : '';
 
+      const triggerImg = level.boardImage || "assets/game/holztafel.png";
+
     let boardHTML = level.hasBoard ? `
     <div class="holzTafeldiv">
-      <img id="holztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
+      <img id="${level.id}Object" class="interactable-object" src="${triggerImg}" alt="Board">
       <button class="game-button tutorial-trigger" data-tutorial="${level.overlaySource}">
         ${level.boardButtonText}
       </button> 
@@ -146,7 +160,7 @@ export function initLevels() {
     <img src="assets/game/sunCircle.svg" class="sun-core" alt="Sun Core">
   </div>
 
-  <div class="level-message">${level.sunMessage}</div>
+  <div class="level-message" style="display: ${displayStyle}">${initialText}</div>
   
   <img src="${level.cloudImage}" class="cloud-layer" alt="Clouds">
   <img src="${level.treesImage}" class="trees-layer" alt="Trees">
