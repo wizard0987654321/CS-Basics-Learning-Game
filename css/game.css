@@ -430,3 +430,20 @@ body {
   top: 52vh;
   left: 55vw;
 }
+
+#level-2-4Object {
+  height: 35vh;
+  top: 69vh;
+  left: 78vw;
+}
+
+.visual-item.active {
+  opacity: 1 !important;
+  filter: grayscale(0%) !important;
+  transform: scale(1.2);
+}
+
+.visual-item.highlight {
+  /* Matches your existing highlight style */
+  text-shadow: 0 0 10px #00ffd5;
+}

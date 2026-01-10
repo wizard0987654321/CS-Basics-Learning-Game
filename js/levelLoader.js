@@ -4,6 +4,150 @@ import { initColorRestoration } from './colorManager.js';
 
 export const levelsConfig = [
   {
+    id: "level-4.1",
+    bgImage: "assets/game/landscape2.2.png",
+    cloudImage: "assets/game/clouds1.svg",
+    treesImage: "assets/game/trees4.1.png",
+    hasBoard: true,
+    boardButtonText: "A",
+    overlaySource: "if_intro",
+    sunMessage: {
+    initial: "Willkommen, codeChameleon! Deine Feinde haben der Welt die Farben genommen. Lerne zu coden und gib sie zurück. Starte beim ersten Tutorial.", 
+    completed: "Gut gemacht! Die Welt wird langsam, aber sicher wieder farbig. Mach weiter mit deiner Reise und beantworte die Fragen." 
+  },
+    completed: false
+  },
+  {
+    id: "level-4.2",
+    bgImage: "assets/game/landscape2.2.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees4.2.png",
+    hasBoard: true,
+    boardButtonText: "B",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+    initial: "", 
+    completed: "Perfekt! Du hast das erste Quiz erfolgreich bestanden." // Shows only after completion
+  },
+    completed: false
+  },
+  {
+    id: "level-4.3",
+    bgImage: "assets/game/landscape2.3.png",
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/trees4.3.png",
+    hasBoard: false,
+    sunMessage: {
+    initial: "Bitte klicke auf die Äpfel und sammle alle 3. 3 Klicks, 3 Aktionen – das Ergebnis ist dasselbe.", // Shows at first
+    completed: "Genauso funktionieren auch for-Schleifen: Sie führen eine Aktion mehrfach aus." // Message disappears after completion
+  },
+    completed: false,
+    interactableObjects: [
+      {
+        id: "apple-1",
+        image: "assets/game/apple7.png",
+        position: { x: 30, y: 40 }
+      },
+      {
+        id: "apple-2",
+        image: "assets/game/apple7.png",
+        position: { x: 50, y: 30 }
+      },
+      {
+        id: "apple-3",
+        image: "assets/game/apple7.png",
+        position: { x: 70, y: 35 }
+      }
+    ]
+  },
+  {
+    id: "level-4-4",
+    bgImage: "assets/game/landscape2.3.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees4.4.png",
+    hasBoard: true,
+    boardImage: "assets/game/character2.svg",
+    boardButtonText: "D",
+    overlaySource: "for_tasks",
+    sunMessage: {
+    initial: "Hier ist dein erster Gegner: der Mafia-Adler. Beantworte seine Fragen und schließe Level 1 ab.", // The world speaks...
+    completed: "Gut gemacht! Den ersten Gegner besiegt – neue Herausforderungen warten auf dich." 
+  },
+    completed: false
+  },
+  {
+    id: "level-3.1",
+    bgImage: "assets/game/landscape2.1.png",
+    cloudImage: "assets/game/clouds1.svg",
+    treesImage: "assets/game/trees3.1.png",
+    hasBoard: true,
+    boardButtonText: "A",
+    overlaySource: "loops_intro",
+    sunMessage: {
+    initial: "Willkommen, codeChameleon! Deine Feinde haben der Welt die Farben genommen. Lerne zu coden und gib sie zurück. Starte beim ersten Tutorial.", 
+    completed: "Gut gemacht! Die Welt wird langsam, aber sicher wieder farbig. Mach weiter mit deiner Reise und beantworte die Fragen." 
+  },
+    completed: false
+  },
+  {
+    id: "level-3.2",
+    bgImage: "assets/game/landscape2.1.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees3.2.png",
+    hasBoard: true,
+    boardButtonText: "B",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+    initial: "", 
+    completed: "Perfekt! Du hast das erste Quiz erfolgreich bestanden." // Shows only after completion
+  },
+    completed: false
+  },
+  {
+    id: "level-3.3",
+    bgImage: "assets/game/landscape2.1.png",
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/trees3.3.png",
+    hasBoard: false,
+    sunMessage: {
+    initial: "Bitte klicke auf die Äpfel und sammle alle 3. 3 Klicks, 3 Aktionen – das Ergebnis ist dasselbe.", // Shows at first
+    completed: "Genauso funktionieren auch for-Schleifen: Sie führen eine Aktion mehrfach aus." // Message disappears after completion
+  },
+    completed: false,
+    interactableObjects: [
+      {
+        id: "apple-1",
+        image: "assets/game/apple7.png",
+        position: { x: 30, y: 40 }
+      },
+      {
+        id: "apple-2",
+        image: "assets/game/apple7.png",
+        position: { x: 50, y: 30 }
+      },
+      {
+        id: "apple-3",
+        image: "assets/game/apple7.png",
+        position: { x: 70, y: 35 }
+      }
+    ]
+  },
+  {
+    id: "level-3-4",
+    bgImage: "assets/game/landscape2.2.png",
+    cloudImage: "assets/game/clouds4.svg",
+    treesImage: "assets/game/trees3.4.png",
+    hasBoard: true,
+    boardImage: "assets/game/character2.svg",
+    boardButtonText: "D",
+    overlaySource: "for_tasks",
+    sunMessage: {
+    initial: "Hier ist dein erster Gegner: der Mafia-Adler. Beantworte seine Fragen und schließe Level 1 ab.", // The world speaks...
+    completed: "Gut gemacht! Den ersten Gegner besiegt – neue Herausforderungen warten auf dich." 
+  },
+    completed: false
+  },
+  {
     id: "level-1.1",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds1.svg",
@@ -12,8 +156,8 @@ export const levelsConfig = [
     boardButtonText: "A",
     overlaySource: "loops_intro",
     sunMessage: {
-    initial: "Willkommen! Schau dir die Tafel an.", // Shows on enter
-    completed: "Gut gemacht! Die Welt wird bunter." // Shows after tutorial
+    initial: "Willkommen, codeChameleon! Deine Feinde haben der Welt die Farben genommen. Lerne zu coden und gib sie zurück. Starte beim ersten Tutorial.", 
+    completed: "Gut gemacht! Die Welt wird langsam, aber sicher wieder farbig. Mach weiter mit deiner Reise und beantworte die Fragen." 
   },
     completed: false
   },
@@ -26,8 +170,8 @@ export const levelsConfig = [
     boardButtonText: "B",
     overlaySource: "loops_quiz",
     sunMessage: {
-    initial: "", // Nothing shows at first
-    completed: "Das Quiz war spitze!" // Shows only after completion
+    initial: "", 
+    completed: "Perfekt! Du hast das erste Quiz erfolgreich bestanden." // Shows only after completion
   },
     completed: false
   },
@@ -38,8 +182,8 @@ export const levelsConfig = [
     treesImage: "assets/game/trees3.svg",
     hasBoard: false,
     sunMessage: {
-    initial: "Sammle alle Äpfel!", // Shows at first
-    completed: "" // Message disappears after completion
+    initial: "Bitte klicke auf die Äpfel und sammle alle 3. 3 Klicks, 3 Aktionen – das Ergebnis ist dasselbe.", // Shows at first
+    completed: "Genauso funktionieren auch for-Schleifen: Sie führen eine Aktion mehrfach aus." // Message disappears after completion
   },
     completed: false,
     interactableObjects: [
@@ -69,14 +213,17 @@ export const levelsConfig = [
     boardImage: "assets/game/character2.svg",
     boardButtonText: "D",
     overlaySource: "for_tasks",
-    sunMessage: "1.4 Level, du hast erfolgreich tutorial gelesen, jetzt mache weiter und finde die neue Herausforderungen", // The world speaks...
+    sunMessage: {
+    initial: "Hier ist dein erster Gegner: der Mafia-Adler. Beantworte seine Fragen und schließe Level 1 ab.", // The world speaks...
+    completed: "Gut gemacht! Den ersten Gegner besiegt – neue Herausforderungen warten auf dich." 
+  },
     completed: false
   },
   {
     id: "level-2.1",
-    bgImage: "assets/game/landscapePic1_river.png",
-    cloudImage: "assets/game/clouds4.svg",
-    treesImage: "assets/game/trees4.svg",
+    bgImage: "assets/game/landscapePic3_lake.png",
+    cloudImage: "assets/game/clouds1.svg",
+    treesImage: "assets/game/flowers1.svg",
     hasBoard: true,
     boardButtonText: "C",
     overlaySource: "loops_intro",
@@ -85,9 +232,9 @@ export const levelsConfig = [
   },
   {
     id: "level-2.2",
-    bgImage: "assets/game/landscapePic1_river.png",
-    cloudImage: "assets/game/clouds4.svg",
-    treesImage: "assets/game/trees4.svg",
+    bgImage: "assets/game/landscapePic3_lake.png",
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/flowers2.svg",
     hasBoard: true,
     boardButtonText: "D",
     overlaySource: "loops_quiz",
@@ -96,9 +243,9 @@ export const levelsConfig = [
   },
   {
     id: "level-2.3",
-    bgImage: "assets/game/landscapePic1_river.png",
-    cloudImage: "assets/game/clouds4.svg",
-    treesImage: "assets/game/trees4.svg",
+    bgImage: "assets/game/landscapePic2_normal.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/flowers3.svg",
     hasBoard: false,
     sunMessage: "2.3 Level, die Welt verändert sich...",
     completed: false
@@ -106,9 +253,10 @@ export const levelsConfig = [
   {
     id: "level-2.4",
     bgImage: "assets/game/landscapePic1_river.png",
-    cloudImage: "assets/game/clouds4.svg",
-    treesImage: "assets/game/trees4.svg",
-    hasBoard: false,
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/flowers4.svg",
+    hasBoard: true,
+    boardImage: "assets/game/character3.svg",
     sunMessage: "2.4 Level, du hast das Ende erreicht!",
     completed: false
   }

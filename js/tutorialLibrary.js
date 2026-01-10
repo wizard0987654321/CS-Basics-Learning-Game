@@ -37,6 +37,37 @@ for (
           </ul>
     `
   },
+  if_intro: {
+    type: "tutorial", // We keep the type "tutorial" 
+    title: "IF-BEDINGUNGEN – Einführung",
+    html: `
+      <div class="heart-row">
+        <div id="vis-bucket" class="visual-item" style="font-size: 3rem; opacity: 0.3; transition: all 0.3s;">
+           🎨
+        </div>
+        <div style="font-size: 3rem; display:flex; align-items:center;">➜</div>
+        <div id="vis-tree" class="visual-item" style="font-size: 3rem; filter: grayscale(100%); transition: all 0.5s;">
+           🌳
+        </div>
+      </div>
+
+      <pre class="code-line">
+if ( <span class="code-part cond">hatFarbe == true</span> ) {
+  <span class="code-part body">baumFaerben();</span>
+}
+      </pre>
+
+      <ul class="explanation-list">
+        <li class="exp exp-cond">
+          <span id="eCondText">Prüfung:</span> Ist Farbe da? 
+          (<span id="eVal">false</span>)
+        </li>
+        <li class="exp exp-body">
+          Dann: Führe den Code in { } aus.
+        </li>
+      </ul>
+    `
+  },
     loops_quiz: {
     type: "quiz", // We use this to tell codeTafel to use the Quiz Engine
     title: "SCHLEIFEN – Das Quiz",
