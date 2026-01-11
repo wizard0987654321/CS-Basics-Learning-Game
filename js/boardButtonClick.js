@@ -4,7 +4,7 @@ import { tutorialLibrary } from './tutorialLibrary.js';
 import { initTutorialLogic } from './forLoopTutorialLogic.js'; // Old loop logic
 import { initIfTutorialLogic } from './ifTutorialLogic.js'; 
 import { startQuiz } from './quizTafel.js';
-import { startForTasks } from "./forTaskUI.js";
+import { startTasks } from "./forTaskUI.js";
 
 window.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("tutorialOverlay");
@@ -37,7 +37,7 @@ window.addEventListener("DOMContentLoaded", () => {
       startQuiz(card, levelId);
     } 
     else if (data.type === "tasks") {
-      startForTasks(card, levelId);
+      startTasks(card, levelId);
     } 
     else if (data.type === "tutorial") {
       // Check WHICH tutorial it is based on the key

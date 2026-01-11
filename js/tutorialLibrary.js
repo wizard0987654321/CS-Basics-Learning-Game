@@ -86,7 +86,7 @@ if ( <span class="code-part cond">hatFarbe == true</span> ) {
   },
   for_tasks: {
     type: "tasks",
-    title: "SCHLEIFEN – Training",
+    title: "Training",
     html: `<div id="task-content">
         <p><strong>Ziel:</strong> <span id="task-goal"></span></p>
 

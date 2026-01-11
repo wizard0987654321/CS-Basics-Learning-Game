@@ -1,6 +1,6 @@
 // js/forTaskPool.js
 
-export const forTaskPool = [
+export const taskPool1 = [
     // STARTWERT finden
     {
         id: "find_start_to_hit_10",

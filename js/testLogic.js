@@ -1,5 +1,5 @@
 // js/testLogic.js
-import { startForTasks } from "./forTaskUI.js";
+import { startTasks } from "./forTaskUI.js";
 import { startIfTasks } from "./ifTaskUI.js";
 import { startQuiz } from "./quizTafel.js";
 import { ifQuizPool } from "./ifQuizPool.js"; // Dateiname anpassen!
@@ -58,7 +58,7 @@ if (testBtn && overlay && card) {
             startQuiz(card); // default pool
         };
 
-        card.querySelector("#btnForTasks").onclick = () => startForTasks();
+        card.querySelector("#btnForTasks").onclick = () => startTasks();
 
         card.querySelector("#btnIfQuiz").onclick = () => {
             showQuizShell("If/Else-Quiz");

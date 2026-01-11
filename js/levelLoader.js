@@ -257,6 +257,8 @@ export const levelsConfig = [
     treesImage: "assets/game/flowers4.svg",
     hasBoard: true,
     boardImage: "assets/game/character3.svg",
+    boardButtonText: "D",
+    overlaySource: "for_tasks",
     sunMessage: "2.4 Level, du hast das Ende erreicht!",
     completed: false
   }
