@@ -1,8 +1,8 @@
-export const quizPool = [
+export const quizPool2 = [
     // deine bisherigen Fragen ...
     {
         id: "q01",
-        question: "Was macht eine Schleife?",
+        question: "Was22222 macht eine Schleife?",
         answers: [
             { text: "führt Code einmal aus", correct: false },
             { text: "führt Code mehrmals aus", correct: true },
@@ -11,7 +11,7 @@ export const quizPool = [
     },
     {
         id: "q02",
-        question: "Was bedeutet i++ ?",
+        question: "Was22222 bedeutet i++ ?",
         answers: [
             { text: "i wird kleiner", correct: false },
             { text: "i wird um 1 größer", correct: true },
@@ -22,7 +22,7 @@ export const quizPool = [
     // ---------- 16 neue ----------
     {
         id: "q03",
-        question: "Wie oft läuft der Code bei: for (let i=0; i<3; i++) { ... } ?",
+        question: "Wie oft 22222läuft der Code bei: for (let i=0; i<3; i++) { ... } ?",
         answers: [
             { text: "2 mal", correct: false },
             { text: "3 mal", correct: true },
@@ -31,7 +31,7 @@ export const quizPool = [
     },
     {
         id: "q04",
-        question: "Welche Werte nimmt i an bei: for (let i=0; i<3; i++) ?",
+        question: "Welche 22222Werte nimmt i an bei: for (let i=0; i<3; i++) ?",
         answers: [
             { text: "0, 1, 2", correct: true },
             { text: "1, 2, 3", correct: false },
@@ -40,7 +40,7 @@ export const quizPool = [
     },
     {
         id: "q05",
-        question: "Wann endet eine for-Schleife?",
+        question: "Wann 22222endet eine for-Schleife?",
         answers: [
             { text: "Wenn die Bedingung true ist", correct: false },
             { text: "Wenn die Bedingung false wird", correct: true },
@@ -49,7 +49,7 @@ export const quizPool = [
     },
     {
         id: "q06",
-        question: "Was ist die Aufgabe der Bedingung (z.B. i < 3) in einer Schleife?",
+        question: "Was ist 22222die Aufgabe der Bedingung (z.B. i < 3) in einer Schleife?",
         answers: [
             { text: "Sie startet die Schleife", correct: false },
             { text: "Sie entscheidet, ob die Schleife weiterläuft", correct: true },
@@ -58,7 +58,7 @@ export const quizPool = [
     },
     {
         id: "q07",
-        question: "Was ist der Startwert von i bei: for (let i = 5; i < 8; i++) ?",
+        question: "Was ist 22222der Startwert von i bei: for (let i = 5; i < 8; i++) ?",
         answers: [
             { text: "0", correct: false },
             { text: "5", correct: true },
@@ -67,7 +67,7 @@ export const quizPool = [
     },
     {
         id: "q08",
-        question: "Wie oft läuft: for (let i=1; i<=3; i++) { ... } ?",
+        question: "Wie oft 22222läuft: for (let i=1; i<=3; i++) { ... } ?",
         answers: [
             { text: "2 mal", correct: false },
             { text: "3 mal", correct: true },
@@ -76,7 +76,7 @@ export const quizPool = [
     },
     {
         id: "q09",
-        question: "Welche Werte nimmt i an bei: for (let i=1; i<=3; i++) ?",
+        question: "Welche 22222Werte nimmt i an bei: for (let i=1; i<=3; i++) ?",
         answers: [
             { text: "1, 2, 3", correct: true },
             { text: "0, 1, 2", correct: false },
@@ -85,7 +85,7 @@ export const quizPool = [
     },
     {
         id: "q10",
-        question: "Was passiert bei: for (let i=0; i<3; i--) { ... } ?",
+        question: "Was 22222passiert bei: for (let i=0; i<3; i--) { ... } ?",
         answers: [
             { text: "läuft 3 mal und stoppt", correct: false },
             { text: "Endlosschleife (oder sehr lange)", correct: true },
@@ -94,7 +94,7 @@ export const quizPool = [
     },
     {
         id: "q11",
-        question: "Was bedeutet i += 2 ?",
+        question: "Was 22222bedeutet i += 2 ?",
         answers: [
             { text: "i wird um 1 größer", correct: false },
             { text: "i wird um 2 größer", correct: true },
@@ -103,7 +103,7 @@ export const quizPool = [
     },
     {
         id: "q12",
-        question: "Wie oft läuft: for (let i=0; i<5; i+=2) { ... } ?",
+        question: "Wie oft 22222läuft: for (let i=0; i<5; i+=2) { ... } ?",
         answers: [
             { text: "2 mal", correct: false },
             { text: "3 mal", correct: true },
@@ -112,7 +112,7 @@ export const quizPool = [
     },
     {
         id: "q13",
-        question: "Welche Werte nimmt i an bei: for (let i=0; i<5; i+=2) ?",
+        question: "Welche 22222Werte nimmt i an bei: for (let i=0; i<5; i+=2) ?",
         answers: [
             { text: "0, 2, 4", correct: true },
             { text: "1, 3, 5", correct: false },
@@ -121,7 +121,7 @@ export const quizPool = [
     },
     {
         id: "q14",
-        question: "Was ist bei einer Schleife typischerweise im Schleifenrumpf (Body)?",
+        question: "Was ist 22222bei einer Schleife typischerweise im Schleifenrumpf (Body)?",
         answers: [
             { text: "Der Code, der wiederholt ausgeführt wird", correct: true },
             { text: "Nur die Bedingung", correct: false },
@@ -130,7 +130,7 @@ export const quizPool = [
     },
     {
         id: "q15",
-        question: "Welche Änderung macht die Schleife unendlich wahrscheinlicher?",
+        question: "Welche 22222Änderung macht die Schleife unendlich wahrscheinlicher?",
         answers: [
             { text: "i wird in Richtung Ende verändert (z.B. i++)", correct: false },
             { text: "i wird gar nicht verändert", correct: true },
@@ -139,7 +139,7 @@ export const quizPool = [
     },
     {
         id: "q16",
-        question: "Was ist richtig bei: for (let i=0; i<0; i++) { ... } ?",
+        question: "Was ist 22222richtig bei: for (let i=0; i<0; i++) { ... } ?",
         answers: [
             { text: "Der Body läuft 1 mal", correct: false },
             { text: "Der Body läuft 0 mal", correct: true },
@@ -148,7 +148,7 @@ export const quizPool = [
     },
     {
         id: "q17",
-        question: "Wofür steht 'let' in: for (let i=0; ... ) ?",
+        question: "Wofür 22222steht 'let' in: for (let i=0; ... ) ?",
         answers: [
             { text: "i ist eine Variable", correct: true },
             { text: "i ist eine Funktion", correct: false },
@@ -157,7 +157,7 @@ export const quizPool = [
     },
     {
         id: "q18",
-        question: "Welche Aussage stimmt?",
+        question: "Welche 22222Aussage stimmt?",
         answers: [
             { text: "Die Bedingung wird nach jedem Durchlauf geprüft", correct: true },
             { text: "Die Bedingung wird nur einmal am Anfang geprüft", correct: false },

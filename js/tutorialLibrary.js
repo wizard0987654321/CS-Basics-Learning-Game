@@ -70,18 +70,18 @@ if ( <span class="code-part cond">hatFarbe == true</span> ) {
   },
     loops_quiz: {
     type: "quiz", // We use this to tell codeTafel to use the Quiz Engine
-    title: "SCHLEIFEN – Das Quiz",
+    title: "Das Quiz",
     html: `
       <div class="heart-row">
-        <div class="heart active" data-index="0"></div>
-        <div class="heart active" data-index="1"></div>
-        <div class="heart active" data-index="2"></div>
-      </div>
-      <div id="quizText" class="quiz-Aufgaben">
-        <div class="quizFragen">Lade Fragen...</div>
-        <div id="antworten"></div>
-      </div>
-      <div id="quizResult" class="quiz-result" style="display:none; margin-top: 10px"></div>
+    <div class="heart active" data-index="0"></div>
+    <div class="heart active" data-index="1"></div>
+    <div class="heart active" data-index="2"></div>
+  </div>
+  <div id="quizText" class="quiz-Aufgaben">
+    <div class="quizFragen">Lade Fragen...</div>
+    <div id="antworten"></div>
+  </div>
+  <div id="quizResult" class="quiz-result" style="display:none; margin-top: 10px"></div>
     `
   },
   for_tasks: {
