@@ -1,6 +1,8 @@
 // gameEngine.js
 import { walkSpeed } from './constants.js';
-import { initLevels, levelsConfig } from './levelLoader.js';
+import { initLevels } from './levelLoader.js';
+import { levelsConfig } from './levels.js';
+import { resetGrayscale } from './colorManager.js';
 
 // State Variables
 export let isWalking = false;
@@ -109,6 +111,7 @@ function checkRoomSwitch() {
   let spriteX = gsap.getProperty(sprite, "x");
   let viewportWidth = window.innerWidth;
   let edgeBuffer = 20;
+  
 
   // Right edge
   if (spriteX >= viewportWidth - edgeBuffer) {
@@ -154,6 +157,8 @@ function nextRoom() {
       alert("Du musst erst alle Farben in dieser Welt wiederherstellen, bevor du weitergehen kannst!");
       return; // EXIT FUNCTION: Character cannot move to next room
     }
+
+    resetGrayscale();
   }
 
   // 4. Normal movement logic if check passes

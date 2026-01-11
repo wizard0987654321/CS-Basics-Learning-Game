@@ -417,8 +417,7 @@ body {
 /* test wooden code board CSS */
 
 .interactable-apple {
-  width: 5%;
-  height: 7%;
+  width: 8%;
   object-fit: cover;
   display: block;
   z-index: 4;
@@ -432,10 +431,24 @@ body {
 }
 
 #level-2-4Object {
-  height: 35vh;
-  top: 69vh;
-  left: 78vw;
+  height: 28vh;
+  top: 62vh;
+  left: 53vw;
 }
+
+#level-3-4Object {
+  height: 27vh;
+  top: 69vh;
+  left: 51vw;
+}
+
+#level-4-4Object {
+  height: 38vh;
+  top: 57vh;
+  left: 55vw;
+}
+
+
 
 .visual-item.active {
   opacity: 1 !important;

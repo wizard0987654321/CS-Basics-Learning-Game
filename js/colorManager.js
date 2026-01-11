@@ -1,6 +1,12 @@
 let globalClickCounter = 0;
 let grayscaleVal = 100;
 
+export function resetGrayscale() {
+  grayscaleVal = 100;
+  syncTreesColor(100);
+  console.log("New World reached: Grayscale reset to 100%");
+}
+
 function syncTreesColor(value) {
   const allTrees = document.querySelectorAll('.trees-layer');
   allTrees.forEach(img => {
