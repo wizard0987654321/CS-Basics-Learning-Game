@@ -107,6 +107,27 @@ function goIdle() {
 
 // background switching logic
 
+export function teleportToLevel(index) {
+    // 1. Update the state
+    currentBackground = index;
+
+    // 2. Stop any current movement
+    stopWalking();
+
+    // 3. Move the world container
+    switchBackground();
+
+    // 4. Place the sprite at the start of the new room
+    gsap.set(sprite, { x: 100 });
+    
+    // 5. Reset grayscale for safety (if jumping between worlds)
+    // You might want to logic-check if it's a world start
+    if (index % 4 === 0) {
+        // Optional: call your resetGrayscale() here if you want 
+        // jumping to reset color progress
+    }
+}
+
 function checkRoomSwitch() {
   let spriteX = gsap.getProperty(sprite, "x");
   let viewportWidth = window.innerWidth;

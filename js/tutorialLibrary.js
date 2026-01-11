@@ -68,6 +68,29 @@ if ( <span class="code-part cond">hatFarbe == true</span> ) {
       </ul>
     `
   },
+  combined_if_for: {
+    type: "tutorial",
+    title: "KOMBINATION: If & For",
+    html: `
+      <div class="heart-row">
+        <div id="tree-0" class="visual-item" style="font-size: 2.5rem; filter: grayscale(100%);">🌳</div>
+        <div id="tree-1" class="visual-item" style="font-size: 2.5rem; filter: grayscale(100%);">🌳</div>
+      </div>
+
+      <pre class="code-line">
+for (let i = 0; i < 2; i++) {
+  <span class="code-part if-block">if (baumGrau == true) {
+    <span class="code-part body">farbeGeben();</span>
+  }</span>
+}</pre>
+
+      <ul class="explanation-list">
+        <li class="exp exp-loop">Schleife: Baum Nr. <span id="eTreeIdx">0</span></li>
+        <li class="exp exp-if">Check: Ist Baum <span id="eTreeIdx2">0</span> grau? (<span id="eIsGray">true</span>)</li>
+        <li class="exp exp-body">Aktion: Farbe wird gegeben!</li>
+      </ul>
+    `
+},
     loops_quiz: {
     type: "quiz", // We use this to tell codeTafel to use the Quiz Engine
     title: "Das Quiz",

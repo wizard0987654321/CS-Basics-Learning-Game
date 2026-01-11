@@ -460,3 +460,32 @@ body {
   /* Matches your existing highlight style */
   text-shadow: 0 0 10px #00ffd5;
 }
+
+
+
+
+
+.world-switcher {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 1000; /* Ensure it's above everything */
+}
+
+.switch-btn {
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 2px solid #fff;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  transition: background 0.3s;
+}
+
+.switch-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

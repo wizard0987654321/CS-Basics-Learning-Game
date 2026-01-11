@@ -212,7 +212,7 @@ export const levelsConfig = [
     treesImage: "assets/game/trees4.1.png",
     hasBoard: true,
     boardButtonText: "A",
-    overlaySource: "if_intro",
+    overlaySource: "combined_if_for",
     sunMessage: {
     initial: "Willkommen, codeChameleon! Deine Feinde haben der Welt die Farben genommen. Lerne zu coden und gib sie zurück. Starte beim ersten Tutorial.", 
     completed: "Gut gemacht! Die Welt wird langsam, aber sicher wieder farbig. Mach weiter mit deiner Reise und beantworte die Fragen." 

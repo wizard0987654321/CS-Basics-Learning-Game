@@ -3,6 +3,7 @@
 import { tutorialLibrary } from './tutorialLibrary.js';
 import { initTutorialLogic } from './forLoopTutorialLogic.js'; // Old loop logic
 import { initIfTutorialLogic } from './ifTutorialLogic.js'; 
+import { initCombinedLogic } from './combinedIfForTutorialLogic.js';
 import { startQuiz } from './quizTafel.js';
 import { startTasks } from "./forTaskUI.js";
 
@@ -44,9 +45,12 @@ window.addEventListener("DOMContentLoaded", () => {
       if (key.includes("loops")) {
          initTutorialLogic(card, levelId);
       } 
-      else if (key.includes("if")) {
+      else if (key === "if_intro") {
          initIfTutorialLogic(card, levelId); // <--- Call new function
       }
+      else if (key === "combined_if_for") { // Add this specific check
+        initCombinedLogic(card, levelId);
+    }
     }
   });
 });
