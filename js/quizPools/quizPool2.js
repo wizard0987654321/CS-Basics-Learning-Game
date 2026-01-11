@@ -1,167 +1,164 @@
 export const quizPool2 = [
-    // deine bisherigen Fragen ...
     {
         id: "q01",
-        question: "Was22222 macht eine Schleife?",
+        question: "Wie oft läuft:\nfor (let i=0; i<6; i+=2)?",
         answers: [
-            { text: "führt Code einmal aus", correct: false },
-            { text: "führt Code mehrmals aus", correct: true },
-            { text: "speichert Zahlen", correct: false }
+            { text: "2 mal", correct: false },
+            { text: "3 mal", correct: true },
+            { text: "6 mal", correct: false }
         ]
     },
     {
         id: "q02",
-        question: "Was22222 bedeutet i++ ?",
+        question: "Welche Werte nimmt i an?\nfor (let i=1; i<5; i+=2)",
         answers: [
-            { text: "i wird kleiner", correct: false },
-            { text: "i wird um 1 größer", correct: true },
-            { text: "i bleibt gleich", correct: false }
+            { text: "1, 3", correct: true },
+            { text: "1, 2, 3, 4", correct: false },
+            { text: "2, 4", correct: false }
         ]
     },
-
-    // ---------- 16 neue ----------
     {
         id: "q03",
-        question: "Wie oft 22222läuft der Code bei: for (let i=0; i<3; i++) { ... } ?",
+        question: "Was passiert bei:\nfor (let i=0; i<3; i--)?",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "4 mal", correct: false }
+            { text: "Endlosschleife", correct: true },
+            { text: "3 Durchläufe", correct: false },
+            { text: "0 Durchläufe", correct: false }
         ]
     },
     {
         id: "q04",
-        question: "Welche 22222Werte nimmt i an bei: for (let i=0; i<3; i++) ?",
+        question: "Wie oft läuft:\nfor (let i=5; i>0; i--)?",
         answers: [
-            { text: "0, 1, 2", correct: true },
-            { text: "1, 2, 3", correct: false },
-            { text: "0, 1, 2, 3", correct: false }
+            { text: "4 mal", correct: false },
+            { text: "5 mal", correct: true },
+            { text: "6 mal", correct: false }
         ]
     },
     {
         id: "q05",
-        question: "Wann 22222endet eine for-Schleife?",
+        question: "Welche Änderung ist korrekt?",
         answers: [
-            { text: "Wenn die Bedingung true ist", correct: false },
-            { text: "Wenn die Bedingung false wird", correct: true },
-            { text: "Wenn i++ ausgeführt wird", correct: false }
+            { text: "i = i + 1", correct: true },
+            { text: "i < i + 1", correct: false },
+            { text: "i === i++", correct: false }
         ]
     },
     {
         id: "q06",
-        question: "Was ist 22222die Aufgabe der Bedingung (z.B. i < 3) in einer Schleife?",
+        question: "Was wird ausgegeben?\nfor (let i=3; i<6; i++) console.log(i);",
         answers: [
-            { text: "Sie startet die Schleife", correct: false },
-            { text: "Sie entscheidet, ob die Schleife weiterläuft", correct: true },
-            { text: "Sie erhöht i", correct: false }
+            { text: "3, 4, 5", correct: true },
+            { text: "4, 5, 6", correct: false },
+            { text: "3, 4", correct: false }
         ]
     },
     {
         id: "q07",
-        question: "Was ist 22222der Startwert von i bei: for (let i = 5; i < 8; i++) ?",
+        question: "Wie viele Durchläufe?\nfor (let i=0; i<=0; i++)",
         answers: [
             { text: "0", correct: false },
-            { text: "5", correct: true },
-            { text: "8", correct: false }
+            { text: "1", correct: true },
+            { text: "Unendlich", correct: false }
         ]
     },
     {
         id: "q08",
-        question: "Wie oft 22222läuft: for (let i=1; i<=3; i++) { ... } ?",
+        question: "Welche Bedingung stoppt sofort?",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "4 mal", correct: false }
+            { text: "i<0 bei i=0", correct: true },
+            { text: "i<=0 bei i=0", correct: false },
+            { text: "i>=0 bei i=0", correct: false }
         ]
     },
     {
         id: "q09",
-        question: "Welche 22222Werte nimmt i an bei: for (let i=1; i<=3; i++) ?",
+        question: "Was ist der häufigste Fehler?",
         answers: [
-            { text: "1, 2, 3", correct: true },
-            { text: "0, 1, 2", correct: false },
-            { text: "1, 2", correct: false }
+            { text: "Zähler falsch verändern", correct: true },
+            { text: "Zu wenig Code", correct: false },
+            { text: "Zu viele Variablen", correct: false }
         ]
     },
     {
         id: "q10",
-        question: "Was 22222passiert bei: for (let i=0; i<3; i--) { ... } ?",
+        question: "Welche Schleife zählt rückwärts?",
         answers: [
-            { text: "läuft 3 mal und stoppt", correct: false },
-            { text: "Endlosschleife (oder sehr lange)", correct: true },
-            { text: "läuft gar nicht", correct: false }
+            { text: "i-- mit i>0", correct: true },
+            { text: "i++ mit i<0", correct: false },
+            { text: "i+=2 mit i<5", correct: false }
         ]
     },
     {
         id: "q11",
-        question: "Was 22222bedeutet i += 2 ?",
+        question: "Welche Werte entstehen?\nfor (let i=2; i<=6; i+=2)",
         answers: [
-            { text: "i wird um 1 größer", correct: false },
-            { text: "i wird um 2 größer", correct: true },
-            { text: "i wird um 2 kleiner", correct: false }
+            { text: "2, 4, 6", correct: true },
+            { text: "2, 3, 4", correct: false },
+            { text: "4, 6, 8", correct: false }
         ]
     },
     {
         id: "q12",
-        question: "Wie oft 22222läuft: for (let i=0; i<5; i+=2) { ... } ?",
+        question: "Wann wird die Bedingung geprüft?",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "5 mal", correct: false }
+            { text: "Vor jedem Durchlauf", correct: true },
+            { text: "Nur einmal", correct: false },
+            { text: "Nach der Schleife", correct: false }
         ]
     },
     {
         id: "q13",
-        question: "Welche 22222Werte nimmt i an bei: for (let i=0; i<5; i+=2) ?",
+        question: "Welche Schleife läuft am längsten?",
         answers: [
-            { text: "0, 2, 4", correct: true },
-            { text: "1, 3, 5", correct: false },
-            { text: "0, 1, 2, 3, 4", correct: false }
+            { text: "i<10", correct: true },
+            { text: "i<3", correct: false },
+            { text: "i<1", correct: false }
         ]
     },
     {
         id: "q14",
-        question: "Was ist 22222bei einer Schleife typischerweise im Schleifenrumpf (Body)?",
+        question: "Was verhindert Endlosschleifen?",
         answers: [
-            { text: "Der Code, der wiederholt ausgeführt wird", correct: true },
-            { text: "Nur die Bedingung", correct: false },
-            { text: "Nur der Startwert", correct: false }
+            { text: "Logische Bedingung + Update", correct: true },
+            { text: "console.log", correct: false },
+            { text: "Kommentare", correct: false }
         ]
     },
     {
         id: "q15",
-        question: "Welche 22222Änderung macht die Schleife unendlich wahrscheinlicher?",
+        question: "Kann man negative Startwerte nutzen?",
         answers: [
-            { text: "i wird in Richtung Ende verändert (z.B. i++)", correct: false },
-            { text: "i wird gar nicht verändert", correct: true },
-            { text: "Die Bedingung ist i < 3", correct: false }
+            { text: "Ja", correct: true },
+            { text: "Nein", correct: false },
+            { text: "Nur mit while", correct: false }
         ]
     },
     {
         id: "q16",
-        question: "Was ist 22222richtig bei: for (let i=0; i<0; i++) { ... } ?",
+        question: "Was ist KEIN gültiger Update-Ausdruck?",
         answers: [
-            { text: "Der Body läuft 1 mal", correct: false },
-            { text: "Der Body läuft 0 mal", correct: true },
-            { text: "Der Body läuft unendlich", correct: false }
+            { text: "i ** 2", correct: true },
+            { text: "i--", correct: false },
+            { text: "i+=1", correct: false }
         ]
     },
     {
         id: "q17",
-        question: "Wofür 22222steht 'let' in: for (let i=0; ... ) ?",
+        question: "Warum nutzt man i+=2?",
         answers: [
-            { text: "i ist eine Variable", correct: true },
-            { text: "i ist eine Funktion", correct: false },
-            { text: "i ist ein HTML-Tag", correct: false }
+            { text: "Um Schritte zu überspringen", correct: true },
+            { text: "Um Schleifen zu stoppen", correct: false },
+            { text: "Um Variablen zu löschen", correct: false }
         ]
     },
     {
         id: "q18",
-        question: "Welche 22222Aussage stimmt?",
+        question: "Was bestimmt die Anzahl der Durchläufe?",
         answers: [
-            { text: "Die Bedingung wird nach jedem Durchlauf geprüft", correct: true },
-            { text: "Die Bedingung wird nur einmal am Anfang geprüft", correct: false },
-            { text: "Die Bedingung wird nie geprüft", correct: false }
+            { text: "Bedingung + Update", correct: true },
+            { text: "Variable", correct: false },
+            { text: "Klammern", correct: false }
         ]
     }
 ];

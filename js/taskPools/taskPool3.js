@@ -1,78 +1,60 @@
 // js/forTaskPool.js
 
 export const taskPool3 = [
-    // STARTWERT finden
     {
-        id: "find_start_to_hit_10",
-        title: "Startwert finden",
-        goal: "Finde 333333den Startwert, sodass die Schleife genau bei 10 startet und bis 14 läuft.",
+        id: "check_equal",
+        title: "Gleich prüfen",
+        goal: "Setze die Zahl so, dass 'Richtig' ausgegeben wird.",
         answerType: "number",
-        targetKey: "start",
-        // nur start ist vom User auszufüllen → target: true
+        targetKey: "num",
         codeParts: [
-            "for (let i = ", { blank: "start", target: true }, "; i <= 14; i++) {\n",
-            "  console.log(i);\n",
+            "let x = ", { blank: "num", target: true }, ";\n",
+            "if (x === 5) {\n",
+            "  console.log('Richtig');\n",
             "}"
         ],
-        expectedBlank: () => 10
+        expectedBlank: () => 5
     },
-
-    // ENDWERT (Bedingung) finden
     {
-        id: "find_end_for_5_loops",
-        title: "Endwert finden",
-        goal: "Finde 333333den Endwert, sodass die Schleife genau 5 Durchläufe macht (i: 0,1,2,3,4).",
+        id: "greater_than",
+        title: "Größer als",
+        goal: "Setze x so, dass die Bedingung true ist.",
         answerType: "number",
-        targetKey: "end",
+        targetKey: "num",
         codeParts: [
-            "for (let i = 0; i <= ", { blank: "end", target: true }, "; i++) {\n",
-            "  console.log(i);\n",
+            "let x = ", { blank: "num", target: true }, ";\n",
+            "if (x > 10) {\n",
+            "  console.log('Groß');\n",
+            "}"
+        ],
+        expectedBlank: () => 11
+    },
+    {
+        id: "even_check",
+        title: "Gerade Zahl",
+        goal: "Setze eine gerade Zahl ein.",
+        answerType: "number",
+        targetKey: "num",
+        codeParts: [
+            "let n = ", { blank: "num", target: true }, ";\n",
+            "if (n % 2 === 0) {\n",
+            "  console.log('Gerade');\n",
             "}"
         ],
         expectedBlank: () => 4
     },
-
-    // STEP / UPDATE finden
     {
-        id: "find_step_to_print_even",
-        title: "Step finden",
-        goal: "Finde 333333step, sodass nur gerade Zahlen ausgegeben werden: 0,2,4,6,8,10",
+        id: "not_equal",
+        title: "Ungleich",
+        goal: "Setze eine Zahl, sodass die Ausgabe erscheint.",
         answerType: "number",
-        targetKey: "step",
+        targetKey: "num",
         codeParts: [
-            "for (let i = 0; i <= 10; i += ", { blank: "step", target: true }, ") {\n",
-            "  console.log(i);\n",
+            "let x = ", { blank: "num", target: true }, ";\n",
+            "if (x !== 0) {\n",
+            "  console.log('Nicht Null');\n",
             "}"
         ],
-        expectedBlank: () => 2
-    },
-
-    // BODY (sum += i) → Zielsumme erreichen, indem n (Bedingung) gefunden wird
-    {
-        id: "find_n_for_sum_15",
-        title: "Bedingung finden (Summe)",
-        goal: "Finde 333333n, sodass am Ende sum = 15 ist.",
-        answerType: "number",
-        targetKey: "n",
-        codeParts: [
-            "let sum = 0;\n",
-            "for (let i = 1; i <= ", { blank: "n", target: true }, "; i++) {\n",
-            "  sum += i;\n",
-            "}\n",
-            "console.log(sum);"
-        ],
-        expectedBlank: () => 5
-    },
-    /*
-    {
-        id: "string_task",
-        title: "String einsetzen",
-        goal: "Setze den richtigen Text ein ...",
-        inputType: "text",
-        codeParts: [
-            "let name = \"", { blank: "word", target: true }, "\";"
-        ],
-        expectedBlank: () => "Max"
+        expectedBlank: () => 3
     }
-*/
 ];

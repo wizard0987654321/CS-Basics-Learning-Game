@@ -1,167 +1,164 @@
 export const quizPool3 = [
-    // deine bisherigen Fragen ...
     {
         id: "q01",
-        question: "Was 3333333 macht eine Schleife?",
+        question: "Was wird ausgegeben?\nlet x = 5;\nif (x > 3) console.log('A');",
         answers: [
-            { text: "führt Code einmal aus", correct: false },
-            { text: "führt Code mehrmals aus", correct: true },
-            { text: "speichert Zahlen", correct: false }
+            { text: "A", correct: true },
+            { text: "Nichts", correct: false },
+            { text: "Fehler", correct: false }
         ]
     },
     {
         id: "q02",
-        question: "Was 3333333bedeutet i++ ?",
+        question: "Was passiert?\nlet x = 2;\nif (x > 5) console.log(x);",
         answers: [
-            { text: "i wird kleiner", correct: false },
-            { text: "i wird um 1 größer", correct: true },
-            { text: "i bleibt gleich", correct: false }
+            { text: "2", correct: false },
+            { text: "Keine Ausgabe", correct: true },
+            { text: "Fehler", correct: false }
         ]
     },
-
-    // ---------- 16 neue ----------
     {
         id: "q03",
-        question: "Wie oft 3333333läuft der Code bei: for (let i=0; i<3; i++) { ... } ?",
+        question: "Welche Bedingung ist true?",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "4 mal", correct: false }
+            { text: "5 == '5'", correct: true },
+            { text: "5 === '5'", correct: false },
+            { text: "5 < 3", correct: false }
         ]
     },
     {
         id: "q04",
-        question: "Welche 3333333Werte nimmt i an bei: for (let i=0; i<3; i++) ?",
+        question: "Was wird ausgegeben?\nlet age = 18;\nif (age >= 18) console.log('OK');",
         answers: [
-            { text: "0, 1, 2", correct: true },
-            { text: "1, 2, 3", correct: false },
-            { text: "0, 1, 2, 3", correct: false }
+            { text: "OK", correct: true },
+            { text: "Nichts", correct: false },
+            { text: "Error", correct: false }
         ]
     },
     {
         id: "q05",
-        question: "Wann 3333333endet eine for-Schleife?",
+        question: "Wann läuft ein if-Block?",
         answers: [
-            { text: "Wenn die Bedingung true ist", correct: false },
-            { text: "Wenn die Bedingung false wird", correct: true },
-            { text: "Wenn i++ ausgeführt wird", correct: false }
+            { text: "Wenn die Bedingung true ist", correct: true },
+            { text: "Immer", correct: false },
+            { text: "Wenn sie false ist", correct: false }
         ]
     },
     {
         id: "q06",
-        question: "Was ist 3333333die Aufgabe der Bedingung (z.B. i < 3) in einer Schleife?",
+        question: "Was passiert?\nlet x = 0;\nif (x) console.log('Hi');",
         answers: [
-            { text: "Sie startet die Schleife", correct: false },
-            { text: "Sie entscheidet, ob die Schleife weiterläuft", correct: true },
-            { text: "Sie erhöht i", correct: false }
+            { text: "Hi", correct: false },
+            { text: "Keine Ausgabe", correct: true },
+            { text: "Fehler", correct: false }
         ]
     },
     {
         id: "q07",
-        question: "Was ist 3333333der Startwert von i bei: for (let i = 5; i < 8; i++) ?",
+        question: "Welche Prüfung ist korrekt?",
         answers: [
-            { text: "0", correct: false },
-            { text: "5", correct: true },
-            { text: "8", correct: false }
+            { text: "x === 5", correct: true },
+            { text: "x = 5", correct: false },
+            { text: "x => 5", correct: false }
         ]
     },
     {
         id: "q08",
-        question: "Wie oft 3333333läuft: for (let i=1; i<=3; i++) { ... } ?",
+        question: "Was wird ausgegeben?\nlet admin = false;\nif (admin) console.log('Admin');",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "4 mal", correct: false }
+            { text: "Admin", correct: false },
+            { text: "Nichts", correct: true },
+            { text: "false", correct: false }
         ]
     },
     {
         id: "q09",
-        question: "Welche 3333333Werte nimmt i an bei: for (let i=1; i<=3; i++) ?",
+        question: "Welche Bedingung ist false?",
         answers: [
-            { text: "1, 2, 3", correct: true },
-            { text: "0, 1, 2", correct: false },
-            { text: "1, 2", correct: false }
+            { text: "3 <= 3", correct: false },
+            { text: "10 > 1", correct: false },
+            { text: "4 === '4'", correct: true }
         ]
     },
     {
         id: "q10",
-        question: "Was 3333333passiert bei: for (let i=0; i<3; i--) { ... } ?",
+        question: "Was passiert bei if(false)?",
         answers: [
-            { text: "läuft 3 mal und stoppt", correct: false },
-            { text: "Endlosschleife (oder sehr lange)", correct: true },
-            { text: "läuft gar nicht", correct: false }
+            { text: "Code wird übersprungen", correct: true },
+            { text: "Code läuft", correct: false },
+            { text: "Error", correct: false }
         ]
     },
     {
         id: "q11",
-        question: "Was 3333333bedeutet i += 2 ?",
+        question: "Was wird ausgegeben?\nlet x = 4;\nif (x !== 5) console.log(x);",
         answers: [
-            { text: "i wird um 1 größer", correct: false },
-            { text: "i wird um 2 größer", correct: true },
-            { text: "i wird um 2 kleiner", correct: false }
+            { text: "4", correct: true },
+            { text: "5", correct: false },
+            { text: "Nichts", correct: false }
         ]
     },
     {
         id: "q12",
-        question: "Wie oft 3333333läuft: for (let i=0; i<5; i+=2) { ... } ?",
+        question: "Welche Zeile ist korrekt?",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "5 mal", correct: false }
+            { text: "if (x > 3) {}", correct: true },
+            { text: "if x > 3 {}", correct: false },
+            { text: "if (x = 3) {}", correct: false }
         ]
     },
     {
         id: "q13",
-        question: "Welche 3333333Werte nimmt i an bei: for (let i=0; i<5; i+=2) ?",
+        question: "Was wird ausgegeben?\nlet loggedIn = true;\nif (loggedIn) console.log('Online');",
         answers: [
-            { text: "0, 2, 4", correct: true },
-            { text: "1, 3, 5", correct: false },
-            { text: "0, 1, 2, 3, 4", correct: false }
+            { text: "Online", correct: true },
+            { text: "Offline", correct: false },
+            { text: "Error", correct: false }
         ]
     },
     {
         id: "q14",
-        question: "Was ist 3333333bei einer Schleife typischerweise im Schleifenrumpf (Body)?",
+        question: "Was passiert?\nlet a = 1;\nif (a > 2) console.log('X'); else console.log('Y');",
         answers: [
-            { text: "Der Code, der wiederholt ausgeführt wird", correct: true },
-            { text: "Nur die Bedingung", correct: false },
-            { text: "Nur der Startwert", correct: false }
+            { text: "Y", correct: true },
+            { text: "X", correct: false },
+            { text: "Nichts", correct: false }
         ]
     },
     {
         id: "q15",
-        question: "Welche 3333333Änderung macht die Schleife unendlich wahrscheinlicher?",
+        question: "Welcher Operator prüft streng?",
         answers: [
-            { text: "i wird in Richtung Ende verändert (z.B. i++)", correct: false },
-            { text: "i wird gar nicht verändert", correct: true },
-            { text: "Die Bedingung ist i < 3", correct: false }
+            { text: "===", correct: true },
+            { text: "==", correct: false },
+            { text: "=", correct: false }
         ]
     },
     {
         id: "q16",
-        question: "Was 3333333ist richtig bei: for (let i=0; i<0; i++) { ... } ?",
+        question: "Ist else Pflicht?",
         answers: [
-            { text: "Der Body läuft 1 mal", correct: false },
-            { text: "Der Body läuft 0 mal", correct: true },
-            { text: "Der Body läuft unendlich", correct: false }
+            { text: "Nein", correct: true },
+            { text: "Ja", correct: false },
+            { text: "Nur bei Zahlen", correct: false }
         ]
     },
     {
         id: "q17",
-        question: "Wofür 3333333steht 'let' in: for (let i=0; ... ) ?",
+        question: "Typischer Anfängerfehler?",
         answers: [
-            { text: "i ist eine Variable", correct: true },
-            { text: "i ist eine Funktion", correct: false },
-            { text: "i ist ein HTML-Tag", correct: false }
+            { text: "= statt ==", correct: true },
+            { text: "Geschweifte Klammern", correct: false },
+            { text: "console.log", correct: false }
         ]
     },
     {
         id: "q18",
-        question: "Welche 3333333Aussage stimmt?",
+        question: "Kann ein if ohne else existieren?",
         answers: [
-            { text: "Die Bedingung wird nach jedem Durchlauf geprüft", correct: true },
-            { text: "Die Bedingung wird nur einmal am Anfang geprüft", correct: false },
-            { text: "Die Bedingung wird nie geprüft", correct: false }
+            { text: "Ja", correct: true },
+            { text: "Nein", correct: false },
+            { text: "Nur in Schleifen", correct: false }
         ]
     }
 ];

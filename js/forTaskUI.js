@@ -87,6 +87,55 @@ function renderTask(card, task) {
     }
 }
 
+ function checkTask(card, task) {
+
+    const feedback = card.querySelector("#task-feedback");
+
+    const nextBtn = card.querySelector("#nextBtn");
+
+    const input = card.querySelector('input[data-target="true"]');
+
+
+    if (!input) return;
+
+
+    const userValue = input.type === "number" ? Number(input.value) : input.value.trim();
+
+    const expectedRaw = task.expectedBlank();
+
+    const expectedValue = input.type === "number" ? Number(expectedRaw) : String(expectedRaw).trim();
+
+
+    if (userValue === expectedValue) {
+
+        feedback.textContent = "✅ Richtig Antwort!";
+
+        feedback.style.color = "#10b981";
+
+        card.dataset.lastCorrect = "true";
+
+        if (nextBtn) {
+
+            nextBtn.disabled = false;
+
+            nextBtn.style.opacity = "1";
+
+            nextBtn.style.cursor = "pointer";
+
+        }
+
+    } else {
+
+        feedback.textContent = "❌ Falsche Antwort";
+
+        feedback.style.color = "#ef4444";
+
+        card.dataset.lastCorrect = "false";
+
+    }
+
+} 
+
 // ... Keep your existing checkTask, nextTask, finishForTasks, 
 // renderCode, shuffle, and escapeHtml functions here ...
 // They are already written generically enough!

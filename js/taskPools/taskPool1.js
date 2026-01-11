@@ -1,27 +1,23 @@
 // js/forTaskPool.js
 
 export const taskPool1 = [
-    // STARTWERT finden
     {
-        id: "find_start_to_hit_10",
+        id: "find_start_simple",
         title: "Startwert finden",
-        goal: "Finde den Startwert, sodass die Schleife genau bei 10 startet und bis 14 läuft.",
+        goal: "Finde den Startwert, sodass 3, 4, 5 ausgegeben werden.",
         answerType: "number",
         targetKey: "start",
-        // nur start ist vom User auszufüllen → target: true
         codeParts: [
-            "for (let i = ", { blank: "start", target: true }, "; i <= 14; i++) {\n",
+            "for (let i = ", { blank: "start", target: true }, "; i <= 5; i++) {\n",
             "  console.log(i);\n",
             "}"
         ],
-        expectedBlank: () => 10
+        expectedBlank: () => 3
     },
-
-    // ENDWERT (Bedingung) finden
     {
-        id: "find_end_for_5_loops",
+        id: "find_end_simple",
         title: "Endwert finden",
-        goal: "Finde den Endwert, sodass die Schleife genau 5 Durchläufe macht (i: 0,1,2,3,4).",
+        goal: "Finde den Endwert, sodass genau 4 Durchläufe passieren (0–3).",
         answerType: "number",
         targetKey: "end",
         codeParts: [
@@ -29,50 +25,32 @@ export const taskPool1 = [
             "  console.log(i);\n",
             "}"
         ],
-        expectedBlank: () => 4
+        expectedBlank: () => 3
     },
-
-    // STEP / UPDATE finden
     {
-        id: "find_step_to_print_even",
-        title: "Step finden",
-        goal: "Finde step, sodass nur gerade Zahlen ausgegeben werden: 0,2,4,6,8,10",
+        id: "count_to_10",
+        title: "Bis 10 zählen",
+        goal: "Finde den Endwert, damit bis 10 gezählt wird.",
         answerType: "number",
-        targetKey: "step",
+        targetKey: "end",
         codeParts: [
-            "for (let i = 0; i <= 10; i += ", { blank: "step", target: true }, ") {\n",
+            "for (let i = 1; i <= ", { blank: "end", target: true }, "; i++) {\n",
             "  console.log(i);\n",
             "}"
         ],
-        expectedBlank: () => 2
+        expectedBlank: () => 10
     },
-
-    // BODY (sum += i) → Zielsumme erreichen, indem n (Bedingung) gefunden wird
     {
-        id: "find_n_for_sum_15",
-        title: "Bedingung finden (Summe)",
-        goal: "Finde n, sodass am Ende sum = 15 ist.",
+        id: "step_one",
+        title: "Schrittgröße",
+        goal: "Setze den Step so, dass jede Zahl einzeln ausgegeben wird.",
         answerType: "number",
-        targetKey: "n",
+        targetKey: "step",
         codeParts: [
-            "let sum = 0;\n",
-            "for (let i = 1; i <= ", { blank: "n", target: true }, "; i++) {\n",
-            "  sum += i;\n",
-            "}\n",
-            "console.log(sum);"
+            "for (let i = 0; i < 5; i += ", { blank: "step", target: true }, ") {\n",
+            "  console.log(i);\n",
+            "}"
         ],
-        expectedBlank: () => 5
-    },
-    /*
-    {
-        id: "string_task",
-        title: "String einsetzen",
-        goal: "Setze den richtigen Text ein ...",
-        inputType: "text",
-        codeParts: [
-            "let name = \"", { blank: "word", target: true }, "\";"
-        ],
-        expectedBlank: () => "Max"
+        expectedBlank: () => 1
     }
-*/
 ];
