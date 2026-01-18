@@ -23,16 +23,18 @@ let walk = gsap.to("#sprite .walkImage", {
 
 //static animation 
 let staticAnimation = gsap.to(".staticImage", {
-  xPercent: -101.75 * (14 / 15),
+  xPercent: -102.0295 + (100 / 14),
   ease: "steps(14)",
   duration: 1.5,
   repeat: -1,
   paused: true
 });
 
+
+
 // timer for static animation
 // Note: We define goIdle below, but JS functions are hoisted, so this is safe.
-let idleTimer = gsap.delayedCall(5, goIdle);
+let idleTimer = gsap.delayedCall(1, goIdle);
 
 // --- EXPORTED FUNCTIONS (Used by main.js) ---
 
