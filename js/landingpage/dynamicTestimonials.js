@@ -3,28 +3,28 @@
 export function testimonials() {
     const testimonials = [
   {
-    name: "Givi Sabashvili",
+    name: "Givi",
     occupation: "THM Student",
     icon: "assets/landingpage/iconBoy.png",
-    text: "Die Syntax-Wildnis hat mir geholfen, komplexe If-Else-Logik endlich spielerisch zu verstehen. Ein Game-Changer!"
+    text: "Das CodeChameleon hat mir geholfen, komplexe If-For-Logik endlich spielerisch zu verstehen. Ein Game-Changer!"
   },
   {
-    name: "Givi Sabashvili",
-    occupation: "THM Student",
+    name: "Nikoloz",
+    occupation: "JLU Student",
     icon: "assets/landingpage/iconBoy.png",
-    text: "Die Syntax-Wildnis hat mir geholfen, komplexe If-Else-Logik endlich spielerisch zu verstehen. Ein Game-Changer!"
+    text: "Der Wald der Schleifen macht Wiederholungen endlich begreifbar. Mein Code ist jetzt viel sauberer und effizienter."
   },
   {
-    name: "Givi Sabashvili",
+    name: "Abdel",
     occupation: "THM Student",
     icon: "assets/landingpage/iconBoy.png",
-    text: "Die Syntax-Wildnis hat mir geholfen, komplexe If-Else-Logik endlich spielerisch zu verstehen. Ein Game-Changer!"
+    text: "Die Berge der Bedingungen haben mir geholfen, logische Pfade sicher zu meistern. Highly recommended!"
   }, 
   {
-    name: "Givi Sabashvili",
+    name: "Maxine Musterfrau",
     occupation: "THM Student",
-    icon: "assets/landingpage/iconBoy.png",
-    text: "Die Syntax-Wildnis hat mir geholfen, komplexe If-Else-Logik endlich spielerisch zu verstehen. Ein Game-Changer!"
+    icon: "assets/landingpage/iconGirl.png",
+    text: "Das Gameplay ist sehr spannend gestaltet. Man vergisst völlig, dass man eigentlich gerade etwas lernt."
   }
 ];
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,148 +12,151 @@
   <script type="module" src="js/landingpage/landingPage.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
   <nav class="navbar">
-  <div class="nav-container">
-    <div class="nav-logo">codeChameleon</div>
-    
-    <div class="hamburger" id="hamburger">
-      <span class="bar"></span>
-      <span class="bar"></span>
-      <span class="bar"></span>
-    </div>
+    <div class="nav-container">
+      <div class="nav-logo">codeChameleon</div>
 
-    <ul class="nav-menu" id="nav-menu">
-      <li><a href="#video-section" class="nav-link">Über Spiel</a></li>
-      <li><a href="#character-section" class="nav-link">Charaktere</a></li>
-      <li><a href="#world-section" class="nav-link">Welten</a></li>
-      <li><a href="#testimonial-section" class="nav-link">Testimonials</a></li>
-      <li><a href="#footer-section" class="nav-link">Kontakt</a></li>
-    </ul>
-  </div>
-</nav>
+      <div class="hamburger" id="hamburger">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#video-section" class="nav-link">Über Spiel</a></li>
+        <li><a href="#character-section" class="nav-link">Charaktere</a></li>
+        <li><a href="#world-section" class="nav-link">Welten</a></li>
+        <li><a href="#testimonial-section" class="nav-link">Testimonials</a></li>
+        <li><a href="#footer-section" class="nav-link">Kontakt</a></li>
+      </ul>
+    </div>
+  </nav>
 
   <section class="parallax-container">
-  <img src="assets/landingpage/sky.svg" class="layer layer-bg" alt="Background">
+    <img src="assets/landingpage/sky.svg" class="layer layer-bg" alt="Background">
 
-  <img src="assets/landingpage/mountains.svg" class="layer layer-mid" alt="Midground">
+    <img src="assets/landingpage/mountains.svg" class="layer layer-mid" alt="Midground">
 
-  <img src="assets/landingpage/clouds.svg" class="layer layer-fg" alt="Foreground">
+    <img src="assets/landingpage/clouds.svg" class="layer layer-fg" alt="Foreground">
 
-  <div class="logo-wrapper">
-    <img src="assets/landingpage/lpLogo.svg" id="main-logo" alt="Logo">
+    <div class="logo-wrapper">
+      <img src="assets/landingpage/lpLogo.svg" id="main-logo" alt="Logo">
+    </div>
+  </section>
+
+  <div class="cta-wrapper">
+    <button class="cta">SPIEL ENTDECKEN</button>
   </div>
-</section>
-
-<div class="cta-wrapper">
-  <button class="cta">SPIEL ENTDECKEN</button>
-</div>
 
 
-<section id="video-section" class="video-section">
-  <div class="video-wrapper">
-    <video controls poster="assets/landingpage/video-thumbnail.jpg" class="game-video">
-      <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-      browser does not support the video tag.
-    </video>
-  </div>
-  <div class="video-text">
+  <section id="video-section" class="video-section">
+    <div class="video-wrapper">
+      <video controls poster="assets/landingpage/video-thumbnail.jpg" class="game-video">
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        browser does not support the video tag.
+      </video>
+    </div>
+    <div class="video-text">
       <h2 class="video-title"></h2>
       <p class="video-description">
         Bringe die Farben zurück in die Welt und erlerne in diesem Abenteuer
-        <a href="https://www.w3schools.com/js/js_loop_for.asp" target="_blank"><span>JS Schleifen</span></a> und 
-        <a href="https://www.w3schools.com/js/js_if.asp" target="_blank"><span>Bedingungen</span></a>, um Level für Level 
+        <a href="https://www.w3schools.com/js/js_loop_for.asp" target="_blank"><span>JS Schleifen</span></a> und
+        <a href="https://www.w3schools.com/js/js_if.asp" target="_blank"><span>Bedingungen</span></a>, um Level für
+        Level
         deine Coding-Skills zu entwickeln.
       </p>
     </div>
-</section>
+  </section>
 
-<section id="character-section" class="character-section">
-  <h2 class="charactersTitle">Entdecke interessante Charaktere – die Freunde und Feinde.</h2>
-  
-  <div class="slider-container">
-    <button class="nav-btn prev-btn">
-      <img src="assets/landingpage/leftArrow.svg" alt="Prev">
-    </button>
+  <section id="character-section" class="character-section">
+    <h2 class="charactersTitle">Spiele das Spiel und entdecke die interessanten Charaktere</h2>
 
-    <div class="slider-wrapper">
-      <div class="card active"><img src="assets/landingpage/character1.png" alt="Char 1"></div>
-      <div class="card"><img src="assets/landingpage/character2.png" alt="Char 2"></div>
-      <div class="card"><img src="assets/landingpage/character3.png" alt="Char 3"></div>
-      <div class="card"><img src="assets/landingpage/character4.png" alt="Char 4"></div>
-      <div class="card"><img src="assets/landingpage/character5.png" alt="Char 5"></div>
+    <div class="slider-container">
+      <button class="nav-btn prev-btn">
+        <img src="assets/landingpage/leftArrow.svg" alt="Prev">
+      </button>
+
+      <div class="slider-wrapper">
+        <div class="card active"><img src="assets/landingpage/character1.png" alt="Char 1"></div>
+        <div class="card"><img src="assets/landingpage/character2.png" alt="Char 2"></div>
+        <div class="card"><img src="assets/landingpage/character3_covered.png" alt="Char 3"></div>
+        <div class="card"><img src="assets/landingpage/character4_covered.png" alt="Char 4"></div>
+        <div class="card"><img src="assets/landingpage/character5_covered.png" alt="Char 5"></div>
+      </div>
+
+      <button class="nav-btn next-btn">
+        <img src="assets/landingpage/rightArrow.svg" alt="Next">
+      </button>
     </div>
-
-    <button class="nav-btn next-btn">
-      <img src="assets/landingpage/rightArrow.svg" alt="Next">
-    </button>
-  </div>
-</section>
+  </section>
 
 
 
-<div class="world-card world-right">
-  <div class="image-container">
-    <img src="assets/landingpage/worldPreview1.png" alt="Coding Forest">
-  </div>
-  <div class="text-box">
-    <h3 class="world-title">Die Syntax-Wildnis</h3>
-    <p class="world-description">
-      Tauche ein in einen Wald aus logischen Verzweigungen. 
-    </p>
-    <div class="level-select">
-      <button class="level-btn" data-level="0">Level 1</button>
-      <button class="level-btn" data-level="1">Level 2</button>
+  <div class="world-card world-right">
+    <div class="image-container">
+      <img src="assets/landingpage/worldPreview1.png" alt="Coding Forest">
     </div>
-  </div>
-</div>
-
-<div class="world-card world-left">
-  <div class="image-container">
-    <img src="assets/landingpage/worldPreview1.png" alt="Logic Ocean">
-  </div>
-  <div class="text-box">
-    <h3 class="world-title">Der Loop-Ozean</h3>
-    <p class="world-description">
-      Ein endloses Meer aus Wiederholungen. 
-    </p>
-    <div class="level-select">
-      <button class="level-btn" data-level="2">Level 3</button>
-      <button class="level-btn" data-level="3">Level 4</button>
+    <div class="text-box">
+      <h3 class="world-title">Wald der Schleifen</h3>
+      <p class="world-description">
+        Wandere durch einen Wald der Schleifen und löse Aufgaben </p>
+      <div class="level-select">
+        <button class="level-btn" data-level="0">Level 1</button>
+        <button class="level-btn" data-level="1">Level 2</button>
+      </div>
     </div>
   </div>
-</div>
 
-
-<section class="testimonial-section" id="testimonial-section">
-  <div class="testimonial-pin-wrapper">
-    <h2 class="testimonials-title">Was die Coder sagen</h2>
-    <div class="testimonial-stack-container" id="testimonial-root"></div>
-  </div>
-</section>
-
-
-<footer id="footer-section" class="game-footer">
-  <div class="footer-content">
-    
-    <div class="social-links">
-      <a href="https://www.instagram.com/thmittelhessen/?hl=en" target="_blank" class="social-link float">
-        <img src="assets/landingpage/instagramLogo.svg" alt="Instagram">
-      </a>
-      <a href="https://www.facebook.com/thm.de/" target="_blank" class="social-link float">
-        <img src="assets/landingpage/facebookLogo.svg" alt="Facebook">
-      </a>
-      <a href="https://de.linkedin.com/school/technische-hochschule-mittelhessen/" target="_blank" class="social-link float">
-        <img src="assets/landingpage/linkedinLogo.svg" alt="LinkedIn">
-      </a>
-      <a href="https://git.thm.de/gsbs28/frontend-development" target="_blank" class="social-link float">
-        <img src="assets/landingpage/gitlabLogo.svg" alt="GitLab">
-      </a>
+  <div class="world-card world-left">
+    <div class="image-container">
+      <img src="assets/landingpage/world2Landscape.png" alt="Logic Ocean">
     </div>
-
-    <p class="footer-copy">&copy; 2025 codeChameleon - THM Project</p>
+    <div class="text-box">
+      <h3 class="world-title">Berge der Bedingungen</h3>
+      <p class="world-description">
+        Entdecke die Berge und lerne, wie Bedingungen im Code funktionieren
+      </p>
+      <div class="level-select">
+        <button class="level-btn" data-level="2">Level 3</button>
+        <button class="level-btn" data-level="3">Level 4</button>
+      </div>
+    </div>
   </div>
-</footer>
+
+
+  <section class="testimonial-section" id="testimonial-section">
+    <div class="testimonial-pin-wrapper">
+      <h2 class="testimonials-title">Was die Coder sagen</h2>
+      <div class="testimonial-stack-container" id="testimonial-root"></div>
+    </div>
+  </section>
+
+
+  <footer id="footer-section" class="game-footer">
+    <div class="footer-content">
+
+      <div class="social-links">
+        <a href="https://www.instagram.com/thmittelhessen/?hl=en" target="_blank" class="social-link float">
+          <img src="assets/landingpage/instagramLogo.svg" alt="Instagram">
+        </a>
+        <a href="https://www.facebook.com/thm.de/" target="_blank" class="social-link float">
+          <img src="assets/landingpage/facebookLogo.svg" alt="Facebook">
+        </a>
+        <a href="https://de.linkedin.com/school/technische-hochschule-mittelhessen/" target="_blank"
+          class="social-link float">
+          <img src="assets/landingpage/linkedinLogo.svg" alt="LinkedIn">
+        </a>
+        <a href="https://git.thm.de/gsbs28/frontend-development" target="_blank" class="social-link float">
+          <img src="assets/landingpage/gitlabLogo.svg" alt="GitLab">
+        </a>
+      </div>
+
+      <p class="footer-copy">&copy; 2025 codeChameleon - THM Project</p>
+    </div>
+  </footer>
 </body>
+
 </html>
