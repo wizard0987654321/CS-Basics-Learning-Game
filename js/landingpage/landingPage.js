@@ -7,6 +7,7 @@ import { characterSlider } from "./characterSlider.js";
 import { presentWorlds } from "./worldAnimation.js";
 import { testimonials } from "./dynamicTestimonials.js";
 import { showSocials } from "./socialMedia.js";
+import openLevel from "./levelLinker.js";
 
 gsap.registerPlugin(ScrollTrigger, TextPlugin);
 
@@ -36,3 +37,6 @@ testimonials();
 
 // animation 7 - floating social media icons
 showSocials();
+
+// world switcher logic for level buttons
+openLevel();
