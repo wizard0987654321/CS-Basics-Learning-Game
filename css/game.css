@@ -237,7 +237,7 @@ body {
 }
 
 .heart.active {
-  background-image: url("../assets/game/testheart.webp");
+  background-image: url("../assets/game/heart.png");
   filter: none;
   opacity: 1;
 }
@@ -381,10 +381,10 @@ body {
 }
 
 .quiz-opt-btn.selected {
-    background: #81c784; 
+    background: #3498db; 
     color: white;
-    border-color: #2e7d32;
-    box-shadow: 0 2px 0 #1b5e20;
+    border-color: #2980b9;
+    box-shadow: 0 2px 0 #1c598a;
     transform: translateY(2px); 
 }
 

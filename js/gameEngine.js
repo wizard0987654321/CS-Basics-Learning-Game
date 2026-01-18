@@ -34,7 +34,7 @@ let staticAnimation = gsap.to(".staticImage", {
 
 // timer for static animation
 // Note: We define goIdle below, but JS functions are hoisted, so this is safe.
-let idleTimer = gsap.delayedCall(1, goIdle);
+let idleTimer = gsap.delayedCall(5, goIdle);
 
 // --- EXPORTED FUNCTIONS (Used by main.js) ---
 
