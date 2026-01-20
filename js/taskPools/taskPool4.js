@@ -2,59 +2,65 @@
 
 export const taskPool4 = [
     {
-        id: "print_even_loop",
-        title: "Kombinierte Logik",
-        goal: "Setze die Schrittweite auf 1, damit die Schleife jede Zahl einzeln prüft, bevor die If-Bedingung filtert.",
-        answerType: "number",
-        targetKey: "step",
+        id: "keyword_for",
+        title: "Die Wiederholung",
+        goal: "Vervollständige die Syntax, damit die Anweisungen mehrfach ausgeführt werden.",
+        answerType: "string",
+        targetKey: "keyword",
         codeParts: [
-            "for (let i = 0; i <= 6; i += ", { blank: "step", target: true }, ") {\n",
-            "  if (i % 2 === 0) {\n",
-            "    console.log(i);\n",
+            { blank: "keyword", target: true }, " (let i = 0; i < 3; i++) {\n",
+            "  if (i === 1) {\n",
+            "    console.log('Mitte');\n",
             "  }\n",
             "}"
         ],
-        expectedBlank: () => 1
+        expectedBlank: () => "for"
     },
     {
-        id: "sum_even_only",
-        title: "Bedingte Akkumulation",
-        goal: "Finde die Obergrenze n, sodass nur die geraden Werte 2 und 4 zur Gesamtsumme (6) addiert werden.",
-        answerType: "number",
-        targetKey: "n",
+        id: "keyword_if",
+        title: "Die Entscheidung",
+        goal: "Vervollständige den Code, um innerhalb der Schleife eine Bedingung zu prüfen.",
+        answerType: "string",
+        targetKey: "keyword",
         codeParts: [
-            "let sum = 0;\n",
-            "for (let i = 1; i <= ", { blank: "n", target: true }, "; i++) {\n",
-            "  if (i % 2 === 0) sum += i;\n",
+            "for (let i = 0; i < 5; i++) {\n",
+            "  ", { blank: "keyword", target: true }, " (i === 3) {\n",
+            "    console.log('Gefunden!');\n",
+            "  }\n",
+            "}"
+        ],
+        expectedBlank: () => "if"
+    },
+    {
+        id: "variable_check",
+        title: "Zählvariable einsetzen",
+        goal: "Welche Variable muss geprüft werden, um den aktuellen Durchlauf der Schleife zu erkennen?",
+        answerType: "string",
+        targetKey: "variable",
+        codeParts: [
+            "for (let i = 0; i <= 5; i++) {\n",
+            "  if (", { blank: "variable", target: true }, " === 5) {\n",
+            "    console.log('Ziel erreicht');\n",
+            "  }\n",
+            "}"
+        ],
+        expectedBlank: () => "i"
+    },
+    {
+        id: "logic_result",
+        title: "Die Schatztruhe",
+        goal: "Dieser Code aktualisiert die Variable in jedem Durchlauf. Welchen Wert muss das 'if' prüfen, um die Truhe zu öffnen?",
+        answerType: "number",
+        targetKey: "num",
+        codeParts: [
+            "let gold = 0;\n",
+            "for (let i = 0; i < 3; i++) {\n",
+            "  gold = gold + 5;\n",
             "}\n",
-            "console.log(sum);"
-        ],
-        expectedBlank: () => 4
-    },
-    {
-        id: "count_gt_3",
-        title: "Selektive Iteration",
-        goal: "Bestimme den Startwert so, dass die erste Iteration direkt die Bedingung (i > 3) erfüllt.",
-        answerType: "number",
-        targetKey: "start",
-        codeParts: [
-            "for (let i = ", { blank: "start", target: true }, "; i <= 6; i++) {\n",
-            "  if (i > 3) console.log(i);\n",
+            "if (gold === ", { blank: "num", target: true }, ") {\n",
+            "  console.log('Schatztruhe geöffnet!');\n",
             "}"
         ],
-        expectedBlank: () => 4
-    },
-    {
-        id: "print_odd",
-        title: "Startpunkt-Logik",
-        goal: "Wähle den kleinsten positiven Startwert, der die Modulo-Bedingung für ungerade Zahlen erfüllt.",
-        answerType: "number",
-        targetKey: "start",
-        codeParts: [
-            "for (let i = ", { blank: "start", target: true }, "; i < 6; i++) {\n",
-            "  if (i % 2 === 1) console.log(i);\n",
-            "}"
-        ],
-        expectedBlank: () => 1
+        expectedBlank: () => 15
     }
 ];

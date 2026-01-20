@@ -1,10 +1,8 @@
-// js/forTaskPool.js
-
 export const taskPool3 = [
     {
         id: "check_equal",
         title: "Gleichheitsoperator",
-        goal: "Initialisiere die Variable so, dass der Vergleich wahr (true) ergibt und die Ausgabe erfolgt.",
+        goal: "Vervollständige den Code, damit der Vergleich (x === 5) wahr ergibt.",
         answerType: "number",
         targetKey: "num",
         codeParts: [
@@ -16,45 +14,45 @@ export const taskPool3 = [
         expectedBlank: () => 5
     },
     {
-        id: "greater_than",
-        title: "Größer-als-Vergleich",
-        goal: "Wähle einen ganzzahligen Wert für x, der die Bedingung (x > 10) erfüllt.",
-        answerType: "number",
-        targetKey: "num",
+        id: "if_keyword",
+        title: "Das Schlüsselwort",
+        goal: "Vervollständige die Syntax, um die Logik-Prüfung zu ermöglichen.",
+        answerType: "string",
+        targetKey: "keyword",
         codeParts: [
-            "let x = ", { blank: "num", target: true }, ";\n",
-            "if (x > 10) {\n",
-            "  console.log('Groß');\n",
+            { blank: "keyword", target: true }, " (10 > 5) {\n",
+            "  console.log('Logik!');\n",
             "}"
         ],
-        expectedBlank: () => 11
+        expectedBlank: () => "if"
     },
     {
-        id: "even_check",
-        title: "Modulo-Prüfung",
-        goal: "Setze einen Wert ein, der bei der Modulo-Operation (% 2) keinen Rest lässt (gerade Zahl).",
-        answerType: "number",
-        targetKey: "num",
+        id: "boolean_logic",
+        title: "Bedingung vervollständigen",
+        goal: "Vervollständige den Code, damit der Block ausgeführt wird.",
+        answerType: "string",
+        targetKey: "bool",
         codeParts: [
-            "let n = ", { blank: "num", target: true }, ";\n",
-            "if (n % 2 === 0) {\n",
-            "  console.log('Gerade');\n",
+            "let isGreen = true;\n",
+            "if (", { blank: "bool", target: true }, ") {\n",
+            "  console.log('Farbe gefunden!');\n",
             "}"
         ],
-        expectedBlank: () => 4
+        expectedBlank: () => "isGreen"
     },
     {
-        id: "not_equal",
-        title: "Ungleichheitsoperator",
-        goal: "Wähle einen Wert ungleich 0, damit die Bedingung im If-Statement erfüllt ist.",
+        id: "logic_after_math",
+        title: "Wertprüfung nach Operation",
+        goal: "Vervollständige den Code, damit die Bedingung nach der Berechnung wahr ist.",
         answerType: "number",
         targetKey: "num",
         codeParts: [
-            "let x = ", { blank: "num", target: true }, ";\n",
-            "if (x !== 0) {\n",
-            "  console.log('Nicht Null');\n",
+            "let power = 8;\n",
+            "power = power + 2;\n",
+            "if (power === ", { blank: "num", target: true }, ") {\n",
+            "  console.log('Maximum!');\n",
             "}"
         ],
-        expectedBlank: () => 3
+        expectedBlank: () => 10
     }
 ];
