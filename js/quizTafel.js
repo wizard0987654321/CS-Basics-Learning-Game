@@ -35,7 +35,7 @@ export function startQuiz(card, levelId) {
     const selectedPool = getPoolForLevel(levelId);
     
     // Pick questions from the selected pool
-    const questions = pickUniqueQuestions(selectedPool, 3);
+    const questions = pickUniqueQuestions(selectedPool, 5);
 
     const weiterBtn = document.getElementById("tutorialNext");
     const closeBtn = document.getElementById("tutorialClose");
