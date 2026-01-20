@@ -6,11 +6,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
   <link rel="stylesheet" href="css/game.css" />
-
   <script type="module" defer src="js/game.js"></script>
 </head>
 
 <body>
+
+  <div id="size-warning">
+    <div class="warning-content">
+      <div class="warning-icon">🖥️</div>
+      <h1>Bildschirm zu klein</h1>
+      <p>Bitte vergrößere dein Browserfenster, um das Spiel zu spielen.</p>
+    </div>
+  </div>
 
   <main class="game-viewport">
 
@@ -25,25 +32,15 @@
 
     <aside id="ui-layer">
       <div id="tutorialOverlay" class="tutorial-overlay">
-        <div class="tutorial-card">
-        </div>
+        <div class="tutorial-card"></div>
       </div>
-
-      <div class="testHolzTafeldiv">
-        <img id="testholztafel" class="interactable-object" src="assets/game/holztafel.png" alt="Board">
-        <button class="game-button tutorial-trigger" id="testButton">
-          A
-        </button>
-      </div>
-
-      <!-- test wooden code board END -->
 
       <nav class="world-switcher">
-  <button class="switch-btn" data-target="0">World 1</button>
-  <button class="switch-btn" data-target="4">World 2</button>
-  <button class="switch-btn" data-target="8">World 3</button>
-  <button class="switch-btn" data-target="12">World 4</button>
-</nav>
+        <button class="switch-btn" data-target="0">World 1</button>
+        <button class="switch-btn" data-target="4">World 2</button>
+        <button class="switch-btn" data-target="8">World 3</button>
+        <button class="switch-btn" data-target="12">World 4</button>
+      </nav>
 
       <nav class="gamepad">
         <div class="dpad">
@@ -57,9 +54,20 @@
       </nav>
     </aside>
 
-  </main>
+    <div id="gateOverlay" class="gate-overlay">
+      <div class="gate-card">
+        <div class="lock-icon">🔒</div>
+        <h2>Weg versperrt!</h2>
+        <p>Du musst erst alle Farben in dieser Welt wiederherstellen, bevor du weitergehen kannst!</p>
+        <button id="closeGateBtn" class="gate-ok-btn">OK</button>
+      </div>
+    </div>
 
-  <svg width="0" height="0" style="position:absolute; visibility:hidden;">
+    <div id="level-indicator" class="level-display">
+      Level 1
+    </div>
+
+  </main> <svg width="0" height="0" style="position:absolute; visibility:hidden;">
     <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" />
   </svg>
 
@@ -71,8 +79,6 @@
   <script type="module" src="js/boardButtonClick.js"></script>
   <script type="module" src="js/testLogic.js"></script>
   <script type="module" src="js/worldSwitcher.js"></script>
-  <script type="module" src="js/gameBridge.js"></script>
 
 </body>
-
 </html>

@@ -3,8 +3,8 @@
 export const taskPool4 = [
     {
         id: "print_even_loop",
-        title: "Gerade Zahlen ausgeben",
-        goal: "Setze den Step so, dass nur gerade Zahlen geprüft werden.",
+        title: "Kombinierte Logik",
+        goal: "Setze die Schrittweite auf 1, damit die Schleife jede Zahl einzeln prüft, bevor die If-Bedingung filtert.",
         answerType: "number",
         targetKey: "step",
         codeParts: [
@@ -18,8 +18,8 @@ export const taskPool4 = [
     },
     {
         id: "sum_even_only",
-        title: "Nur gerade summieren",
-        goal: "Finde n, sodass 2 + 4 = 6 berechnet wird.",
+        title: "Bedingte Akkumulation",
+        goal: "Finde die Obergrenze n, sodass nur die geraden Werte 2 und 4 zur Gesamtsumme (6) addiert werden.",
         answerType: "number",
         targetKey: "n",
         codeParts: [
@@ -33,8 +33,8 @@ export const taskPool4 = [
     },
     {
         id: "count_gt_3",
-        title: "Größer als 3",
-        goal: "Finde den Startwert, sodass nur Zahlen > 3 ausgegeben werden.",
+        title: "Selektive Iteration",
+        goal: "Bestimme den Startwert so, dass die erste Iteration direkt die Bedingung (i > 3) erfüllt.",
         answerType: "number",
         targetKey: "start",
         codeParts: [
@@ -46,8 +46,8 @@ export const taskPool4 = [
     },
     {
         id: "print_odd",
-        title: "Ungerade Zahlen",
-        goal: "Setze den Startwert für ungerade Zahlen.",
+        title: "Startpunkt-Logik",
+        goal: "Wähle den kleinsten positiven Startwert, der die Modulo-Bedingung für ungerade Zahlen erfüllt.",
         answerType: "number",
         targetKey: "start",
         codeParts: [

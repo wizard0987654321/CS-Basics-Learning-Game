@@ -3,8 +3,8 @@
 export const taskPool1 = [
     {
         id: "find_start_simple",
-        title: "Startwert finden",
-        goal: "Finde den Startwert, sodass 3, 4, 5 ausgegeben werden.",
+        title: "Startwert bestimmen",
+        goal: "Ergänze den Startwert, sodass die Zahlenfolge 3, 4, 5 ausgegeben wird.",
         answerType: "number",
         targetKey: "start",
         codeParts: [
@@ -16,8 +16,8 @@ export const taskPool1 = [
     },
     {
         id: "find_end_simple",
-        title: "Endwert finden",
-        goal: "Finde den Endwert, sodass genau 4 Durchläufe passieren (0–3).",
+        title: "Iterationsgrenze",
+        goal: "Bestimme den Endwert für exakt 4 Durchläufe (0, 1, 2, 3).",
         answerType: "number",
         targetKey: "end",
         codeParts: [
@@ -29,8 +29,8 @@ export const taskPool1 = [
     },
     {
         id: "count_to_10",
-        title: "Bis 10 zählen",
-        goal: "Finde den Endwert, damit bis 10 gezählt wird.",
+        title: "Zählschleife",
+        goal: "Setze den Endwert so, dass die Schleife bei 1 beginnt und inklusive 10 zählt.",
         answerType: "number",
         targetKey: "end",
         codeParts: [
@@ -42,8 +42,8 @@ export const taskPool1 = [
     },
     {
         id: "step_one",
-        title: "Schrittgröße",
-        goal: "Setze den Step so, dass jede Zahl einzeln ausgegeben wird.",
+        title: "Schrittweite",
+        goal: "Definiere die Schrittweite so, dass jede Zahl nacheinander (Inkrement von 1) ausgegeben wird.",
         answerType: "number",
         targetKey: "step",
         codeParts: [

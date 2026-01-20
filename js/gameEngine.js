@@ -76,7 +76,7 @@ export function startWalking(direction) {
   // Move the Character across the screen
   moveTween = gsap.to(sprite, {
     x: targetX,
-    duration: 2, // only for now hardocded, must be var later
+    duration: duration - 2,
     ease: "none",
     // Checks every single frame if we hit the edge
     onUpdate: checkRoomSwitch
@@ -156,6 +156,14 @@ function checkRoomSwitch() {
   }
 }
 
+const gateOverlay = document.getElementById('gateOverlay');
+const closeGateBtn = document.getElementById('closeGateBtn');
+
+// Overlay schließen
+closeGateBtn.addEventListener('click', () => {
+  gateOverlay.style.display = 'none';
+});
+
 function nextRoom() {
   // 1. Check if we are at the end of a block of 4 (Room index 3, 7, etc.)
   // We use (currentBackground + 1) because room 1.4 is index 3.
@@ -177,7 +185,7 @@ function nextRoom() {
       stopWalking();
       gsap.to(sprite, { x: "-=50", duration: 0.5 }); 
       
-      alert("Du musst erst alle Farben in dieser Welt wiederherstellen, bevor du weitergehen kannst!");
+      gateOverlay.style.display = 'flex';
       return; // EXIT FUNCTION: Character cannot move to next room
     }
 
@@ -207,10 +215,20 @@ function prevRoom() {
   resetMovement("left");
 }
 
+function updateLevelIndicator() {
+  const indicator = document.getElementById('level-indicator');
+  if (indicator) {
+    const levelNumber = Math.floor(currentBackground / 4) + 1;
+    indicator.innerText = `Level ${levelNumber}`;
+  }
+}
+
 function switchBackground() {
   // Instantly shift the huge world container
   // Room 0 = 0vw, Room 1 = -100vw, Room 2 = -200vw, etc.
   gsap.set(world, { x: -(currentBackground * 100) + "vw" });
+  
+  updateLevelIndicator();
 }
 
 function resetMovement(direction) {

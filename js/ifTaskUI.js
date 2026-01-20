@@ -1,4 +1,4 @@
-// js/ifTaskUI.js
+/* js/ifTaskUI.js
 import { ifTaskPool } from "./ifTaskPool.js";
 
 const overlay = document.getElementById("tutorialOverlay");
@@ -243,3 +243,4 @@ function escapeHtml(str) {
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;");
 }
+*/

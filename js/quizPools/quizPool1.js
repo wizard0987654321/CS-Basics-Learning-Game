@@ -1,16 +1,16 @@
 export const quizPool1 = [
     {
         id: "q01",
-        question: "Wie oft läuft dieser Code?\nfor (let i=0; i<3; i++) { console.log(i); }",
+        question: "Wie viele Iterationen führt dieser Code aus?\nfor (let i = 0; i < 3; i++) { ... }",
         answers: [
-            { text: "2 mal", correct: false },
-            { text: "3 mal", correct: true },
-            { text: "4 mal", correct: false }
+            { text: "2 Durchläufe", correct: false },
+            { text: "3 Durchläufe", correct: true },
+            { text: "4 Durchläufe", correct: false }
         ]
     },
     {
         id: "q02",
-        question: "Welche Werte werden ausgegeben?\nfor (let i=1; i<=3; i++)",
+        question: "Welche Werte werden in dieser Sequenz ausgegeben?\nfor (let i = 1; i <= 3; i++)",
         answers: [
             { text: "1, 2, 3", correct: true },
             { text: "0, 1, 2", correct: false },
@@ -19,43 +19,43 @@ export const quizPool1 = [
     },
     {
         id: "q03",
-        question: "Was macht i++ in der Schleife?",
+        question: "Welche Funktion erfüllt der Ausdruck i++ innerhalb der Schleife?",
         answers: [
-            { text: "Erhöht i um 1", correct: true },
-            { text: "Setzt i auf 1", correct: false },
-            { text: "Beendet die Schleife", correct: false }
+            { text: "Inkrement (erhöht i um 1)", correct: true },
+            { text: "Initialisierung (setzt i auf 1)", correct: false },
+            { text: "Terminierung (beendet die Schleife)", correct: false }
         ]
     },
     {
         id: "q04",
-        question: "Wie oft läuft dieser Code?\nfor (let i=0; i<1; i++)",
+        question: "Wie oft wird der Schleifenrumpf hier ausgeführt?\nfor (let i = 0; i < 1; i++)",
         answers: [
-            { text: "0 mal", correct: false },
-            { text: "1 mal", correct: true },
-            { text: "Unendlich", correct: false }
+            { text: "0-mal", correct: false },
+            { text: "1-mal", correct: true },
+            { text: "Endlos", correct: false }
         ]
     },
     {
         id: "q05",
-        question: "Welche Änderung verhindert eine Endlosschleife?",
+        question: "Wie wird die Entstehung einer Endlosschleife verhindert?",
         answers: [
-            { text: "i richtig verändern (z.B. i++)", correct: true },
-            { text: "console.log nutzen", correct: false },
-            { text: "Kommentare schreiben", correct: false }
+            { text: "Durch ein korrektes Update der Zählvariable", correct: true },
+            { text: "Durch das Platzieren von Kommentaren", correct: false },
+            { text: "Durch die Nutzung von console.log", correct: false }
         ]
     },
     {
         id: "q06",
-        question: "Wann endet eine for-Schleife?",
+        question: "Wann wird die Ausführung einer for-Schleife abgebrochen?",
         answers: [
-            { text: "Wenn die Bedingung false wird", correct: true },
-            { text: "Wenn der Code endet", correct: false },
-            { text: "Wenn i++ läuft", correct: false }
+            { text: "Sobald die Bedingung 'false' ergibt", correct: true },
+            { text: "Sobald der erste Code-Block endet", correct: false },
+            { text: "Nach jedem i++ Ausdruck", correct: false }
         ]
     },
     {
         id: "q07",
-        question: "Welche Werte nimmt i an?\nfor (let i=0; i<2; i++)",
+        question: "Welche Werte nimmt i nacheinander an?\nfor (let i = 0; i < 2; i++)",
         answers: [
             { text: "0, 1", correct: true },
             { text: "1, 2", correct: false },
@@ -64,16 +64,16 @@ export const quizPool1 = [
     },
     {
         id: "q08",
-        question: "Was passiert, wenn i nie verändert wird?",
+        question: "Was passiert, wenn die Zählvariable i im Kopf der Schleife nie verändert wird?",
         answers: [
-            { text: "Endlosschleife", correct: true },
-            { text: "Ein Durchlauf", correct: false },
-            { text: "Fehler", correct: false }
+            { text: "Es entsteht eine Endlosschleife", correct: true },
+            { text: "Die Schleife wird übersprungen", correct: false },
+            { text: "Der Code wirft sofort einen Syntaxfehler", correct: false }
         ]
     },
     {
         id: "q09",
-        question: "Was wird ausgegeben?\nfor (let i=2; i<5; i++) console.log(i);",
+        question: "Was protokolliert die Konsole bei diesem Aufruf?\nfor (let i = 2; i < 5; i++) console.log(i);",
         answers: [
             { text: "2, 3, 4", correct: true },
             { text: "1, 2, 3", correct: false },
@@ -82,16 +82,16 @@ export const quizPool1 = [
     },
     {
         id: "q10",
-        question: "Wofür nutzt man Schleifen?",
+        question: "Was ist der primäre Einsatzzweck von Schleifen in der Programmierung?",
         answers: [
-            { text: "Für Wiederholungen", correct: true },
-            { text: "Für Bedingungen", correct: false },
-            { text: "Für Variablen", correct: false }
+            { text: "Automatisierte Wiederholung von Code-Blöcken", correct: true },
+            { text: "Überprüfung von logischen Bedingungen", correct: false },
+            { text: "Speichern von permanenten Daten", correct: false }
         ]
     },
     {
         id: "q11",
-        question: "Was ist der Startwert?\nfor (let i=5; i<7; i++)",
+        question: "Welcher Wert dient hier als Initialisierung (Startwert)?\nfor (let i = 5; i < 7; i++)",
         answers: [
             { text: "5", correct: true },
             { text: "0", correct: false },
@@ -100,65 +100,65 @@ export const quizPool1 = [
     },
     {
         id: "q12",
-        question: "Wie oft läuft dieser Code?\nfor (let i=1; i<=1; i++)",
+        question: "Wie oft wird die Bedingung (i <= 1) bei diesem Startwert erfüllt?\nfor (let i = 1; i <= 1; i++)",
         answers: [
-            { text: "0 mal", correct: false },
-            { text: "1 mal", correct: true },
-            { text: "2 mal", correct: false }
+            { text: "0-mal", correct: false },
+            { text: "1-mal", correct: true },
+            { text: "2-mal", correct: false }
         ]
     },
     {
         id: "q13",
-        question: "Welche Bedingung läuft NICHT?",
+        question: "Bei welcher Konstellation wird die Schleife NICHT gestartet?",
         answers: [
-            { text: "i < 0 mit i=0", correct: true },
-            { text: "i < 1 mit i=0", correct: false },
-            { text: "i <= 0 mit i=0", correct: false }
+            { text: "Startwert i = 0; Bedingung i < 0", correct: true },
+            { text: "Startwert i = 0; Bedingung i < 1", correct: false },
+            { text: "Startwert i = 0; Bedingung i <= 0", correct: false }
         ]
     },
     {
         id: "q14",
-        question: "Wann wird die Bedingung geprüft?",
+        question: "Zu welchem Zeitpunkt wird die Schleifenbedingung geprüft?",
         answers: [
-            { text: "Vor jedem Durchlauf", correct: true },
-            { text: "Nur einmal", correct: false },
-            { text: "Am Ende", correct: false }
+            { text: "Unmittelbar vor jedem Durchlauf", correct: true },
+            { text: "Nur ein einziges Mal zu Beginn", correct: false },
+            { text: "Erst nach Ausführung des Rumpf-Codes", correct: false }
         ]
     },
     {
         id: "q15",
-        question: "Kann eine Schleife 0-mal laufen?",
+        question: "Ist es möglich, dass eine for-Schleife 0-mal ausgeführt wird?",
         answers: [
-            { text: "Ja", correct: true },
-            { text: "Nein", correct: false },
-            { text: "Nur mit break", correct: false }
+            { text: "Ja, wenn die Startbedingung bereits 'false' ist", correct: true },
+            { text: "Nein, sie läuft immer mindestens einmal", correct: false },
+            { text: "Nur durch manuelle Steuerung mit 'break'", correct: false }
         ]
     },
     {
         id: "q16",
-        question: "Was ist kein Update-Ausdruck?",
+        question: "Welcher dieser Ausdrücke ist KEIN gültiges Update für eine Zählvariable?",
         answers: [
             { text: "i++", correct: false },
-            { text: "i+=1", correct: false },
+            { text: "i += 1", correct: false },
             { text: "i === 1", correct: true }
         ]
     },
     {
         id: "q17",
-        question: "Kann man andere Variablennamen als i benutzen?",
+        question: "Dürfen für Zählvariablen auch andere Namen als 'i' verwendet werden?",
         answers: [
-            { text: "Ja", correct: true },
-            { text: "Nein", correct: false },
-            { text: "Nur in Java", correct: false }
+            { text: "Ja, jeder gültige Variablenname ist erlaubt", correct: true },
+            { text: "Nein, 'i' ist ein fest reserviertes Schlüsselwort", correct: false },
+            { text: "Nur in bestimmten Programmiersprachen", correct: false }
         ]
     },
     {
         id: "q18",
-        question: "Was ist typisch im Schleifenrumpf?",
+        question: "Was befindet sich üblicherweise im sogenannten Schleifenrumpf?",
         answers: [
-            { text: "Code der wiederholt wird", correct: true },
-            { text: "Nur die Bedingung", correct: false },
-            { text: "Nur Variablen", correct: false }
+            { text: "Der Code, der wiederholt ausgeführt werden soll", correct: true },
+            { text: "Ausschließlich die Abbruchbedingung", correct: false },
+            { text: "Nur die Deklaration neuer Variablen", correct: false }
         ]
     }
 ];

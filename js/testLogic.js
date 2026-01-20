@@ -1,4 +1,4 @@
-// js/testLogic.js
+/* js/testLogic.js
 import { startTasks } from "./forTaskUI.js";
 import { startIfTasks } from "./ifTaskUI.js";
 import { startQuiz } from "./quizTafel.js";
@@ -68,3 +68,5 @@ if (testBtn && overlay && card) {
         card.querySelector("#btnIfTasks").onclick = () => startIfTasks();
     };
 }
+
+*/

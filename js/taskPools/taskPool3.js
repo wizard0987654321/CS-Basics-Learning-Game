@@ -3,8 +3,8 @@
 export const taskPool3 = [
     {
         id: "check_equal",
-        title: "Gleich prüfen",
-        goal: "Setze die Zahl so, dass 'Richtig' ausgegeben wird.",
+        title: "Gleichheitsoperator",
+        goal: "Initialisiere die Variable so, dass der Vergleich wahr (true) ergibt und die Ausgabe erfolgt.",
         answerType: "number",
         targetKey: "num",
         codeParts: [
@@ -17,8 +17,8 @@ export const taskPool3 = [
     },
     {
         id: "greater_than",
-        title: "Größer als",
-        goal: "Setze x so, dass die Bedingung true ist.",
+        title: "Größer-als-Vergleich",
+        goal: "Wähle einen ganzzahligen Wert für x, der die Bedingung (x > 10) erfüllt.",
         answerType: "number",
         targetKey: "num",
         codeParts: [
@@ -31,8 +31,8 @@ export const taskPool3 = [
     },
     {
         id: "even_check",
-        title: "Gerade Zahl",
-        goal: "Setze eine gerade Zahl ein.",
+        title: "Modulo-Prüfung",
+        goal: "Setze einen Wert ein, der bei der Modulo-Operation (% 2) keinen Rest lässt (gerade Zahl).",
         answerType: "number",
         targetKey: "num",
         codeParts: [
@@ -45,8 +45,8 @@ export const taskPool3 = [
     },
     {
         id: "not_equal",
-        title: "Ungleich",
-        goal: "Setze eine Zahl, sodass die Ausgabe erscheint.",
+        title: "Ungleichheitsoperator",
+        goal: "Wähle einen Wert ungleich 0, damit die Bedingung im If-Statement erfüllt ist.",
         answerType: "number",
         targetKey: "num",
         codeParts: [

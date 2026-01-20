@@ -4,7 +4,7 @@ export const taskPool2 = [
     {
         id: "even_numbers",
         title: "Gerade Zahlen",
-        goal: "Finde den Step, um 0,2,4,6 auszugeben.",
+        goal: "Bestimme die Schrittweite, um die Folge 0, 2, 4, 6 zu erzeugen.",
         answerType: "number",
         targetKey: "step",
         codeParts: [
@@ -16,8 +16,8 @@ export const taskPool2 = [
     },
     {
         id: "reverse_loop",
-        title: "Rückwärts zählen",
-        goal: "Setze den Startwert so, dass 5 bis 1 ausgegeben wird.",
+        title: "Rückwärts-Iteration",
+        goal: "Ergänze den Startwert für eine absteigende Sequenz von 5 bis 1.",
         answerType: "number",
         targetKey: "start",
         codeParts: [
@@ -29,8 +29,8 @@ export const taskPool2 = [
     },
     {
         id: "sum_till_10",
-        title: "Summe berechnen",
-        goal: "Finde n, sodass sum = 10 ist.",
+        title: "Wertakkumulation",
+        goal: "Finde den Endwert n, sodass die Summe der Zahlen (1 + 2 + ... + n) exakt 10 ergibt.",
         answerType: "number",
         targetKey: "n",
         codeParts: [
@@ -44,8 +44,8 @@ export const taskPool2 = [
     },
     {
         id: "skip_numbers",
-        title: "Zahlen überspringen",
-        goal: "Finde den Step, sodass 1,3,5 ausgegeben wird.",
+        title: "Schritte überspringen",
+        goal: "Passe die Schrittweite an, um die ungeraden Zahlen 1, 3, 5 auszugeben.",
         answerType: "number",
         targetKey: "step",
         codeParts: [

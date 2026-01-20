@@ -40,7 +40,7 @@ export function initLevels() {
 
     section.innerHTML = `
   ${boardHTML}
-  <button class="color-btn">Restore Color</button>
+  ${/* <button class="color-btn">Restore Color</button> */ ""}
   
   <img src="${level.bgImage}" class="bg-layer" alt="Background">
   
