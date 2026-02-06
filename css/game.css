@@ -127,11 +127,11 @@ body {
   border: 3px solid #222;
   background: #ffb347;
   color: #222;
-  font-size: 1.5rem;
+  font-size: 0.7rem;
+  font-family: 'Press Start 2P', cursive;
   font-weight: bold;
   cursor: pointer;
   z-index: 10;
-  /* display: none; <-- removed this so we can see it, or JS can toggle it */
 }
 
 .game-button:active {

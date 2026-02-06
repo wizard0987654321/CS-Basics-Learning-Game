@@ -9,7 +9,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds1.svg",
     treesImage: "assets/game/trees1.svg",
     hasBoard: true,
-    boardButtonText: "A",
+    boardButtonText: "Tutorial öffnen",
     overlaySource: "loops_intro",
     sunMessage: {
       initial: "Willkommen! Der Welt wurden die Farben entzogen. Durch das Erlernen von Coding-Basics in JavaScript-Syntax – die als Fundament für viele weitere Sprachen dient – kann die Farbigkeit zurückgewonnen werden. Nutze die Pfeiltasten zum Bewegen und starte beim ersten Tutorial.",
@@ -23,7 +23,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees2.svg",
     hasBoard: true,
-    boardButtonText: "B",
+    boardButtonText: "Quiz öffnen",
     overlaySource: "loops_quiz",
     sunMessage: {
       initial: "",
@@ -68,7 +68,7 @@ export const levelsConfig = [
     treesImage: "assets/game/trees4.svg",
     hasBoard: true,
     boardImage: "assets/game/character2.svg",
-    boardButtonText: "C",
+    boardButtonText: "Aufgabe öffnen",
     overlaySource: "for_tasks",
     sunMessage: {
       initial: "Hier ist dein erster Gegner: der Mafia-Adler. Beantworte seine Fragen und schließe Level 1 ab.", // The world speaks...
@@ -82,7 +82,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds1.svg",
     treesImage: "assets/game/flowers1.svg",
     hasBoard: true,
-    boardButtonText: "A",
+    boardButtonText: "Tutorial öffnen",
     overlaySource: "loops_intro",
     sunMessage: {
       initial: "Gleiche Welt, Level 2. Hier erwarten dich etwas komplexere Aufgaben zu Schleifen. Wiederhole zuerst bitte das Tutorial.",
@@ -96,7 +96,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/flowers2.svg",
     hasBoard: true,
-    boardButtonText: "B",
+    boardButtonText: "Quiz öffnen",
     overlaySource: "loops_quiz",
     sunMessage: {
       initial: "Versuche dieses Quiz zu den For-Schleifen.",
@@ -143,7 +143,7 @@ export const levelsConfig = [
     treesImage: "assets/game/flowers4.svg",
     hasBoard: true,
     boardImage: "assets/game/character3.svg",
-    boardButtonText: "C",
+    boardButtonText: "Aufgabe öffnen",
     overlaySource: "for_tasks",
     sunMessage: {
       initial: "Jetzt ist es Zeit für die Aufgaben der Gangster-Schlange. Kannst du sie besiegen?",
@@ -158,7 +158,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds1.svg",
     treesImage: "assets/game/trees3.1.png",
     hasBoard: true,
-    boardButtonText: "A",
+    boardButtonText: "Tutorial öffnen",
     overlaySource: "if_intro",
     sunMessage: {
       initial: "Okay, hier beginnt die zweite Welt. Das ist dein drittes Level im Spiel. Wir starten wieder mit einem Tutorial.",
@@ -172,7 +172,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees3.2.png",
     hasBoard: true,
-    boardButtonText: "B",
+    boardButtonText: "Quiz öffnen",
     overlaySource: "loops_quiz",
     sunMessage: {
       initial: "Teste dein Wissen mit diesem Quiz zu If-Bedingungen.",
@@ -212,7 +212,7 @@ export const levelsConfig = [
     treesImage: "assets/game/trees3.4.png",
     hasBoard: true,
     boardImage: "assets/game/character4.png",
-    boardButtonText: "C",
+    boardButtonText: "Aufgabe öffnen",
     overlaySource: "for_tasks",
     sunMessage: {
       initial: "In der Fantasy-Welt hat der Potion-Master, die Zauberer-Ratte, Fragen zu If-Bedingungen vorbereitet. Versuche, sie zu beantworten.",
@@ -226,7 +226,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds1.svg",
     treesImage: "assets/game/trees4.1.png",
     hasBoard: true,
-    boardButtonText: "A",
+    boardButtonText: "Tutorial öffnen",
     overlaySource: "combined_if_for",
     sunMessage: {
       initial: "Willkommen! Das ist bereits das letzte Level. Gib der Welt ihre Farben zurück und gewinne das Spiel. Schau dir zuerst noch einmal das Tutorial an.",
@@ -240,7 +240,7 @@ export const levelsConfig = [
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees4.2.png",
     hasBoard: true,
-    boardButtonText: "B",
+    boardButtonText: "Quiz öffnen",
     overlaySource: "loops_quiz",
     sunMessage: {
       initial: "Beweise dein Wissen im letzten Quiz.",
@@ -285,7 +285,7 @@ export const levelsConfig = [
     treesImage: "assets/game/trees4.4.png",
     hasBoard: true,
     boardImage: "assets/game/character5.png",
-    boardButtonText: "C",
+    boardButtonText: "Aufgabe öffnen",
     overlaySource: "for_tasks",
     sunMessage: {
       initial: "Nicht jeder, der dir Fragen stellt, ist ein Gegner. Viele helfen dir dabei, Schleifen und Bedingungen besser zu verstehen. Zum Abschluss beantworte die Fragen des weisen, alten Schildkrötenzauberers.",

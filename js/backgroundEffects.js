@@ -1,13 +1,15 @@
 // backgroundEffects.js
 export function initEnvironmentEffects() {
-  // cloud subtle animation
-  gsap.to(".cloud-layer", {
-    x: "50px",
-    duration: 8,
-    ease: "sine.inOut",
-    yoyo: true,
-    repeat: -1
-  });
+  // cloud drifting animation — continuous left to right
+  gsap.fromTo(".cloud-layer",
+    { xPercent: -92 },
+    {
+      xPercent: 84,
+      duration: 80,
+      ease: "none",
+      repeat: -1
+    }
+  );
 
   // sun subtle animation
   // This makes the sun feel dynamic
