@@ -421,7 +421,7 @@ body {
 /* test wooden code board CSS */
 
 .interactable-apple {
-  width: 8%;
+  width: 5%;
   object-fit: cover;
   display: block;
   z-index: 4;

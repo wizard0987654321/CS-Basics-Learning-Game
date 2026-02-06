@@ -18,7 +18,7 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-1.3",
+    id: "level-1.2",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/trees3.svg",
@@ -33,12 +33,12 @@ export const levelsConfig = [
       {
         id: "apple-1",
         image: "assets/game/apple7.png",
-        position: { x: 40, y: 40 }
+        position: { x: 46, y: 40 }
       },
       {
         id: "apple-2",
         image: "assets/game/apple7.png",
-        position: { x: 50, y: 50 }
+        position: { x: 53, y: 50 }
       },
       {
         id: "apple-3",
@@ -48,7 +48,7 @@ export const levelsConfig = [
     ]
   },
   {
-    id: "level-1.2",
+    id: "level-1.3",
     bgImage: "assets/game/landscapePic1_river.png",
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees2.svg",
@@ -91,7 +91,7 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-2.3",
+    id: "level-2.2",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/flowers3.svg",
@@ -107,22 +107,22 @@ export const levelsConfig = [
       {
         id: "orange-1",
         image: "assets/game/oranges1.png",
-        position: { x: 43, y: 40 }
+        position: { x: 46, y: 40 }
       },
       {
         id: "orange-2",
         image: "assets/game/oranges2.png",
-        position: { x: 58, y: 37 }
+        position: { x: 55, y: 37 }
       },
       {
         id: "orange-3",
         image: "assets/game/oranges3.png",
-        position: { x: 85, y: 44 }
+        position: { x: 79, y: 44 }
       }
     ]
   },
   {
-    id: "level-2.2",
+    id: "level-2.3",
     bgImage: "assets/game/landscapePic3_lake.png",
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/flowers2.svg",
@@ -167,7 +167,7 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-3.3",
+    id: "level-3.2",
     bgImage: "assets/game/landscape2.1.png",
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/trees3.3.png",
@@ -182,17 +182,17 @@ export const levelsConfig = [
       {
         id: "oranges1",
         image: "assets/game/oranges1.png",
-        position: { x: 51, y: 58 }
+        position: { x: 53, y: 58 }
       },
       {
         id: "oranges2",
         image: "assets/game/oranges2.png",
-        position: { x: 62, y: 58 }
+        position: { x: 60, y: 58 }
       }
     ]
   },
   {
-    id: "level-3.2",
+    id: "level-3.3",
     bgImage: "assets/game/landscape2.1.png",
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees3.2.png",
@@ -235,7 +235,7 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-4.3",
+    id: "level-4.2",
     bgImage: "assets/game/landscape2.3.png",
     cloudImage: "assets/game/clouds3.svg",
     treesImage: "assets/game/trees4.3.png",
@@ -260,12 +260,12 @@ export const levelsConfig = [
       {
         id: "apple-2",
         image: "assets/game/apple7.png",
-        position: { x: 77, y: 48 }
+        position: { x: 75, y: 48 }
       }
     ]
   },
   {
-    id: "level-4.2",
+    id: "level-4.3",
     bgImage: "assets/game/landscape2.2.png",
     cloudImage: "assets/game/clouds2.svg",
     treesImage: "assets/game/trees4.2.png",
