@@ -18,20 +18,6 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-1.2",
-    bgImage: "assets/game/landscapePic1_river.png",
-    cloudImage: "assets/game/clouds2.svg",
-    treesImage: "assets/game/trees2.svg",
-    hasBoard: true,
-    boardButtonText: "Quiz öffnen",
-    overlaySource: "loops_quiz",
-    sunMessage: {
-      initial: "",
-      completed: "Perfekt! Du hast das erste Quiz erfolgreich bestanden." // Shows only after completion
-    },
-    completed: false
-  },
-  {
     id: "level-1.3",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds3.svg",
@@ -62,6 +48,20 @@ export const levelsConfig = [
     ]
   },
   {
+    id: "level-1.2",
+    bgImage: "assets/game/landscapePic1_river.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees2.svg",
+    hasBoard: true,
+    boardButtonText: "Quiz öffnen",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+      initial: "",
+      completed: "Perfekt! Du hast das erste Quiz erfolgreich bestanden." // Shows only after completion
+    },
+    completed: false
+  },
+  {
     id: "level-1-4",
     bgImage: "assets/game/landscapePic2_normal.png",
     cloudImage: "assets/game/clouds4.svg",
@@ -88,21 +88,6 @@ export const levelsConfig = [
       initial: "Gleiche Welt, Level 2. Hier erwarten dich etwas komplexere Aufgaben zu Schleifen. Wiederhole zuerst bitte das Tutorial.",
       completed: "Tutorial abgeschlossen. Jetzt warten komplexere For-Schleifen-Quizze und Aufgaben auf dich."
     },
-    completed: false
-  },
-  {
-    id: "level-2.2",
-    bgImage: "assets/game/landscapePic3_lake.png",
-    cloudImage: "assets/game/clouds3.svg",
-    treesImage: "assets/game/flowers2.svg",
-    hasBoard: true,
-    boardButtonText: "Quiz öffnen",
-    overlaySource: "loops_quiz",
-    sunMessage: {
-      initial: "Versuche dieses Quiz zu den For-Schleifen.",
-      completed: "Sehr gut! Quiz bestanden – die Blumen werden wieder bunt."
-    },
-
     completed: false
   },
   {
@@ -137,6 +122,21 @@ export const levelsConfig = [
     ]
   },
   {
+    id: "level-2.2",
+    bgImage: "assets/game/landscapePic3_lake.png",
+    cloudImage: "assets/game/clouds3.svg",
+    treesImage: "assets/game/flowers2.svg",
+    hasBoard: true,
+    boardButtonText: "Quiz öffnen",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+      initial: "Versuche dieses Quiz zu den For-Schleifen.",
+      completed: "Sehr gut! Quiz bestanden – die Blumen werden wieder bunt."
+    },
+
+    completed: false
+  },
+  {
     id: "level-2-4",
     bgImage: "assets/game/landscapePic1_river.png",
     cloudImage: "assets/game/clouds3.svg",
@@ -167,20 +167,6 @@ export const levelsConfig = [
     completed: false
   },
   {
-    id: "level-3.2",
-    bgImage: "assets/game/landscape2.1.png",
-    cloudImage: "assets/game/clouds2.svg",
-    treesImage: "assets/game/trees3.2.png",
-    hasBoard: true,
-    boardButtonText: "Quiz öffnen",
-    overlaySource: "loops_quiz",
-    sunMessage: {
-      initial: "Teste dein Wissen mit diesem Quiz zu If-Bedingungen.",
-      completed: "Perfekt! Du hast das If-Bedingungen-Quiz erfolgreich bestanden."
-    },
-    completed: false
-  },
-  {
     id: "level-3.3",
     bgImage: "assets/game/landscape2.1.png",
     cloudImage: "assets/game/clouds3.svg",
@@ -204,6 +190,20 @@ export const levelsConfig = [
         position: { x: 62, y: 58 }
       }
     ]
+  },
+  {
+    id: "level-3.2",
+    bgImage: "assets/game/landscape2.1.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees3.2.png",
+    hasBoard: true,
+    boardButtonText: "Quiz öffnen",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+      initial: "Teste dein Wissen mit diesem Quiz zu If-Bedingungen.",
+      completed: "Perfekt! Du hast das If-Bedingungen-Quiz erfolgreich bestanden."
+    },
+    completed: false
   },
   {
     id: "level-3-4",
@@ -231,20 +231,6 @@ export const levelsConfig = [
     sunMessage: {
       initial: "Willkommen! Das ist bereits das letzte Level. Gib der Welt ihre Farben zurück und gewinne das Spiel. Schau dir zuerst noch einmal das Tutorial an.",
       completed: "Gut gemacht! Wie du gesehen hast, können For-Schleifen und If-Bedingungen auch gemeinsam verwendet werden."
-    },
-    completed: false
-  },
-  {
-    id: "level-4.2",
-    bgImage: "assets/game/landscape2.2.png",
-    cloudImage: "assets/game/clouds2.svg",
-    treesImage: "assets/game/trees4.2.png",
-    hasBoard: true,
-    boardButtonText: "Quiz öffnen",
-    overlaySource: "loops_quiz",
-    sunMessage: {
-      initial: "Beweise dein Wissen im letzten Quiz.",
-      completed: "Perfekt! Du hast das letzte Quiz erfolgreich bestanden."
     },
     completed: false
   },
@@ -277,6 +263,20 @@ export const levelsConfig = [
         position: { x: 77, y: 48 }
       }
     ]
+  },
+  {
+    id: "level-4.2",
+    bgImage: "assets/game/landscape2.2.png",
+    cloudImage: "assets/game/clouds2.svg",
+    treesImage: "assets/game/trees4.2.png",
+    hasBoard: true,
+    boardButtonText: "Quiz öffnen",
+    overlaySource: "loops_quiz",
+    sunMessage: {
+      initial: "Beweise dein Wissen im letzten Quiz.",
+      completed: "Perfekt! Du hast das letzte Quiz erfolgreich bestanden."
+    },
+    completed: false
   },
   {
     id: "level-4-4",
