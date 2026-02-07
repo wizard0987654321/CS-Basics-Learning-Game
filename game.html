@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>My Game</title>
   <link rel="stylesheet" href="css/game.css" />
-  <script type="module" defer src="js/game.js"></script>
+  <script type="module" defer src="js/game/game.js"></script>
 </head>
 
 <body>
@@ -44,12 +44,10 @@
 
       <nav class="gamepad">
         <div class="dpad">
-          <button class="dpad-btn up" aria-label="Up">▲</button>
           <div class="middle-row">
             <button class="dpad-btn left" aria-label="Left">◀</button>
             <button class="dpad-btn right" aria-label="Right">▶</button>
           </div>
-          <button class="dpad-btn down" aria-label="Down">▼</button>
         </div>
       </nav>
     </aside>
@@ -67,18 +65,15 @@
       Level 1
     </div>
 
-  </main> <svg width="0" height="0" style="position:absolute; visibility:hidden;">
-    <path id="walk-path" d="M10 80 C 40 10, 65 10, 95 80 S 150 150, 180 80" />
-  </svg>
+  </main>
 
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
   <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
-  <script src="js/game1/ChameleonundCodeTafel.js"></script>
-  <script type="module" src="js/boardButtonClick.js"></script>
-  <script type="module" src="js/testLogic.js"></script>
-  <script type="module" src="js/worldSwitcher.js"></script>
+  <script src="js/game/ChameleonundCodeTafel.js"></script>
+  <script type="module" src="js/game/boardButtonClick.js"></script>
+  <script type="module" src="js/game/worldSwitcher.js"></script>
 
 </body>
 </html>

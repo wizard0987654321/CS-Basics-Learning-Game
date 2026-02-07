@@ -1,7 +1,7 @@
-import { taskPool1 } from "./taskPools/taskPool1.js";
-import { taskPool2 } from "./taskPools/taskPool2.js";
-import { taskPool3 } from "./taskPools/taskPool3.js";
-import { taskPool4 } from "./taskPools/taskPool4.js";
+import { taskPool1 } from "../taskPools/taskPool1.js";
+import { taskPool2 } from "../taskPools/taskPool2.js";
+import { taskPool3 } from "../taskPools/taskPool3.js";
+import { taskPool4 } from "../taskPools/taskPool4.js";
 
 let tasks = [];
 let currentTaskIndex = 0;

@@ -1,11 +1,9 @@
 // main.js
 import { initEnvironmentEffects } from './backgroundEffects.js';
-// 1. Added teleportToLevel here
 import { startWalking, stopWalking, isWalking, teleportToLevel } from './gameEngine.js';
 
 gsap.registerPlugin(GSDevTools, ScrollTrigger);
 
-// Initialize background effects
 initEnvironmentEffects();
 
 // --- KEYBOARD CONTROLS ---

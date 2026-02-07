@@ -1,12 +1,9 @@
 // js/levelLoader.js
 import { levelsConfig } from './levels.js';
-import { initAppleInteractions } from './appleManagerTest.js';
 import { initColorRestoration } from './colorManager.js';
 
 export function initLevels() {
   const worldContainer = document.querySelector('.world-container');
-  let clickCounter = 0;
-  let grayscaleVal = 100;
 
   worldContainer.innerHTML = '';
 
@@ -40,7 +37,6 @@ export function initLevels() {
 
     section.innerHTML = `
   ${boardHTML}
-  ${/* <button class="color-btn">Restore Color</button> */ ""}
   
   <img src="${level.bgImage}" class="bg-layer" alt="Background">
   

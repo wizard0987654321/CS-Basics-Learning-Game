@@ -1,10 +1,10 @@
 // js/quizTafel.js
 
 // 1. Import all pools
-import { quizPool1 } from './quizPools/quizPool1.js';
-import { quizPool2 } from './quizPools/quizPool2.js';
-import { quizPool3 } from './quizPools/quizPool3.js'; 
-import { quizPool4 } from './quizPools/quizPool4.js';
+import { quizPool1 } from '../quizPools/quizPool1.js';
+import { quizPool2 } from '../quizPools/quizPool2.js';
+import { quizPool3 } from '../quizPools/quizPool3.js'; 
+import { quizPool4 } from '../quizPools/quizPool4.js';
 
 import { pickUniqueQuestions } from './pickUniqueQuestions.js';
 

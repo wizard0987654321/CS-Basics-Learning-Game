@@ -4,7 +4,6 @@ export function initTutorialLogic(card, levelId) {
     const overlay = document.getElementById("tutorialOverlay");
     const nextBtn = document.getElementById("tutorialNext");
     const closeBtn = document.getElementById("tutorialClose");
-    const btnA = document.getElementById("btnA");
 
     const hearts = document.querySelectorAll(".heart");
 
@@ -95,20 +94,6 @@ export function initTutorialLogic(card, levelId) {
         }
 
         stepCounter++;
-    }
-
-    function openTutorial() {
-        overlay.style.display = "flex";
-        stepCounter = 0;
-        i = 0;
-        resetHighlights();
-        syncExplanation();
-        hearts.forEach(h => h.classList.remove("active"));
-
-        gsap.fromTo(".tutorial-card",
-            { scale: 0.8, opacity: 0 },
-            { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.7)" }
-        );
     }
 
     function closeTutorial() {
