@@ -23,9 +23,9 @@ let walk = gsap.to("#sprite .walkImage", {
 
 //static animation 
 let staticAnimation = gsap.to(".staticImage", {
-  xPercent: -102.0295 + (100 / 14),
-  ease: "steps(14)",
-  duration: 1.5,
+  xPercent: -101.014 + (100 / 23),
+  ease: "steps(22)",
+  duration: 1.8,
   repeat: -1,
   paused: true
 });
