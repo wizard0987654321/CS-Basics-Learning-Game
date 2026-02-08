@@ -74,7 +74,7 @@ body {
 /* ================= ENTITIES (Sprite, Items) ================= */
 #sprite {
   position: absolute;
-  top: 72vh;
+  top: 78vh;
   left: 5vw;
   width: clamp(65px, 5vw, 100px);
   height: 15vh;
