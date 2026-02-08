@@ -18,6 +18,10 @@ const taskPoolRegistry = {
 export function startTasks(card, levelId) {
     if (!card) return;
 
+    // Restore the global "Weiter" button visibility
+    const globalNext = card.querySelector("#tutorialNext");
+    if (globalNext) globalNext.style.display = "";
+
     currentLevelId = levelId;
 
     // --- DYNAMIC POOL SELECTION ---
@@ -152,6 +156,10 @@ function nextTask(card) {
 }
 
 function finishTasks(card) {
+    // Hide the global "Weiter" button so only the centered one shows
+    const globalNext = card.querySelector("#tutorialNext");
+    if (globalNext) globalNext.style.display = "none";
+
     const container = card.querySelector("#task-content");
     container.innerHTML = `
         <div style="text-align:center; padding: 20px;">
