@@ -113,9 +113,7 @@ for (let i = 0; i < 2; i++) {
     html: `<div id="task-content">
         <p><strong>Ziel:</strong> <span id="task-goal"></span></p>
 
-        <pre class="code-block-container">
-          <code id="task-code"></code>
-        </pre>
+        <pre class="code-block-container"><code id="task-code"></code></pre>
 
         <p id="task-feedback" class="feedback-text"></p>
 
