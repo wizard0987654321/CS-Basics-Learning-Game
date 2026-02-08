@@ -1,11 +1,11 @@
 // js/boardButtonClick.js
 
 import { tutorialLibrary } from './tutorialLibrary.js';
-import { initTutorialLogic } from './forLoopTutorialLogic.js'; // Old loop logic
-import { initIfTutorialLogic } from './ifTutorialLogic.js'; 
-import { initCombinedLogic } from './combinedIfForTutorialLogic.js';
-import { startQuiz } from './quizTafel.js';
-import { startTasks } from "./forTaskUI.js";
+import { initTutorialLogic } from './tutorialLogicFor.js'; 
+import { initIfTutorialLogic } from './tutorialLogicIf.js'; 
+import { initCombinedLogic } from './tutorialLogicIfFor.js';
+import { startQuiz } from './uiQuiz.js';
+import { startTasks } from "./uiTask.js";
 
 window.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("tutorialOverlay");

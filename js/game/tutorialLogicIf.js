@@ -1,4 +1,4 @@
-// js/ifTutorialLogic.js
+// js/tutorialLogicIf.js
 
 export function initIfTutorialLogic(card, levelId) {
     const overlay = document.getElementById("tutorialOverlay");

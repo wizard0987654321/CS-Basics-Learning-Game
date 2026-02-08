@@ -1,6 +1,6 @@
-import { initAppleInteractions } from './appleManagerTest.js';
-import { initAppleInteractionsThree } from './appleManagerThree.js';
-import { initAppleInteractionsFour } from './appleManagerFour.js';
+import { initAppleInteractions } from './conceptForLoop.js';
+import { initAppleInteractionsThree } from './conceptIfCondition.js';
+import { initAppleInteractionsFour } from './conceptIfForCombined.js';
 
 export const levelsConfig = [
   {

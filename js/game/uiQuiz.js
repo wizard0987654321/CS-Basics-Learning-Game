@@ -1,4 +1,4 @@
-// js/quizTafel.js
+// js/uiQuiz.js
 
 // 1. Import all pools
 import { quizPool1 } from '../quizPools/quizPool1.js';

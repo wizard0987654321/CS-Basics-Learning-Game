@@ -1,4 +1,4 @@
-// js/combinedIfForTutorialLogic.js
+// js/tutorialLogicIfFor.js
 
 export function initCombinedLogic(card, levelId) {
     const nextBtn = document.getElementById("tutorialNext");
