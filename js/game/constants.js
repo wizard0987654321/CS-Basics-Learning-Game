@@ -1,2 +1,2 @@
 // constants.js
-export const walkSpeed = 1200;
+export const walkSpeed = 250;
