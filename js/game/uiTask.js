@@ -60,7 +60,7 @@ export function startTasks(card, levelId) {
     const selectedPool = taskPoolRegistry[mainLevel] || taskPool1;
 
     // Shuffle and reset
-    tasks = shuffle([...selectedPool]).slice(0,1);
+    tasks = shuffle([...selectedPool]).slice(0,5);
     currentTaskIndex = 0;
 
     // Set up persistent buttons
