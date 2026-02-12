@@ -60,7 +60,7 @@ export function startTasks(card, levelId) {
     const selectedPool = taskPoolRegistry[mainLevel] || taskPool1;
 
     // Shuffle and reset
-    tasks = shuffle([...selectedPool]).slice(0,5);
+    tasks = shuffle([...selectedPool]).slice(0,1);
     currentTaskIndex = 0;
 
     // Set up persistent buttons
@@ -160,14 +160,14 @@ function renderTask(card, task) {
             });
 
             if (allCorrect) {
-                feedback.textContent = "✅ Richtig! Alle Werte passen.";
+                feedback.textContent = " Richtig! Alle Werte passen.";
                 feedback.style.color = "#10b981";
                 card.dataset.lastCorrect = "true";
                 nextBtn.disabled = false;
                 nextBtn.style.opacity = "1";
                 nextBtn.style.cursor = "pointer";
             } else {
-                feedback.textContent = "❌ Nicht ganz richtig. Überprüfe deine Eingaben.";
+                feedback.textContent = " Nicht ganz richtig. Überprüfe deine Eingaben.";
                 feedback.style.color = "#ef4444";
                 card.dataset.lastCorrect = "false";
                 nextBtn.disabled = true;
@@ -185,7 +185,7 @@ function renderTask(card, task) {
             const userOp = normalizeOp(primaryInput.value);
 
             if (!userOp) {
-                feedback.textContent = "❗ Bitte einen Operator in die markierte Lücke eingeben (z.B. >=, <, ===).";
+                feedback.textContent = " Bitte einen Operator in die markierte Lücke eingeben (z.B. >=, <, ===).";
                 feedback.style.color = "#ef4444";
                 nextBtn.disabled = true;
                 nextBtn.style.opacity = "0.5";
@@ -198,7 +198,7 @@ function renderTask(card, task) {
                 let expected = (typeof task.expectedBlank === 'function') ? task.expectedBlank() : task.expectedBlank;
                 expected = normalizeOp(expected);
                 if (expected && userOp !== expected) {
-                    feedback.textContent = `❌ Falscher Operator.`;
+                    feedback.textContent = ` Falscher Operator.`;
                     feedback.style.color = "#ef4444";
                     nextBtn.disabled = true;
                     nextBtn.style.opacity = "0.5";
@@ -227,7 +227,7 @@ function renderTask(card, task) {
             });
 
             if (failures.length === 0) {
-                feedback.textContent = "✅ Richtig! Alle Testfälle stimmen.";
+                feedback.textContent = " Richtig! Alle Testfälle stimmen.";
                 feedback.style.color = "#10b981";
                 card.dataset.lastCorrect = "true";
                 nextBtn.disabled = false;
@@ -236,7 +236,7 @@ function renderTask(card, task) {
                 return;
             }
 
-            feedback.textContent = `❌ Falsch. Passt nicht für Fall: ${failures.join(", ")}.`;
+            feedback.textContent = `Falsch. Passt nicht für Fall: ${failures.join(", ")}.`;
             feedback.style.color = "#ef4444";
             card.dataset.lastCorrect = "false";
             nextBtn.disabled = true;
@@ -251,7 +251,7 @@ function renderTask(card, task) {
         if (typeof expectedRaw === 'function') expectedRaw = expectedRaw();
 
         if (expectedRaw === undefined) {
-            feedback.textContent = "❗ Keine erwartete Antwort konfiguriert.";
+            feedback.textContent = " Keine erwartete Antwort konfiguriert.";
             feedback.style.color = "#ef4444";
             return;
         }
@@ -259,7 +259,7 @@ function renderTask(card, task) {
         const expectedValue = primaryInput.type === "number" ? Number(expectedRaw) : String(expectedRaw).trim();
 
         if (String(userValue) === String(expectedValue)) {
-            feedback.textContent = "✅ Richtig Antwort!";
+            feedback.textContent = " Richtig Antwort!";
             feedback.style.color = "#10b981";
             card.dataset.lastCorrect = "true";
             if (nextBtn) {
@@ -268,7 +268,7 @@ function renderTask(card, task) {
                 nextBtn.style.cursor = "pointer";
             }
         } else {
-            feedback.textContent = "❌ Falsche Antwort";
+            feedback.textContent = " Falsche Antwort";
             feedback.style.color = "#ef4444";
             card.dataset.lastCorrect = "false";
             if (nextBtn) {
@@ -281,7 +281,7 @@ function renderTask(card, task) {
     } catch (err) {
         console.error('checkTask error:', err);
         if (feedback) {
-            feedback.textContent = '❌ Interner Fehler beim Prüfen. Schau in der Konsole nach Details.';
+            feedback.textContent = ' Interner Fehler beim Prüfen. Schau in der Konsole nach Details.';
             feedback.style.color = '#ef4444';
         }
         if (nextBtn) {
@@ -317,7 +317,7 @@ function finishTasks(card) {
         console.warn('finishTasks: #task-content not found, using card as fallback');
         card.innerHTML = `
             <div style="text-align:center; padding: 20px;">
-                <h2>🎉 Sektion abgeschlossen!</h2>
+                <h2 style="color: #10b981">Sektion abgeschlossen!</h2>
                 <p>Hervorragend! Du hast alle Aufgaben in diesem Bereich gemeistert.</p>
                 <button id="finalCloseBtn" class="tutorial-next-btn">Weiter</button>
             </div>
@@ -331,7 +331,7 @@ function finishTasks(card) {
 
     container.innerHTML = `
         <div style="text-align:center; padding: 20px;">
-            <h2>🎉 Sektion abgeschlossen!</h2>
+            <h2 style="color: #10b981"> Sektion abgeschlossen!</h2>
             <p>Hervorragend! Du hast alle Aufgaben in diesem Bereich gemeistert.</p>
             <button id="finalCloseBtn" class="tutorial-next-btn">Weiter</button>
         </div>

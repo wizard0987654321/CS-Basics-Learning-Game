@@ -35,7 +35,7 @@ export function startQuiz(card, levelId) {
     const selectedPool = getPoolForLevel(levelId);
     
     // Pick questions from the selected pool
-    const questions = pickUniqueQuestions(selectedPool, 5);
+    const questions = pickUniqueQuestions(selectedPool, 1);
 
     const weiterBtn = document.getElementById("tutorialNext");
     const closeBtn = document.getElementById("tutorialClose");
@@ -73,7 +73,7 @@ export function startQuiz(card, levelId) {
         }
 
         const q = questions[currentIndex];
-        frageEl.textContent = `Frage ${currentIndex + 1}/${questions.length}: ${q.question}`;
+        frageEl.innerHTML = `Frage ${currentIndex + 1}/${questions.length}: ${q.question.replace(/\n/g, '<br>')}`;
         
         antwortenEl.innerHTML = "";
         q.answers.forEach((ans) => {
@@ -122,12 +122,42 @@ export function startQuiz(card, levelId) {
         antwortenEl.style.display = "none";
         weiterBtn.style.display = "none";
         resultEl.style.display = "block";
-        resultEl.className = win ? "quiz-result win" : "quiz-result lose";
-        resultEl.textContent = win ? "🎉 Quiz bestanden!" : "❌ Keine Herzen mehr übrig!";
-    
+        
         if (win) {
+            resultEl.innerHTML = `
+                <div style="text-align:center; padding: 20px;">
+                    <h2 style="margin: 0 0 10px 0; font-size: 24px; color: #10b981"> Quiz bestanden!</h2>
+                    <p style="margin: 0 0 20px 0; color: #6b7280;">Hervorragend! Du hast alle Fragen richtig beantwortet.</p>
+                    <button id="quizCloseBtn" class="tutorial-next-btn">Weiter</button>
+                </div>
+            `;
+            resultEl.className = "quiz-result win";
+            
+            const closeBtn = resultEl.querySelector("#quizCloseBtn");
+            if (closeBtn) {
+                closeBtn.addEventListener("click", () => {
+                    document.getElementById("tutorialOverlay").style.display = "none";
+                });
+            }
+            
             const event = new CustomEvent("tutorialCompleted", { detail: { id: levelId } });
             document.dispatchEvent(event);
+        } else {
+            resultEl.innerHTML = `
+                <div style="text-align:center; padding: 20px;">
+                    <h2 style="margin: 0 0 10px 0; font-size: 24px; color: red"> Quiz nicht bestanden</h2>
+                    <p style="margin: 0 0 20px 0; color: #6b7280;">Keine Herzen mehr übrig. Versuche es erneut!</p>
+                    <button id="quizRetryBtn" class="tutorial-next-btn">Schließen</button>
+                </div>
+            `;
+            resultEl.className = "quiz-result lose";
+            
+            const retryBtn = resultEl.querySelector("#quizRetryBtn");
+            if (retryBtn) {
+                retryBtn.addEventListener("click", () => {
+                    document.getElementById("tutorialOverlay").style.display = "none";
+                });
+            }
         }
     }
 

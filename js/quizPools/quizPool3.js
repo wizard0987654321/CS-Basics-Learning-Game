@@ -82,7 +82,7 @@ export const quizPool3 = [
     },
     {
         id: "q10",
-        question: "Was wird in der Konsole ausgegeben?\nlet a = 1;\nif (a > 2) console.log('X'); else console.log('Y');",
+        question: "Was wird in der Konsole ausgegeben?\nlet a = 1;\nif (a > 2) console.log('X'); \n else console.log('Y');",
         answers: [
             { text: "Y ", correct: true },
             { text: "X", correct: false },
