@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Game</title>
+  <link rel="stylesheet" href="css/game.css" />
+  <script type="module" defer src="js/game/game.js"></script>
+</head>
+
+<body>
+
+  <div id="size-warning">
+    <div class="warning-content">
+      <div class="warning-icon">🖥️</div>
+      <h1>Bildschirm zu klein</h1>
+      <p>Bitte vergrößere dein Browserfenster, um das Spiel zu spielen.</p>
+    </div>
+  </div>
+
+  <main class="game-viewport">
+
+    <div class="world-container"></div>
+
+    <div id="actor-layer">
+      <div id="sprite" class="r">
+        <img class="walkImage" src="assets/game/chameleonWalkGreen.svg" alt="Walking">
+        <img class="staticImage" src="assets/game/chameleonStaticGreen.svg" alt="Standing">
+      </div>
+    </div>
+
+    <aside id="ui-layer">
+      <div id="tutorialOverlay" class="tutorial-overlay">
+        <div class="tutorial-card"></div>
+      </div>
+
+      <nav class="world-switcher">
+        <button class="switch-btn" data-target="0">Level 1</button>
+        <button class="switch-btn" data-target="4">Level 2</button>
+        <button class="switch-btn" data-target="8">Level 3</button>
+        <button class="switch-btn" data-target="12">Level 4</button>
+      </nav>
+
+      <nav class="gamepad">
+        <div class="dpad">
+          <div class="middle-row">
+            <button class="dpad-btn left" aria-label="Left">◀</button>
+            <button class="dpad-btn right" aria-label="Right">▶</button>
+          </div>
+        </div>
+      </nav>
+    </aside>
+
+    <div id="gateOverlay" class="gate-overlay">
+      <div class="gate-card">
+        <div class="lock-icon">🔒</div>
+        <h2>Weg versperrt!</h2>
+        <p>Du musst erst alle Farben in diesem Level wiederherstellen, bevor du weitergehen kannst. Bitte folge zunächst allen Anweisungen der ersten Level.</p>
+        <button id="closeGateBtn" class="gate-ok-btn">OK</button>
+      </div>
+    </div>
+
+    <div id="level-indicator" class="level-display">
+      Level 1
+    </div>
+
+  </main>
+
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/gsap.min.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/ScrollTrigger.min.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/GSDevTools.min.js"></script>
+  <script src="https://thm.einertweb.de/Bsp-Seitenaufbau/gsap-premium/minified/MotionPathHelper.min.js"></script>
+  <script src="js/game/boardCollisionDetector.js"></script>
+  <script type="module" src="js/game/boardButtonClick.js"></script>
+  <script type="module" src="js/game/worldSwitcher.js"></script>
+
+</body>
+</html>
